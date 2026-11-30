@@ -25,6 +25,7 @@
 #include <pni/nexus/xml/field_builder.hpp>
 #include <pni/nexus/xml/attribute_builder.hpp>
 #include <pni/nexus/xml/link_builder.hpp>
+#include <pni/nexus/xml/vds_builder.hpp>
 
 namespace pni {
 namespace nexus {
@@ -42,6 +43,8 @@ ObjectBuilder::UniquePointer BuilderFactory::create(const Node::value_type &elem
     return ObjectBuilder::UniquePointer(new AttributeBuilder(element.second));
   else if(element.first == "link")
     return ObjectBuilder::UniquePointer(new LinkBuilder(element.second));
+  else if(element.first == "vds")
+    return ObjectBuilder::UniquePointer(new VirtualFieldBuilder(element.second));
   else
   {
     return nullptr;

@@ -8,6 +8,7 @@
 - create extendible xml fields for dimensions without numeric lengths, e.g. provided by datasources of the NeXus Data Writer
 - resolve xml link targets with groups given by their types, e.g. '/NXentry/NXinstrument/detector/data', as the NeXus Data Writer
 - fix parsing of nexus path types with digits
+- create virtual datasets from xml vds tags with static maps, as the NeXus Data Writer
 
 ## 3.6.0 - 2026-08-11
 - field attributes in xml builder changed to utf8 (https://github.com/pni-libraries/libpninexus/pull/283)
