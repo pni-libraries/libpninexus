@@ -92,6 +92,12 @@ Public Member Functions</h2></td></tr>
 <tr class="separator:a6daddb2bfe396928e5b624b5cde132b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ac524422a7a64523f43ad7fa5f648e8d7" id="r_ac524422a7a64523f43ad7fa5f648e8d7"><td class="memItemLeft" align="right" valign="top">hdf5::dataspace::Simple&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpni_1_1nexus_1_1xml_1_1DataspaceBuilder.html#ac524422a7a64523f43ad7fa5f648e8d7">build</a> () <a class="el" href="structpni_1_1is__array.html">const</a></td></tr>
 <tr class="separator:ac524422a7a64523f43ad7fa5f648e8d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af0c05544cb59262459141cabbf023322" id="r_af0c05544cb59262459141cabbf023322"><td class="memItemLeft" align="right" valign="top">hdf5::dataspace::Simple&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpni_1_1nexus_1_1xml_1_1DataspaceBuilder.html#af0c05544cb59262459141cabbf023322">build_extendible</a> () <a class="el" href="structpni_1_1is__array.html">const</a></td></tr>
+<tr class="memdesc:af0c05544cb59262459141cabbf023322"><td class="mdescLeft">&#160;</td><td class="mdescRight">build an extendible dataspace  <br /></td></tr>
+<tr class="separator:af0c05544cb59262459141cabbf023322"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac7166e037e750f228b0f39e8d0434d68" id="r_ac7166e037e750f228b0f39e8d0434d68"><td class="memItemLeft" align="right" valign="top">hdf5::Dimensions&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpni_1_1nexus_1_1xml_1_1DataspaceBuilder.html#ac7166e037e750f228b0f39e8d0434d68">extendible_dimensions</a> () <a class="el" href="structpni_1_1is__array.html">const</a></td></tr>
+<tr class="memdesc:ac7166e037e750f228b0f39e8d0434d68"><td class="mdescLeft">&#160;</td><td class="mdescRight">dimension lengths with unknown lengths set to 0  <br /></td></tr>
+<tr class="separator:ac7166e037e750f228b0f39e8d0434d68"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pri-attribs" name="pri-attribs"></a>
 Private Attributes</h2></td></tr>
@@ -186,6 +192,41 @@ Private Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="af0c05544cb59262459141cabbf023322" name="af0c05544cb59262459141cabbf023322"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af0c05544cb59262459141cabbf023322">&#9670;&#160;</a></span>build_extendible()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">hdf5::dataspace::Simple pni::nexus::xml::DataspaceBuilder::build_extendible </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Dimensions with unknown lengths, i.e. dim nodes without numeric values, have the current size 0 and unlimited maximum sizes. Other dimensions are as with <a class="el" href="classpni_1_1nexus_1_1xml_1_1DataspaceBuilder.html#ac524422a7a64523f43ad7fa5f648e8d7">build()</a>. </p>
+
+</div>
+</div>
+<a id="ac7166e037e750f228b0f39e8d0434d68" name="ac7166e037e750f228b0f39e8d0434d68"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7166e037e750f228b0f39e8d0434d68">&#9670;&#160;</a></span>extendible_dimensions()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">hdf5::Dimensions pni::nexus::xml::DataspaceBuilder::extendible_dimensions </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <h2 class="groupheader">Field Documentation</h2>
 <a id="ada5a8dfd803dd2d27298aa32623c0b14" name="ada5a8dfd803dd2d27298aa32623c0b14"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ada5a8dfd803dd2d27298aa32623c0b14">&#9670;&#160;</a></span>node_</h2>
@@ -218,7 +259,7 @@ Private Attributes</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacepni.html">pni</a></li><li class="navelem"><a class="el" href="namespacepni_1_1nexus.html">nexus</a></li><li class="navelem"><a class="el" href="namespacepni_1_1nexus_1_1xml.html">xml</a></li><li class="navelem"><a class="el" href="classpni_1_1nexus_1_1xml_1_1DataspaceBuilder.html">DataspaceBuilder</a></li>
-    <li class="footer">Generated on Sun Nov 22 2026 07:21:55 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Mon Nov 30 2026 14:49:26 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>
