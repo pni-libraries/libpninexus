@@ -24,6 +24,9 @@
 #include <h5cpp/hdf5.hpp>
 #include <pni/nexus/xml/field_builder.hpp>
 #include <pni/nexus/xml/node.hpp>
+#include <pni/nexus/xml/dialect.hpp>
+#include <pni/nexus/xml/dimension_node_handler.hpp>
+#include <algorithm>
 #include <pni/arrays.hpp>
 #include <pni/types.hpp>
 
@@ -68,6 +71,85 @@ std::vector<ElementT> read_data(const Node &xml_node)
 
 }
 
+namespace {
+
+//!
+//! true for fields with data provided by datasources
+//!
+bool has_datasource(const Node &field)
+{
+  return field.get_child_optional("datasource") ||
+      field.str_data().find("$datasources.") != std::string::npos;
+}
+
+//!
+//! true for STEP fields with datasources, which get a growing dimension
+//! in the NeXus Data Writer
+//!
+bool is_growing_step_field(const Node &field, size_t &grows)
+{
+  grows = 1;
+  auto has_strategy_node = field.get_child_optional("strategy");
+  if(!has_strategy_node)
+    return false;
+  Node strategy(has_strategy_node.get());
+  if(!strategy.has_attribute("mode") ||
+     strategy.attribute("mode").str_data() != "STEP")
+    return false;
+
+  if(!has_datasource(field))
+    return false;
+
+  if(strategy.has_attribute("grows"))
+  {
+    try
+    {
+      grows = std::max<size_t>(1, strategy.attribute("grows").data<size_t>());
+    }
+    catch(...)
+    {
+      grows = 1;
+    }
+  }
+  return true;
+}
+
+} // anonymous namespace
+
+hdf5::dataspace::Simple FieldBuilder::construct_growing_dataspace(
+    size_t grows, hdf5::Dimensions &chunk) const
+{
+  // as the NeXus Data Writer: a growing dimension of length 0 is inserted
+  // at the grows position, all dimensions are unlimited
+  hdf5::Dimensions current_dimensions;
+  if(node().get_child_optional("dimensions"))
+    current_dimensions = dataspace_builder_.extendible_dimensions();
+  for(auto &length: current_dimensions)
+    if(length == DimensionNodeHandler::unknown_length())
+      length = 0;
+  size_t position = std::min(grows - 1, current_dimensions.size());
+  current_dimensions.insert(current_dimensions.begin() + position, 0);
+  hdf5::Dimensions max_dimensions(current_dimensions.size(), H5S_UNLIMITED);
+
+  chunk = current_dimensions;
+  for(auto &length: chunk)
+    if(length == 0)
+      length = 1;
+  auto has_chunk_node = node().get_child_optional("chunk");
+  if(has_chunk_node)
+  {
+    // the chunk can omit the growing dimension
+    hdf5::Dimensions user_chunk =
+        DimensionNodeHandler::dimensions(Node(has_chunk_node.get()));
+    if(user_chunk.size() + 1 == current_dimensions.size())
+      user_chunk.insert(user_chunk.begin(), 1);
+    if(user_chunk.size() == current_dimensions.size() &&
+       std::find(user_chunk.begin(), user_chunk.end(), 0) == user_chunk.end())
+      chunk = user_chunk;
+  }
+  return hdf5::dataspace::Simple(current_dimensions, max_dimensions);
+}
+
 
 void FieldBuilder::build(const hdf5::node::Node &parent) const
 {
@@ -110,6 +192,15 @@ void FieldBuilder::build(const hdf5::node::Node &parent) const
       dataspace = construct_empty_dataspace();
     }
   }
+  size_t grows = 1;
+  if(DialectScope::current() == Dialect::NEXDATAS &&
+     is_growing_step_field(node(), grows))
+  {
+    hdf5::Dimensions chunk;
+    dcpl = dcpl_builder_.build();
+    dataspace = construct_growing_dataspace(grows, chunk);
+    dcpl.chunk(chunk);
+  }
   hdf5::node::Dataset dataset(parent,field_name,datatype,dataspace,lcpl,dcpl);
 
   const auto & attributes = node().get_child("<xmlattr>");
@@ -119,16 +210,13 @@ void FieldBuilder::build(const hdf5::node::Node &parent) const
     if(strcmp(name, "name") == 0)
       continue;
 
-    auto utf8_type = hdf5::datatype::create<std::string>();
-    utf8_type.encoding(hdf5::datatype::CharacterEncoding::UTF8);
-
-    dataset.attributes.create(name, utf8_type,
-			      hdf5::dataspace::Scalar())
-      .write(node().attribute(name).str_data());
+    write_tag_attribute(dataset, name, node().attribute(name).str_data());
   }
 
-  //need to handle data if available
-  writer_.write(dataset);
+  //need to handle data if available, the data of fields with datasources
+  //of the NeXus Data Writer are written later
+  if(DialectScope::current() != Dialect::NEXDATAS || !has_datasource(node()))
+    writer_.write(dataset);
 
 
   //process remaining optional attributes

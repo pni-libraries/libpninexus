@@ -24,6 +24,7 @@
 #include <pni/nexus/xml/group_builder.hpp>
 #include <pni/nexus/xml/object_builder.hpp>
 #include <pni/nexus/xml/node.hpp>
+#include <pni/nexus/xml/dialect.hpp>
 #include <pni/exceptions.hpp>
 #include <pni/error.hpp>
 
@@ -88,11 +89,7 @@ hdf5::node::Group group_from_node(const hdf5::node::Group &parent,
       else if(strcmp(name, "name") == 0)
 	continue;
       
-      auto utf8_type = hdf5::datatype::create<std::string>();
-      utf8_type.encoding(hdf5::datatype::CharacterEncoding::UTF8);
-      
-      group.attributes.create(name, utf8_type,
-			      hdf5::dataspace::Scalar()).write(v.second.data());
+      write_tag_attribute(group, name, v.second.data());
     }
     return group;
 }

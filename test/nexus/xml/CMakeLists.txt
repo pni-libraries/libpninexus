@@ -13,6 +13,7 @@ set(SOURCES xml_test.cpp
 	        create_test.cpp
 	        vds_builder_test.cpp
 	        skipped_objects_test.cpp
+	        dialect_test.cpp
 	        )
 	      
 	      

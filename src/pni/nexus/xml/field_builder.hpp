@@ -37,6 +37,8 @@ class PNINEXUS_EXPORT FieldBuilder : public ObjectBuilder
   private:
     hdf5::dataspace::Simple construct_dataspace() const;
     hdf5::dataspace::Simple construct_empty_dataspace() const;
+    hdf5::dataspace::Simple construct_growing_dataspace(size_t grows,
+                                                        hdf5::Dimensions &chunk) const;
 
     DataspaceBuilder dataspace_builder_;
     DatatypeBuilder  datatype_builder_;

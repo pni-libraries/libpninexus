@@ -47,8 +47,10 @@ void create_from_string(const hdf5::node::Node &parent,const std::string &xml_da
 }
 
 SkippedObjects create_from_file_with_report(const hdf5::node::Node &parent,
-                                           const fs::path &xml_file)
+                                           const fs::path &xml_file,
+                                           Dialect dialect)
 {
+  DialectScope scope(dialect);
   SkippedObjects skipped;
   SkippedObjectsCollector collector(skipped);
   create_from_file(parent, xml_file);
@@ -56,8 +58,10 @@ SkippedObjects create_from_file_with_report(const hdf5::node::Node &parent,
 }
 
 SkippedObjects create_from_string_with_report(const hdf5::node::Node &parent,
-                                             const std::string &xml_data)
+                                             const std::string &xml_data,
+                                             Dialect dialect)
 {
+  DialectScope scope(dialect);
   SkippedObjects skipped;
   SkippedObjectsCollector collector(skipped);
   create_from_string(parent, xml_data);

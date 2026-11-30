@@ -26,6 +26,7 @@
 #include <pni/nexus/xml/dimension_node_handler.hpp>
 #include <pni/nexus/xml/node.hpp>
 #include <pni/nexus/xml/skipped_objects.hpp>
+#include <pni/nexus/xml/dialect.hpp>
 #include <algorithm>
 #include <cstring>
 #include <sstream>
@@ -676,10 +677,7 @@ void VirtualFieldBuilder::build(const hdf5::node::Node &parent) const
     auto name = v.first.data();
     if(strcmp(name, "name") == 0)
       continue;
-    auto utf8_type = hdf5::datatype::create<std::string>();
-    utf8_type.encoding(hdf5::datatype::CharacterEncoding::UTF8);
-    dataset.attributes.create(name, utf8_type, hdf5::dataspace::Scalar())
-      .write(node().attribute(name).str_data());
+    write_tag_attribute(dataset, name, node().attribute(name).str_data());
   }
 
   // nested attribute tags

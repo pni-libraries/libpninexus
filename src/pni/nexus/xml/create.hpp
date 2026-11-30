@@ -26,6 +26,7 @@
 #include <h5cpp/hdf5.hpp>
 #include <pni/windows.hpp>
 #include <pni/nexus/xml/skipped_objects.hpp>
+#include <pni/nexus/xml/dialect.hpp>
 
 
 namespace pni {
@@ -63,10 +64,12 @@ PNINEXUS_EXPORT void create_from_string(const hdf5::node::Node &parent,const std
 //! target datasources or virtual datasets with maps filled during the
 //! scan, are returned.
 //!
+//! @param dialect the XML dialect, see Dialect
 //! @return the skipped elements
 //!
 PNINEXUS_EXPORT SkippedObjects create_from_file_with_report(const hdf5::node::Node &parent,
-                                                            const fs::path &xml_file);
+                                                            const fs::path &xml_file,
+                                                            Dialect dialect = Dialect::PNINEXUS);
 
 //!
 //! @ingroup nexus_xml_classes
@@ -76,10 +79,12 @@ PNINEXUS_EXPORT SkippedObjects create_from_file_with_report(const hdf5::node::No
 //! target datasources or virtual datasets with maps filled during the
 //! scan, are returned.
 //!
+//! @param dialect the XML dialect, see Dialect
 //! @return the skipped elements
 //!
 PNINEXUS_EXPORT SkippedObjects create_from_string_with_report(const hdf5::node::Node &parent,
-                                                              const std::string &xml_data);
+                                                              const std::string &xml_data,
+                                                              Dialect dialect = Dialect::PNINEXUS);
 
 
 } // namespace xml
