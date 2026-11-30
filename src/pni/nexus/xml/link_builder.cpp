@@ -22,6 +22,7 @@
 //
 
 #include <pni/nexus/xml/link_builder.hpp>
+#include <pni/nexus/xml/skipped_objects.hpp>
 #include <pni/nexus/path/path.hpp>
 #include <pni/nexus/predicates.hpp>
 #include <pni/nexus/path/utils.hpp>
@@ -135,7 +136,14 @@ void LinkBuilder::build(const hdf5::node::Node &parent) const
 {
   
   if (!(node().has_attribute("target")))
+  {
+    // e.g. links of the NeXus Data Writer with targets from datasources
+    SkippedObjectsCollector::add(
+        "link", parent, node(),
+        node().get_child_optional("datasource") ?
+        "link target provided by a datasource" : "link without a target");
     return;
+  }
 
   hdf5::node::Group link_parent(parent);
   std::string link_name = node().attribute("name").str_data();

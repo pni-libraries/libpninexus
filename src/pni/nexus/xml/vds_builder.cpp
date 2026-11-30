@@ -25,6 +25,7 @@
 #include <pni/nexus/xml/vds_builder.hpp>
 #include <pni/nexus/xml/dimension_node_handler.hpp>
 #include <pni/nexus/xml/node.hpp>
+#include <pni/nexus/xml/skipped_objects.hpp>
 #include <algorithm>
 #include <cstring>
 #include <sstream>
@@ -570,7 +571,16 @@ hdf5::Dimensions VirtualFieldBuilder::shape() const
 void VirtualFieldBuilder::build(const hdf5::node::Node &parent) const
 {
   if(!is_static())
+  {
+    bool has_map = false;
+    for(const auto &child: node())
+      if(child.first == "map")
+        has_map = true;
+    SkippedObjectsCollector::add(
+        "vds", parent, node(),
+        has_map ? "maps provided by datasources" : "vds without maps");
     return;
+  }
 
   std::string field_name = node().name();
   hdf5::node::Group parent_group;

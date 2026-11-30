@@ -12,6 +12,7 @@ set(SOURCES xml_test.cpp
 	        builder_fixture.cpp
 	        create_test.cpp
 	        vds_builder_test.cpp
+	        skipped_objects_test.cpp
 	        )
 	      
 	      

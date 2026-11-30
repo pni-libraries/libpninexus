@@ -9,6 +9,7 @@
 - resolve xml link targets with groups given by their types, e.g. '/NXentry/NXinstrument/detector/data', as the NeXus Data Writer
 - fix parsing of nexus path types with digits
 - create virtual datasets from xml vds tags with static maps, as the NeXus Data Writer
+- add create_from_string_with_report and create_from_file_with_report returning xml elements which cannot be built from the xml only, e.g. links with target datasources
 
 ## 3.6.0 - 2026-08-11
 - field attributes in xml builder changed to utf8 (https://github.com/pni-libraries/libpninexus/pull/283)
