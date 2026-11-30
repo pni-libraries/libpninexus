@@ -1,4 +1,6 @@
 set(HEADER_FILES ${CMAKE_CURRENT_SOURCE_DIR}/object_builder.hpp 
+	             ${CMAKE_CURRENT_SOURCE_DIR}/node.hpp
+	             ${CMAKE_CURRENT_SOURCE_DIR}/field_builder.hpp
 	             ${CMAKE_CURRENT_SOURCE_DIR}/group_builder.hpp
 	             ${CMAKE_CURRENT_SOURCE_DIR}/builder_factory.hpp
 	             ${CMAKE_CURRENT_SOURCE_DIR}/datatype_builder.hpp

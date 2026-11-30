@@ -23,7 +23,6 @@
 #pragma once
 
 #include <h5cpp/hdf5.hpp>
-#include <pni/nexus/xml/node.hpp>
 #include <pni/windows.hpp>
 #include <string>
 #include <vector>
@@ -31,6 +30,8 @@
 namespace pni {
 namespace nexus {
 namespace xml {
+
+class Node;
 
 //!
 //! @ingroup nexus_xml_classes

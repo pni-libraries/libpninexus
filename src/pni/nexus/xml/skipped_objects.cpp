@@ -22,6 +22,7 @@
 //
 
 #include <pni/nexus/xml/skipped_objects.hpp>
+#include <pni/nexus/xml/node.hpp>
 #include <boost/property_tree/xml_parser.hpp>
 #include <sstream>
 
