@@ -42,7 +42,9 @@ namespace xml {
 //!   of length 0 (the first one or the one given by the `grows`
 //!   attribute of the strategy) and all their dimensions are unlimited;
 //!   known tag attributes such as `signal`, `axis` and `primary` are
-//!   integers, `vector` is a float array.
+//!   integers, `vector` is a float array; links with datasources are
+//!   not created, also with a target attribute, as their targets are
+//!   provided by the datasources.
 //!
 enum class Dialect
 {

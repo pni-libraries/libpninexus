@@ -215,6 +215,33 @@ BOOST_AUTO_TEST_CASE(test_typed_attributes)
               hdf5::datatype::Class::String);
 }
 
+BOOST_AUTO_TEST_CASE(test_datasource_links)
+{
+  using namespace pni::nexus::xml;
+  const std::string xml =
+      "<group name=\"entry\" type=\"NXentry\">"
+      "<field name=\"counts\" type=\"NX_INT32\"/>"
+      "<link name=\"fallback\" target=\"/entry/counts\">"
+      "<datasource type=\"CLIENT\" name=\"target\"/></link>"
+      "</group>";
+  hdf5::node::Group nexdatas(root_group, "nexdatas");
+  SkippedObjects skipped = create_from_string_with_report(
+      nexdatas, xml, Dialect::NEXDATAS);
+  // the target is provided by the datasource, the attribute is a fallback
+  BOOST_REQUIRE_EQUAL(skipped.size(), 1u);
+  BOOST_CHECK_EQUAL(skipped[0].path, "/nexdatas/entry/fallback");
+  BOOST_CHECK(skipped[0].xml.find("target=\"/entry/counts\"") !=
+              std::string::npos);
+  hdf5::node::Group entry = nexdatas.nodes["entry"];
+  BOOST_CHECK(!entry.links.exists("fallback"));
+
+  hdf5::node::Group pninexus(root_group, "pninexus");
+  skipped = create_from_string_with_report(pninexus, xml);
+  BOOST_CHECK(skipped.empty());
+  entry = pninexus.nodes["entry"];
+  BOOST_CHECK(entry.links.exists("fallback"));
+}
+
 BOOST_AUTO_TEST_CASE(test_pninexus_dialect)
 {
   using namespace pni::nexus::xml;
