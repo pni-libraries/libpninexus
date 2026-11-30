@@ -1,6 +1,6 @@
 # ChangeLog
 
-## 3.X.Y - 2026-XX-YY
+## 3.7.0 - 2026-11-30
 - add ubuntu 26.10 tests (https://github.com/pni-libraries/libpninexus/pull/292)
 - change update the HDRI repository url (https://github.com/pni-libraries/libpninexus/pull/294)
 - fix NX_INT16 mapped to Int8, add NX_INT8, NX_POSINT, NX_NUMBER, NX_DATE_TIME and ISO8601 type names
