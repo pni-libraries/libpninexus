@@ -22,38 +22,64 @@
 //
 
 #include <pni/nexus/date_time.hpp>
+#include <cstdio>
 #include <boost/date_time/local_time_adjustor.hpp>
 #include <boost/date_time/c_local_time_adjustor.hpp>
 
 namespace pni {
 namespace nexus {
 
+namespace {
+
+//!
+//! offset to UTC as +HHMM or -HHMM
+//!
+std::string format_offset(const boost::posix_time::time_duration &delta)
+{
+  long minutes = static_cast<long>(delta.total_seconds() / 60);
+  char sign = minutes < 0 ? '-' : '+';
+  if(minutes < 0)
+    minutes = -minutes;
+
+  char buffer[32];
+  std::snprintf(buffer, sizeof(buffer), "%c%02ld%02ld",
+                sign, minutes / 60, minutes % 60);
+  return std::string(buffer);
+}
+
+//!
+//! local date-time string of a UTC time with the offset at that time
+//!
+std::string local_date_time_str(const boost::posix_time::ptime &utc_time)
+{
+  using namespace boost::posix_time;
+  typedef boost::date_time::c_local_adjustor<ptime> local_adj;
+
+  ptime local_time = local_adj::utc_to_local(utc_time);
+  return to_iso_extended_string(local_time) +
+         format_offset(local_time - utc_time);
+}
+
+} // anonymous namespace
+
 //---------------------------------------------------------------------
 std::string DateTime::__get_utc_delta()
 {
   using namespace boost::posix_time;
-  using namespace boost::gregorian;
 
   typedef boost::date_time::c_local_adjustor<ptime> local_adj;
   //get utc time
   ptime utc_time    = microsec_clock::universal_time();
   //convert universal time to local time
   ptime system_time = local_adj::utc_to_local(utc_time);
-  //compute difference between universal time and local
-  //time
-  time_duration delta = system_time - utc_time;
-
-  //assemble ouput string
-  char buffer[1024];
-  std::sprintf(buffer,"%+03li00",(long)delta.hours());
-
-  return std::string(buffer);
+  //difference between universal time and local time
+  return format_offset(system_time - utc_time);
 }
 
 //---------------------------------------------------------------------
 std::string DateTime::__get_date_time_str(const boost::posix_time::ptime &t)
 {
-
+  //t is a local time
   std::string dtime = to_iso_extended_string(t);
   std::string utc_delta = __get_utc_delta();
   return dtime+utc_delta;
@@ -63,21 +89,16 @@ std::string DateTime::__get_date_time_str(const boost::posix_time::ptime &t)
 std::string DateTime::get_date_time_str()
 {
   using namespace boost::posix_time;
-  using namespace boost::gregorian;
-
-  ptime t = microsec_clock::local_time();
-  return __get_date_time_str(t);
-
+  return local_date_time_str(microsec_clock::universal_time());
 }
 
 //---------------------------------------------------------------------
 std::string DateTime::get_date_time_str(const time_t &t)
 {
   using namespace boost::posix_time;
-  using namespace boost::gregorian;
-  return __get_date_time_str(from_time_t(t));
+  //time_t is a UTC time
+  return local_date_time_str(from_time_t(t));
 }
-
 
 } // namespace nexus
 } // namespace pni

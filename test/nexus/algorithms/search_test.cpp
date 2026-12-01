@@ -66,4 +66,27 @@ BOOST_AUTO_TEST_CASE(test_get_detectors_recursive)
   BOOST_CHECK(detectors[1].link().path().name() == "detector_2");
 }
 
+BOOST_AUTO_TEST_CASE(test_search_with_link_cycle)
+{
+  // a soft link to a parent group and a dangling link
+  node::Group instrument = entry.nodes["instrument"];
+  node::link(entry, instrument, hdf5::Path("loop"));
+  node::link(hdf5::Path("/does/not/exist"), instrument, hdf5::Path("dangling"));
+
+  nexus::GroupList detectors = nexus::search(entry,nexus::IsDetector(),true);
+  BOOST_CHECK(detectors.size() == 2);
+  nexus::GroupList entries = nexus::search(root_group,nexus::IsEntry(),true);
+  // entry_01 is also found once by the soft link /entry_01/instrument/loop
+  BOOST_CHECK(entries.size() == 4);
+}
+
+BOOST_AUTO_TEST_CASE(test_visit_links)
+{
+  std::vector<std::string> names;
+  nexus::visit_links(entry, [&](const node::Link &link)
+                     { names.push_back(link.path().name()); });
+  std::vector<std::string> expected = {"instrument","detector_1","detector_2"};
+  BOOST_CHECK(names == expected);
+}
+
 BOOST_AUTO_TEST_SUITE_END()

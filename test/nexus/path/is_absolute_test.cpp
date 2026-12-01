@@ -48,6 +48,9 @@ BOOST_AUTO_TEST_CASE(test_no)
   BOOST_CHECK(!is_absolute(Path::from_string(":NXinstrument")));
   BOOST_CHECK(!is_absolute(Path::from_string("instrument")));
   BOOST_CHECK(!is_absolute(Path::from_string("instrument:NXinstrument")));
+  // empty paths, e.g. attribute only
+  BOOST_CHECK(!is_absolute(Path()));
+  BOOST_CHECK(!is_absolute(Path::from_string("@units")));
 }
 
 BOOST_AUTO_TEST_SUITE_END()

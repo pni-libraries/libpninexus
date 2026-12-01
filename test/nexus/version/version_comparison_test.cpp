@@ -71,6 +71,19 @@ BOOST_AUTO_TEST_CASE(test_less_than)
   BOOST_CHECK_LT(nexus::Version(9,111,2),nexus::Version(10,12,1));
 }
 
+BOOST_AUTO_TEST_CASE(test_lexicographic_order)
+{
+  // a higher major version wins over lower minor and patch numbers
+  BOOST_CHECK(!(nexus::Version(2,0,0) < nexus::Version(1,5,0)));
+  BOOST_CHECK(!(nexus::Version(1,5,0) > nexus::Version(2,0,0)));
+  BOOST_CHECK(!(nexus::Version(1,2,9) < nexus::Version(1,1,0)));
+  BOOST_CHECK(!(nexus::Version(1,1,0) > nexus::Version(1,2,9)));
+  BOOST_CHECK(!(nexus::Version(2,0,0) <= nexus::Version(1,5,0)));
+  BOOST_CHECK(!(nexus::Version(1,5,0) >= nexus::Version(2,0,0)));
+  BOOST_CHECK_LT(nexus::Version(1,5,9),nexus::Version(2,0,0));
+  BOOST_CHECK_GT(nexus::Version(2,0,0),nexus::Version(1,5,9));
+}
+
 BOOST_AUTO_TEST_SUITE_END()
 
 

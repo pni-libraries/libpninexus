@@ -23,6 +23,8 @@
 #include <pni/nexus/path/utils.hpp>
 #include <pni/nexus/path/make_relative.hpp>
 #include <pni/nexus/containers.hpp>
+#include <pni/nexus/algorithms.hpp>
+#include <functional>
 #include <algorithm>
 
 namespace pni {
@@ -91,19 +93,63 @@ class RelativePathMatcher
 
 PathObjectList get_objects(const hdf5::node::Group &base, const std::string &str)
 {
-  return get_objects(base,Path::from_string(str));
+  // the string constructor removes '.' elements
+  return get_objects(base,Path(str));
 }
 
 
-  PathObjectList get_objects(const hdf5::node::Group &base, const char *str)
+PathObjectList get_objects(const hdf5::node::Group &base, const char *str)
 {
-  return get_objects(base,Path::from_string(std::string(str)));
+  return get_objects(base,Path(std::string(str)));
 }
 
+namespace {
 
-PathObjectList get_objects(const hdf5::node::Group &base, const Path &path)
+bool is_parent_element(const Path::Element &element)
+{
+  return element.first == ".." && element.second.empty();
+}
+
+//!
+//! resolves '..' elements: an element followed by '..' is removed with it,
+//! leading '..' elements of a relative path move the base to its parent
+//! (the root group is its own parent)
+//!
+void resolve_parents(hdf5::node::Group &base, Path &path)
+{
+  Path::ElementList elements;
+  bool absolute = is_absolute(path);
+  for(const auto &element: path)
+  {
+    if(!is_parent_element(element))
+      elements.push_back(element);
+    else if(!elements.empty() && !is_parent_element(elements.back()) &&
+            !is_root_element(elements.back()))
+      elements.pop_back();
+    else if(!absolute)
+      elements.push_back(element);
+  }
+
+  while(!elements.empty() && is_parent_element(elements.front()))
+  {
+    if(!base.link().path().is_root())
+      base = base.link().parent();
+    elements.pop_front();
+  }
+
+  Path resolved(path.filename(), elements, path.attribute());
+  path = resolved;
+}
+
+} // anonymous namespace
+
+
+PathObjectList get_objects(const hdf5::node::Group &group, const Path &input_path)
 {
   PathObjectList list;
+  hdf5::node::Group base = group;
+  Path path = input_path;
+  resolve_parents(base, path);
 
   if(path.has_attribute())
   {
@@ -132,15 +178,24 @@ PathObjectList get_objects(const hdf5::node::Group &base, const Path &path)
   }
   else
   {
-    auto iter_begin = hdf5::node::RecursiveLinkIterator::begin(base);
-    auto iter_end = hdf5::node::RecursiveLinkIterator::end(base);
-
-    if(is_absolute(path))
-      std::copy_if(iter_begin,iter_end,std::back_inserter(list),AbsolutePathMatcher(path));
-    else
+    if(path.size()==0)
     {
-      std::copy_if(iter_begin,iter_end,std::back_inserter(list),RelativePathMatcher(path,get_path(base)));
+      // an empty path refers to the base group itself
+      list.push_back(base);
+      return list;
     }
+
+    // visit_links() does not loop on cycles of links
+    std::function<bool(const hdf5::node::Link &)> matcher;
+    if(is_absolute(path))
+      matcher = AbsolutePathMatcher(path);
+    else
+      matcher = RelativePathMatcher(path,get_path(base));
+    visit_links(base, [&](const hdf5::node::Link &link)
+                {
+                  if(matcher(link))
+                    list.push_back(link);
+                });
   }
 
   return list;
