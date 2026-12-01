@@ -49,8 +49,11 @@ hdf5::Dimensions DimensionNodeHandler::dimensions(const Node &node,
                                                    unknown_allowed));
 
   if (rank > 0 && index_values.size() == 0){
+    // a rank without dim tags: all lengths are unknown if allowed (they
+    // become extendible), otherwise an empty first dimension
     for(size_t rk = 0; rk != rank; rk++)
-      index_values.push_back({rk, rk == 0 ? 0 : 1});
+      index_values.push_back({rk, unknown_allowed ? unknown_length() :
+                                  (rk == 0 ? 0 : 1)});
   }
   else if(rank != index_values.size())
   {

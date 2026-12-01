@@ -96,11 +96,14 @@ hdf5::Path resolve_target(const hdf5::node::Group &link_parent,
       std::string nxclass = element_class(current, *iter);
       if(!nxclass.empty())
       {
+        // only hard links are checked, opening dangling links or external
+        // links to files which do not exist yet would throw
         pni::nexus::IsBaseClass is_class(nxclass);
-        for(auto node: current.nodes)
-          if(is_class(node))
+        for(auto link: current.links)
+          if(link.type() == hdf5::node::LinkType::Hard &&
+             link.is_resolvable() && is_class(*link))
           {
-            name = node.link().path().name();
+            name = link.path().name();
             break;
           }
       }
