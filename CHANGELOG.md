@@ -1,6 +1,6 @@
 # ChangeLog
 
-## 3.X.Y - 2026-XX-YY
+## 3.7.0 - 2026-11-30
 - add ubuntu 26.10 tests (https://github.com/pni-libraries/libpninexus/pull/292)
 - change update the HDRI repository url (https://github.com/pni-libraries/libpninexus/pull/294)
 - fix NX_INT16 mapped to Int8, add NX_INT8, NX_POSINT, NX_NUMBER, NX_DATE_TIME and ISO8601 type names
@@ -8,6 +8,9 @@
 - create extendible xml fields for dimensions without numeric lengths, e.g. provided by datasources of the NeXus Data Writer
 - resolve xml link targets with groups given by their types, e.g. '/NXentry/NXinstrument/detector/data', as the NeXus Data Writer
 - fix parsing of nexus path types with digits
+- create virtual datasets from xml vds tags with static maps, as the NeXus Data Writer
+- add create_from_string_with_report and create_from_file_with_report returning xml elements which cannot be built from the xml only, e.g. links with target datasources
+- add the opt-in NEXDATAS xml dialect: STEP fields with datasources get growing unlimited dimensions, known tag attributes, e.g. signal, axis, primary and vector, get the types of the NeXus Data Writer and links with datasources are reported instead of created
 
 ## 3.6.0 - 2026-08-11
 - field attributes in xml builder changed to utf8 (https://github.com/pni-libraries/libpninexus/pull/283)

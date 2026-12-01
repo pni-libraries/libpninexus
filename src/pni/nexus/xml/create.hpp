@@ -25,6 +25,8 @@
 #include <h5cpp/core/filesystem.hpp>
 #include <h5cpp/hdf5.hpp>
 #include <pni/windows.hpp>
+#include <pni/nexus/xml/skipped_objects.hpp>
+#include <pni/nexus/xml/dialect.hpp>
 
 
 namespace pni {
@@ -53,6 +55,36 @@ PNINEXUS_EXPORT void create_from_file(const hdf5::node::Node &parent,const fs::p
 //! @param xml_data reference to the data string
 //!
 PNINEXUS_EXPORT void create_from_string(const hdf5::node::Node &parent,const std::string &xml_data);
+
+//!
+//! @ingroup nexus_xml_classes
+//! @brief create objects from an XML file and report skipped elements
+//!
+//! Elements which cannot be built from the XML only, e.g. links with
+//! target datasources or virtual datasets with maps filled during the
+//! scan, are returned.
+//!
+//! @param dialect the XML dialect, see Dialect
+//! @return the skipped elements
+//!
+PNINEXUS_EXPORT SkippedObjects create_from_file_with_report(const hdf5::node::Node &parent,
+                                                            const fs::path &xml_file,
+                                                            Dialect dialect = Dialect::PNINEXUS);
+
+//!
+//! @ingroup nexus_xml_classes
+//! @brief create objects from an XML string and report skipped elements
+//!
+//! Elements which cannot be built from the XML only, e.g. links with
+//! target datasources or virtual datasets with maps filled during the
+//! scan, are returned.
+//!
+//! @param dialect the XML dialect, see Dialect
+//! @return the skipped elements
+//!
+PNINEXUS_EXPORT SkippedObjects create_from_string_with_report(const hdf5::node::Node &parent,
+                                                              const std::string &xml_data,
+                                                              Dialect dialect = Dialect::PNINEXUS);
 
 
 } // namespace xml

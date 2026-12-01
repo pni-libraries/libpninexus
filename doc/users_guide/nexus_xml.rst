@@ -75,6 +75,150 @@ It should be mentioned that currently *libpninexus* does not use a validating
 parser which makes error detection rather difficult. 
 
 
+XML of the NeXus Data Writer
+============================
+
+Since version 3.7.0 *libpninexus* also reads the XML configurations of the
+`NeXus Data Writer <https://nexdatas.github.io/nxsdatawriter>`_ (nexdatas),
+e.g. merged components of the NeXus Configuration Server:
+
+* the type names ``NX_INT8``, ``NX_POSINT`` (``uint64``), ``NX_NUMBER``
+  (``float64``), ``NX_DATE_TIME`` and ``ISO8601`` (strings),
+* groups without a ``name`` attribute, which are named by their types
+  without the ``NX`` prefix, e.g. ``entry`` for ``NXentry``,
+* dimensions without numeric lengths, e.g. lengths provided by datasources,
+  which give extendible fields with an initial length 0,
+* link targets with groups given by their types, e.g.
+  ``/NXentry/NXinstrument/detector/data``,
+* virtual datasets defined by ``vds`` tags with static maps.
+
+Fields with datasources are created without data. Their data are written
+later, e.g. by the NeXus Data Writer or nxsblisswriter.
+
+Virtual datasets
+----------------
+
+A ``vds`` tag creates a virtual dataset. Every ``map`` describes a block of
+it, e.g.
+
+.. code-block:: xml
+
+   <vds name="data" type="NX_INT32" units="counts">
+     <dimensions rank="2">
+       <dim index="1" value="10"/>
+       <dim index="2" value="5"/>
+     </dimensions>
+     <map target="scan_00001.h5://entry/data">
+       <dimensions rank="2">
+         <dim index="1" value="5"/>
+         <dim index="2" value="5"/>
+       </dimensions>
+     </map>
+     <map filename="scan_00002.h5" fieldpath="/entry/data">
+       <dimensions rank="2">
+         <dim index="1" value="5"/>
+         <dim index="2" value="5"/>
+       </dimensions>
+     </map>
+   </vds>
+
+* The source of a map is given by ``target``, i.e. ``file.h5://path``,
+  ``file.h5::/path``, ``h5file:/...`` or ``/path`` in the same file, or by
+  ``filename`` and ``fieldpath`` (``/data`` by default).
+* Maps without a ``selection`` are stacked along the first dimension.
+  A ``selection`` with ``slab`` (``offset``, ``block``, ``count``,
+  ``stride``) or ``slice`` (``start``, ``stop``, ``step``) tags places the
+  block in the virtual dataset. Indices are 1-based.
+* A ``sourceview`` with ``dimensions`` and a ``selection`` selects a part of
+  the source dataset, otherwise the whole source is used.
+* Lengths of the virtual dataset which are missing or are not numbers are
+  computed from the maps.
+
+Maps with datasources are filled during the scan, so a ``vds`` with such
+a map is not created. Virtual datasets require HDF5 1.10 or newer.
+
+Skipped elements
+----------------
+
+Elements which cannot be built from the XML only, i.e. links with target
+datasources and virtual datasets with maps filled during the scan, are not
+created. :cpp:func:`create_from_string_with_report` and
+:cpp:func:`create_from_file_with_report` create the same objects as
+:cpp:func:`create_from_string` and :cpp:func:`create_from_file` and return
+the skipped elements
+
+.. code-block:: cpp
+
+   nexus::xml::SkippedObjects skipped =
+       nexus::xml::create_from_string_with_report(root_group, xml);
+   for(const auto &object: skipped)
+   {
+     // e.g. "link", "/entry/data/pixel_mask",
+     //      "link target provided by a datasource", "<link ...>...</link>"
+     std::cout << object.tag << " " << object.path << " "
+               << object.reason << " " << object.xml << std::endl;
+   }
+
+``xml`` contains the skipped element, so the caller can create the object
+when the data of its datasources are known.
+
+The nexdatas dialect
+--------------------
+
+A few objects of the NeXus Data Writer differ from the objects created by
+*libpninexus* from the same XML. To keep the files of existing users
+unchanged, they are created only with the opt-in ``NEXDATAS`` dialect
+
+.. code-block:: cpp
+
+   nexus::xml::create_from_string_with_report(root_group, xml,
+                                              nexus::xml::Dialect::NEXDATAS);
+
++-------------------------------------+--------------------+------------------------+
+| XML                                 | ``PNINEXUS``       | ``NEXDATAS``           |
+|                                     | (default)          |                        |
++=====================================+====================+========================+
+| STEP field with a datasource and    | shape ``(4, 5)``,  | shape ``(0, 4, 5)``,   |
+| dimensions ``4`` and ``5``          | maximum shape      | all dimensions         |
+|                                     | ``(unlimited, 5)`` | unlimited, chunk       |
+|                                     |                    | ``(1, 4, 5)``          |
++-------------------------------------+--------------------+------------------------+
+| ``<strategy mode="STEP"             | ignored            | the growing dimension  |
+| grows="2"/>``                       |                    | is the second one      |
++-------------------------------------+--------------------+------------------------+
+| STEP string field with a datasource | scalar             | shape ``(0,)``,        |
+|                                     |                    | unlimited              |
++-------------------------------------+--------------------+------------------------+
+| ``signal``, ``axis``, ``offset``,   | strings            | 64-bit integers        |
+| ``stride``, ``restricts``,          |                    |                        |
+| ``minOccus``, ``maxOccus``          |                    |                        |
++-------------------------------------+--------------------+------------------------+
+| ``primary``                         | string             | 32-bit integer         |
++-------------------------------------+--------------------+------------------------+
+| ``ignoreExtraGroups``,              | strings            | booleans               |
+| ``ignoreExtraFields``,              |                    |                        |
+| ``ignoreExtraAttributes``           |                    |                        |
++-------------------------------------+--------------------+------------------------+
+| ``vector``                          | string             | array of floats        |
++-------------------------------------+--------------------+------------------------+
+| link with a ``target`` and          | created with       | skipped, the target is |
+| a datasource                        | the target         | provided by the        |
+|                                     |                    | datasource             |
++-------------------------------------+--------------------+------------------------+
+| field text with ``$datasources.``   | written as data    | not written            |
++-------------------------------------+--------------------+------------------------+
+
+Attribute values which are not numbers are written as strings, e.g.
+``signal="data"`` of an ``NXdata`` group. A ``chunk`` tag of a STEP field
+can omit the growing dimension.
+
+In Python, i.e. python-pninexus, the functions are available as
+
+.. code-block:: python
+
+   skipped = nexus.create_from_string_with_report(root, xml, "nexdatas")
+
+
 NeXus XML tags
 ==============
 
