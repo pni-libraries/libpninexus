@@ -177,6 +177,26 @@ BOOST_AUTO_TEST_CASE(search_single_attribute_with_dot)
   BOOST_CHECK(result.size() == 1);
 }
 
+BOOST_AUTO_TEST_CASE(search_relative_without_nxroot)
+{
+  // a plain HDF5 file without NX_class at the root group
+  hdf5::file::File plain = hdf5::file::create("plain.h5",
+                                              hdf5::file::AccessFlags::Truncate);
+  hdf5::node::Group entry = nexus::BaseClassFactory::create(plain.root(),
+                                                            "entry","NXentry");
+  hdf5::node::Group data = nexus::BaseClassFactory::create(entry,"data",
+                                                           "NXdata");
+  hdf5::node::Dataset(data,"y",hdf5::datatype::create<int>(),
+                      hdf5::dataspace::Scalar());
+
+  nexus::DatasetList result = nexus::get_objects(entry,"data/y");
+  BOOST_CHECK(result.size() == 1);
+  result = nexus::get_objects(entry,nexus::Path(":NXdata/y"));
+  BOOST_CHECK(result.size() == 1);
+  nexus::GroupList entries = nexus::get_objects(plain.root(),
+                                                nexus::Path("/:NXentry"));
+  BOOST_CHECK(entries.size() == 1);
+}
 
 BOOST_AUTO_TEST_SUITE_END()
 BOOST_AUTO_TEST_SUITE_END()

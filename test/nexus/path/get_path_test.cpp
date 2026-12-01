@@ -72,6 +72,16 @@ BOOST_AUTO_TEST_CASE(test_entry_only)
   BOOST_CHECK(nexus::Path::to_string(nxp) == "GetPathFixture1.nxs://scan_1:NXentry");
 }
 
+BOOST_AUTO_TEST_CASE(test_without_nxroot)
+{
+  // the root group of a plain HDF5 file is treated as NXroot
+  hdf5::file::File plain = hdf5::file::create("GetPathPlain.h5",
+                                              hdf5::file::AccessFlags::Truncate);
+  hdf5::node::Group entry(plain.root(),"entry");
+  nexus::Path nxp = nexus::get_path(entry);
+  BOOST_CHECK(nexus::is_absolute(nxp));
+  BOOST_CHECK(nexus::Path::to_string(nxp) == "GetPathPlain.h5://entry");
+}
 
 BOOST_AUTO_TEST_SUITE_END()
 BOOST_AUTO_TEST_SUITE_END()

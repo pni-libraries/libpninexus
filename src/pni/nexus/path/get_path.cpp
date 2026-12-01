@@ -24,6 +24,7 @@
 #include <pni/nexus/path/path.hpp>
 #include <pni/nexus/path/utils.hpp>
 #include <pni/nexus/containers.hpp>
+#include <pni/nexus/predicates.hpp>
 #include <algorithm>
 
 namespace pni {
@@ -41,13 +42,12 @@ Path::Element get_group_element(const hdf5::node::Group &group)
     group_name = group_path.name();
 
   //--------------check the class of a group-------------------
-  std::string group_class;
-  if(group.attributes.exists("NX_class"))
-  {
-    hdf5::attribute::Attribute nx_class = group.attributes["NX_class"];
-    hdf5::datatype::String file_type = nx_class.datatype();
-    nx_class.read(group_class,file_type);
-  }
+  std::string group_class = get_nx_class(group);
+
+  // the root group of files without NX_class (e.g. plain HDF5 files)
+  // is treated as NXroot, as root elements of parsed paths
+  if(group_name == "/" && group_class.empty())
+    group_class = "NXroot";
 
   return {group_name,group_class};
 }

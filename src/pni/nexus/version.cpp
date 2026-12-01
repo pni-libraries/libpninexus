@@ -23,6 +23,7 @@
 
 #include <pni/nexus/version.hpp>
 #include <sstream>
+#include <tuple>
 #include <boost/lexical_cast.hpp>
 #include <stdexcept>
 
@@ -143,16 +144,8 @@ bool operator<=(const Version &lhs,const Version &rhs)
 
 bool operator<(const Version &lhs,const Version &rhs)
 {
-  if(lhs.major()<rhs.major())
-    return true;
-
-  if(lhs.minor() < rhs.minor())
-    return true;
-
-  if(lhs.patch() < rhs.patch())
-    return true;
-
-  return false;
+  return std::make_tuple(lhs.major(),lhs.minor(),lhs.patch()) <
+         std::make_tuple(rhs.major(),rhs.minor(),rhs.patch());
 }
 
 bool operator>=(const Version &lhs,const Version &rhs)
@@ -162,16 +155,8 @@ bool operator>=(const Version &lhs,const Version &rhs)
 
 bool operator>(const Version &lhs,const Version &rhs)
 {
-  if(lhs.major() > rhs.major())
-    return true;
-
-  if(lhs.minor() > rhs.minor())
-    return true;
-
-  if(lhs.patch() > rhs.patch())
-    return true;
-
-  return false;
+  return std::make_tuple(lhs.major(),lhs.minor(),lhs.patch()) >
+         std::make_tuple(rhs.major(),rhs.minor(),rhs.patch());
 }
 
 std::ostream &operator<<(std::ostream &stream,const Version &v)

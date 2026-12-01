@@ -138,11 +138,12 @@ hdf5::dataspace::Simple FieldBuilder::construct_growing_dataspace(
   auto has_chunk_node = node().get_child_optional("chunk");
   if(has_chunk_node)
   {
-    // the chunk can omit the growing dimension
+    // the chunk can omit the growing dimension, it gets 1 at the
+    // grows position
     hdf5::Dimensions user_chunk =
         DimensionNodeHandler::dimensions(Node(has_chunk_node.get()));
     if(user_chunk.size() + 1 == current_dimensions.size())
-      user_chunk.insert(user_chunk.begin(), 1);
+      user_chunk.insert(user_chunk.begin() + position, 1);
     if(user_chunk.size() == current_dimensions.size() &&
        std::find(user_chunk.begin(), user_chunk.end(), 0) == user_chunk.end())
       chunk = user_chunk;

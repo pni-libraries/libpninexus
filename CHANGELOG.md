@@ -11,6 +11,15 @@
 - create virtual datasets from xml vds tags with static maps, as the NeXus Data Writer
 - add create_from_string_with_report and create_from_file_with_report returning xml elements which cannot be built from the xml only, e.g. links with target datasources
 - add the opt-in NEXDATAS xml dialect: STEP fields with datasources get growing unlimited dimensions, known tag attributes, e.g. signal, axis, primary and vector, get the types of the NeXus Data Writer and links with datasources are reported instead of created
+- add virtual destructors to the value and array holder interfaces of the type erasures
+- pni::exception::what() returns the description (or the name) of the exception
+- fix the xml chunk of growing fields without the growing dimension: 1 is inserted at the grows position
+- xml link targets given by types skip dangling and external links
+- name xml groups without names only by types with the NX prefix
+- treat the root group without NX_class, e.g. of plain HDF5 files, as NXroot in nexus paths
+- read NX_class attributes with padding (e.g. fixed-length strings) and ignore non-string NX_class attributes, add get_nx_class
+- remove all '.' elements from nexus paths
+- fix Version comparison operators
 
 ## 3.6.0 - 2026-08-11
 - field attributes in xml builder changed to utf8 (https://github.com/pni-libraries/libpninexus/pull/283)

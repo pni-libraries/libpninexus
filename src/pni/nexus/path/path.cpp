@@ -109,14 +109,10 @@ Path::Path(const fs::path &file,
 //-------------------------------------------------------------------------
 void Path::remove_dots()
 {
-  if(size()!=0)
-  {
-    auto new_pos = std::remove_if(_elements.begin(),_elements.end(),
-                                  [](const Element &element)
-                                  { return element.first == "."; });
-    if(new_pos!=_elements.end())
-      _elements.erase(new_pos);
-  }
+  _elements.erase(std::remove_if(_elements.begin(),_elements.end(),
+                                 [](const Element &element)
+                                 { return element.first == "."; }),
+                  _elements.end());
 }
 
 //-------------------------------------------------------------------------
