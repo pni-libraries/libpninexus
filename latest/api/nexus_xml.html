@@ -6,11 +6,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>NeXus XML functions &#8212; libpninexus 3.6.0 documentation</title>
+    <title>NeXus XML functions &#8212; libpninexus 3.7.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
     <link rel="stylesheet" type="text/css" href="../_static/bizstyle.css?v=f6a2cb11" />
     
-    <script src="../_static/documentation_options.js?v=5349f462"></script>
+    <script src="../_static/documentation_options.js?v=229cbe3b"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/bizstyle.js"></script>
@@ -35,7 +35,7 @@
         <li class="right" >
           <a href="nexus_algorithm.html" title="Algorithms"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">libpninexus 3.6.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">libpninexus 3.7.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >API documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="nexus.html" accesskey="U">NeXus API</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">NeXus XML functions</a></li> 
@@ -85,6 +85,247 @@
 </dd></dl>
 
 </section>
+<section id="nexus-xml-create-from-file-with-report">
+<h2><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">nexus::xml::create_from_file_with_report()</span></code><a class="headerlink" href="#nexus-xml-create-from-file-with-report" title="Link to this heading">¶</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml28create_from_file_with_reportERKN4hdf54node4NodeERKN2fs4pathE7Dialect">
+<span id="_CPPv3N3pni5nexus3xml28create_from_file_with_reportERKN4hdf54node4NodeERKN2fs4pathE7Dialect"></span><span id="_CPPv2N3pni5nexus3xml28create_from_file_with_reportERKN4hdf54node4NodeERKN2fs4pathE7Dialect"></span><span id="pni::nexus::xml::create_from_file_with_report__hdf5::node::NodeCR.fs::pathCR.Dialect"></span><span class="target" id="namespacepni_1_1nexus_1_1xml_1a0895e82ee8fa2519aa0a5659375b8ce7"></span><span class="pre">PNINEXUS_EXPORT</span><span class="w"> </span><span class="n"><span class="pre">SkippedObjects</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">pni</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">nexus</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">xml</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">create_from_file_with_report</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">hdf5</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Node</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parent</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">fs</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">path</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">xml_file</span></span>, <a class="reference internal" href="#_CPPv4N3pni5nexus3xml7DialectE" title="pni::nexus::xml::Dialect"><span class="n"><span class="pre">Dialect</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">dialect</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3pni5nexus3xml7DialectE" title="pni::nexus::xml::Dialect"><span class="n"><span class="pre">Dialect</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3pni5nexus3xml7Dialect8PNINEXUSE" title="pni::nexus::xml::Dialect::PNINEXUS"><span class="n"><span class="pre">PNINEXUS</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml28create_from_file_with_reportERKN4hdf54node4NodeERKN2fs4pathE7Dialect" title="Link to this definition">¶</a><br /></dt>
+<dd><p>create objects from an XML file and report skipped elements </p>
+<p>Elements which cannot be built from the XML only, e.g. links with target datasources or virtual datasets with maps filled during the scan, are returned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dialect</strong> – the XML dialect, see Dialect </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the skipped elements </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="nexus-xml-create-from-string-with-report">
+<h2><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">nexus::xml::create_from_string_with_report()</span></code><a class="headerlink" href="#nexus-xml-create-from-string-with-report" title="Link to this heading">¶</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml30create_from_string_with_reportERKN4hdf54node4NodeERKNSt6stringE7Dialect">
+<span id="_CPPv3N3pni5nexus3xml30create_from_string_with_reportERKN4hdf54node4NodeERKNSt6stringE7Dialect"></span><span id="_CPPv2N3pni5nexus3xml30create_from_string_with_reportERKN4hdf54node4NodeERKNSt6stringE7Dialect"></span><span id="pni::nexus::xml::create_from_string_with_report__hdf5::node::NodeCR.ssCR.Dialect"></span><span class="target" id="namespacepni_1_1nexus_1_1xml_1aee126da2eccc646a8814c3a83e2265cf"></span><span class="pre">PNINEXUS_EXPORT</span><span class="w"> </span><span class="n"><span class="pre">SkippedObjects</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">pni</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">nexus</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">xml</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">create_from_string_with_report</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">hdf5</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Node</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parent</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">xml_data</span></span>, <a class="reference internal" href="#_CPPv4N3pni5nexus3xml7DialectE" title="pni::nexus::xml::Dialect"><span class="n"><span class="pre">Dialect</span></span></a><span class="w"> </span><span class="n sig-param"><span class="pre">dialect</span></span><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3pni5nexus3xml7DialectE" title="pni::nexus::xml::Dialect"><span class="n"><span class="pre">Dialect</span></span></a><span class="p"><span class="pre">::</span></span><a class="reference internal" href="#_CPPv4N3pni5nexus3xml7Dialect8PNINEXUSE" title="pni::nexus::xml::Dialect::PNINEXUS"><span class="n"><span class="pre">PNINEXUS</span></span></a><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml30create_from_string_with_reportERKN4hdf54node4NodeERKNSt6stringE7Dialect" title="Link to this definition">¶</a><br /></dt>
+<dd><p>create objects from an XML string and report skipped elements </p>
+<p>Elements which cannot be built from the XML only, e.g. links with target datasources or virtual datasets with maps filled during the scan, are returned.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>dialect</strong> – the XML dialect, see Dialect </p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>the skipped elements </p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="nexus-xml-dialect">
+<h2><code class="xref cpp cpp-enum docutils literal notranslate"><span class="pre">nexus::xml::Dialect</span></code><a class="headerlink" href="#nexus-xml-dialect" title="Link to this heading">¶</a></h2>
+<dl class="cpp enum-class">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml7DialectE">
+<span id="_CPPv3N3pni5nexus3xml7DialectE"></span><span id="_CPPv2N3pni5nexus3xml7DialectE"></span><span class="target" id="namespacepni_1_1nexus_1_1xml_1a6fdd2ac109981fd4d2b8dbd379d824b1"></span><span class="k"><span class="pre">enum</span></span><span class="w"> </span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">pni</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">nexus</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">xml</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">Dialect</span></span></span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml7DialectE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>XML dialect. </p>
+<p>The dialects differ in the objects they create from the same XML:</p>
+<p><ul class="simple">
+<li><p>PNINEXUS (default): the current behaviour of libpninexus.</p></li>
+<li><p>NEXDATAS: as the NeXus Data Writer, i.e. fields with <code class="docutils literal notranslate"><span class="pre">&lt;strategy</span> <span class="pre">mode=&quot;STEP&quot;/&gt;</span></code> and a datasource get a growing dimension of length 0 (the first one or the one given by the <code class="docutils literal notranslate"><span class="pre">grows</span></code> attribute of the strategy) and all their dimensions are unlimited; known tag attributes such as <code class="docutils literal notranslate"><span class="pre">signal</span></code>, <code class="docutils literal notranslate"><span class="pre">axis</span></code> and <code class="docutils literal notranslate"><span class="pre">primary</span></code> are integers, <code class="docutils literal notranslate"><span class="pre">vector</span></code> is a float array; links with datasources are not created, also with a target attribute, as their targets are provided by the datasources. </p></li>
+</ul>
+</p>
+<p><em>Values:</em></p>
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml7Dialect8PNINEXUSE">
+<span id="_CPPv3N3pni5nexus3xml7Dialect8PNINEXUSE"></span><span id="_CPPv2N3pni5nexus3xml7Dialect8PNINEXUSE"></span><span class="target" id="namespacepni_1_1nexus_1_1xml_1a6fdd2ac109981fd4d2b8dbd379d824b1a9c88ace4157fb8037b7cff798b3a4c19"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">PNINEXUS</span></span></span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml7Dialect8PNINEXUSE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+<dl class="cpp enumerator">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml7Dialect8NEXDATASE">
+<span id="_CPPv3N3pni5nexus3xml7Dialect8NEXDATASE"></span><span id="_CPPv2N3pni5nexus3xml7Dialect8NEXDATASE"></span><span class="target" id="namespacepni_1_1nexus_1_1xml_1a6fdd2ac109981fd4d2b8dbd379d824b1a399dc824ef392a4974bf476fc1dfc55e"></span><span class="k"><span class="pre">enumerator</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">NEXDATAS</span></span></span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml7Dialect8NEXDATASE" title="Link to this definition">¶</a><br /></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="nexus-xml-dialectscope">
+<h2><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">nexus::xml::DialectScope</span></code><a class="headerlink" href="#nexus-xml-dialectscope" title="Link to this heading">¶</a></h2>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml12DialectScopeE">
+<span id="_CPPv3N3pni5nexus3xml12DialectScopeE"></span><span id="_CPPv2N3pni5nexus3xml12DialectScopeE"></span><span id="pni::nexus::xml::DialectScope"></span><span class="target" id="classpni_1_1nexus_1_1xml_1_1DialectScope"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">DialectScope</span></span></span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml12DialectScopeE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>sets the XML dialect of the current thread while it exists </p>
+<p>Builders use the dialect of the innermost scope, PNINEXUS without a scope. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml12DialectScope7currentEv">
+<span id="_CPPv3N3pni5nexus3xml12DialectScope7currentEv"></span><span id="_CPPv2N3pni5nexus3xml12DialectScope7currentEv"></span><span id="pni::nexus::xml::DialectScope::current"></span><span class="target" id="classpni_1_1nexus_1_1xml_1_1DialectScope_1ac5b2ea3135109b75a7a2159148ca4787"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><a class="reference internal" href="#_CPPv4N3pni5nexus3xml7DialectE" title="pni::nexus::xml::Dialect"><span class="n"><span class="pre">Dialect</span></span></a><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">current</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml12DialectScope7currentEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>the dialect of the current thread </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="nexus-xml-write-tag-attribute">
+<h2><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">nexus::xml::write_tag_attribute()</span></code><a class="headerlink" href="#nexus-xml-write-tag-attribute" title="Link to this heading">¶</a></h2>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml19write_tag_attributeERKN4hdf54node4NodeERKNSt6stringERKNSt6stringE">
+<span id="_CPPv3N3pni5nexus3xml19write_tag_attributeERKN4hdf54node4NodeERKNSt6stringERKNSt6stringE"></span><span id="_CPPv2N3pni5nexus3xml19write_tag_attributeERKN4hdf54node4NodeERKNSt6stringERKNSt6stringE"></span><span id="pni::nexus::xml::write_tag_attribute__hdf5::node::NodeCR.ssCR.ssCR"></span><span class="target" id="namespacepni_1_1nexus_1_1xml_1a2c6e0ad7236885daf926f2399c157c05"></span><span class="pre">PNINEXUS_EXPORT</span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-prename descclassname"><span class="n"><span class="pre">pni</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">nexus</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">xml</span></span><span class="p"><span class="pre">::</span></span></span><span class="sig-name descname"><span class="n"><span class="pre">write_tag_attribute</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">hdf5</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Node</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">object</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">name</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">value</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml19write_tag_attributeERKN4hdf54node4NodeERKNSt6stringERKNSt6stringE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>writes an XML tag attribute as an HDF5 attribute </p>
+<p>Attributes are UTF-8 strings. In the NEXDATAS dialect the known attributes of the NeXus Data Writer get its types: <code class="docutils literal notranslate"><span class="pre">signal</span></code>, <code class="docutils literal notranslate"><span class="pre">axis</span></code>, <code class="docutils literal notranslate"><span class="pre">offset</span></code>, <code class="docutils literal notranslate"><span class="pre">stride</span></code>, <code class="docutils literal notranslate"><span class="pre">restricts</span></code>, <code class="docutils literal notranslate"><span class="pre">minOccus</span></code> and <code class="docutils literal notranslate"><span class="pre">maxOccus</span></code> are 64-bit integers, <code class="docutils literal notranslate"><span class="pre">primary</span></code> is a 32-bit integer, <code class="docutils literal notranslate"><span class="pre">ignoreExtraGroups</span></code>, <code class="docutils literal notranslate"><span class="pre">ignoreExtraFields</span></code> and <code class="docutils literal notranslate"><span class="pre">ignoreExtraAttributes</span></code> are booleans and <code class="docutils literal notranslate"><span class="pre">vector</span></code> is an array of floats. Values which cannot be converted are written as strings.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>object</strong> – the object of the attribute </p></li>
+<li><p><strong>name</strong> – the attribute name </p></li>
+<li><p><strong>value</strong> – the attribute value </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="nexus-xml-skippedobject">
+<h2><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">nexus::xml::SkippedObject</span></code><a class="headerlink" href="#nexus-xml-skippedobject" title="Link to this heading">¶</a></h2>
+<dl class="cpp struct">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml13SkippedObjectE">
+<span id="_CPPv3N3pni5nexus3xml13SkippedObjectE"></span><span id="_CPPv2N3pni5nexus3xml13SkippedObjectE"></span><span id="pni::nexus::xml::SkippedObject"></span><span class="target" id="structpni_1_1nexus_1_1xml_1_1SkippedObject"></span><span class="k"><span class="pre">struct</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SkippedObject</span></span></span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml13SkippedObjectE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>an XML element which was not built </p>
+<p>Elements whose content is provided by datasources of the NeXus Data Writer, e.g. links with target datasources or virtual datasets with maps filled during the scan, cannot be built from the XML only. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-members">Public Members</p>
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml13SkippedObject3tagE">
+<span id="_CPPv3N3pni5nexus3xml13SkippedObject3tagE"></span><span id="_CPPv2N3pni5nexus3xml13SkippedObject3tagE"></span><span id="pni::nexus::xml::SkippedObject::tag__ss"></span><span class="target" id="structpni_1_1nexus_1_1xml_1_1SkippedObject_1a9b193b631508630d2e568e29b3de99a4"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">tag</span></span></span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml13SkippedObject3tagE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>tag of the element, e.g. <code class="docutils literal notranslate"><span class="pre">link</span></code> or <code class="docutils literal notranslate"><span class="pre">vds</span></code></p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml13SkippedObject4pathE">
+<span id="_CPPv3N3pni5nexus3xml13SkippedObject4pathE"></span><span id="_CPPv2N3pni5nexus3xml13SkippedObject4pathE"></span><span id="pni::nexus::xml::SkippedObject::path__ss"></span><span class="target" id="structpni_1_1nexus_1_1xml_1_1SkippedObject_1a0f8856f237748a8b610953cbe21855fa"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">path</span></span></span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml13SkippedObject4pathE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>HDF5 path of the object which was not created. </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml13SkippedObject6reasonE">
+<span id="_CPPv3N3pni5nexus3xml13SkippedObject6reasonE"></span><span id="_CPPv2N3pni5nexus3xml13SkippedObject6reasonE"></span><span id="pni::nexus::xml::SkippedObject::reason__ss"></span><span class="target" id="structpni_1_1nexus_1_1xml_1_1SkippedObject_1ab0148beff912e8e15db4a4e1130bc85c"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">reason</span></span></span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml13SkippedObject6reasonE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>reason why the object was not created </p>
+</dd></dl>
+
+<dl class="cpp var">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml13SkippedObject3xmlE">
+<span id="_CPPv3N3pni5nexus3xml13SkippedObject3xmlE"></span><span id="_CPPv2N3pni5nexus3xml13SkippedObject3xmlE"></span><span id="pni::nexus::xml::SkippedObject::xml__ss"></span><span class="target" id="structpni_1_1nexus_1_1xml_1_1SkippedObject_1ac408e33c431cd8e769d61c563892f467"></span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">xml</span></span></span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml13SkippedObject3xmlE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>the XML element </p>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="nexus-xml-skippedobjectscollector">
+<h2><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">nexus::xml::SkippedObjectsCollector</span></code><a class="headerlink" href="#nexus-xml-skippedobjectscollector" title="Link to this heading">¶</a></h2>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml23SkippedObjectsCollectorE">
+<span id="_CPPv3N3pni5nexus3xml23SkippedObjectsCollectorE"></span><span id="_CPPv2N3pni5nexus3xml23SkippedObjectsCollectorE"></span><span id="pni::nexus::xml::SkippedObjectsCollector"></span><span class="target" id="classpni_1_1nexus_1_1xml_1_1SkippedObjectsCollector"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">SkippedObjectsCollector</span></span></span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml23SkippedObjectsCollectorE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>collects skipped XML elements while it exists </p>
+<p>Builders report skipped elements with <a class="reference internal" href="#classpni_1_1nexus_1_1xml_1_1SkippedObjectsCollector_1a6828738b4925078b6558ef5f2233ff7d"><span class="std std-ref">add()</span></a>. They are appended to the list of the innermost collector of the current thread. Without a collector they are not recorded.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">SkippedObjects</span> <span class="n">skipped</span><span class="p">;</span>
+<span class="p">{</span>
+  <span class="n">SkippedObjectsCollector</span> <span class="n">collector</span><span class="p">(</span><span class="n">skipped</span><span class="p">);</span>
+  <span class="n">builder</span><span class="o">.</span><span class="n">build</span><span class="p">(</span><span class="n">root</span><span class="p">);</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-static-functions">Public Static Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml23SkippedObjectsCollector3addERKNSt6stringERKN4hdf54node4NodeERK4NodeRKNSt6stringE">
+<span id="_CPPv3N3pni5nexus3xml23SkippedObjectsCollector3addERKNSt6stringERKN4hdf54node4NodeERK4NodeRKNSt6stringE"></span><span id="_CPPv2N3pni5nexus3xml23SkippedObjectsCollector3addERKNSt6stringERKN4hdf54node4NodeERK4NodeRKNSt6stringE"></span><span id="pni::nexus::xml::SkippedObjectsCollector::add__ssCR.hdf5::node::NodeCR.NodeCR.ssCR"></span><span class="target" id="classpni_1_1nexus_1_1xml_1_1SkippedObjectsCollector_1a6828738b4925078b6558ef5f2233ff7d"></span><span class="k"><span class="pre">static</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">add</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">tag</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">hdf5</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Node</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parent</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">Node</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">element</span></span>, <span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">std</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">string</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">reason</span></span><span class="sig-paren">)</span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml23SkippedObjectsCollector3addERKNSt6stringERKN4hdf54node4NodeERK4NodeRKNSt6stringE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>reports a skipped element </p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>tag</strong> – tag of the element </p></li>
+<li><p><strong>parent</strong> – the parent object of the element </p></li>
+<li><p><strong>element</strong> – the XML element </p></li>
+<li><p><strong>reason</strong> – the reason why the element was skipped </p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
+<section id="nexus-xml-virtualfieldbuilder">
+<h2><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">nexus::xml::VirtualFieldBuilder</span></code><a class="headerlink" href="#nexus-xml-virtualfieldbuilder" title="Link to this heading">¶</a></h2>
+<dl class="cpp class">
+<dt class="sig sig-object cpp" id="_CPPv4N3pni5nexus3xml19VirtualFieldBuilderE">
+<span id="_CPPv3N3pni5nexus3xml19VirtualFieldBuilderE"></span><span id="_CPPv2N3pni5nexus3xml19VirtualFieldBuilderE"></span><span id="pni::nexus::xml::VirtualFieldBuilder"></span><span class="target" id="classpni_1_1nexus_1_1xml_1_1VirtualFieldBuilder"></span><span class="k"><span class="pre">class</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">VirtualFieldBuilder</span></span></span><span class="w"> </span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="k"><span class="pre">public</span></span><span class="w"> </span><span class="n"><span class="pre">pni</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">nexus</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">xml</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">ObjectBuilder</span></span><a class="headerlink" href="#_CPPv4N3pni5nexus3xml19VirtualFieldBuilderE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>builder for virtual datasets </p>
+<p>Builds a virtual dataset from a <code class="docutils literal notranslate"><span class="pre">vds</span></code> tag as used by the NeXus Data Writer, e.g.</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="o">&lt;</span><span class="n">vds</span> <span class="n">name</span><span class="o">=</span><span class="s2">&quot;data&quot;</span> <span class="nb">type</span><span class="o">=</span><span class="s2">&quot;NX_INT32&quot;</span> <span class="n">units</span><span class="o">=</span><span class="s2">&quot;counts&quot;</span><span class="o">&gt;</span>
+  <span class="o">&lt;</span><span class="n">dimensions</span> <span class="n">rank</span><span class="o">=</span><span class="s2">&quot;2&quot;</span><span class="o">&gt;</span>
+    <span class="o">&lt;</span><span class="n">dim</span> <span class="n">index</span><span class="o">=</span><span class="s2">&quot;1&quot;</span> <span class="n">value</span><span class="o">=</span><span class="s2">&quot;10&quot;</span><span class="o">/&gt;&lt;</span><span class="n">dim</span> <span class="n">index</span><span class="o">=</span><span class="s2">&quot;2&quot;</span> <span class="n">value</span><span class="o">=</span><span class="s2">&quot;5&quot;</span><span class="o">/&gt;</span>
+  <span class="o">&lt;/</span><span class="n">dimensions</span><span class="o">&gt;</span>
+  <span class="o">&lt;</span><span class="nb">map</span> <span class="n">target</span><span class="o">=</span><span class="s2">&quot;scan_00001.h5://entry/data&quot;</span><span class="o">&gt;</span>
+    <span class="o">&lt;</span><span class="n">dimensions</span> <span class="n">rank</span><span class="o">=</span><span class="s2">&quot;2&quot;</span><span class="o">&gt;</span>
+      <span class="o">&lt;</span><span class="n">dim</span> <span class="n">index</span><span class="o">=</span><span class="s2">&quot;1&quot;</span> <span class="n">value</span><span class="o">=</span><span class="s2">&quot;5&quot;</span><span class="o">/&gt;&lt;</span><span class="n">dim</span> <span class="n">index</span><span class="o">=</span><span class="s2">&quot;2&quot;</span> <span class="n">value</span><span class="o">=</span><span class="s2">&quot;5&quot;</span><span class="o">/&gt;</span>
+    <span class="o">&lt;/</span><span class="n">dimensions</span><span class="o">&gt;</span>
+    <span class="o">&lt;</span><span class="n">selection</span> <span class="n">rank</span><span class="o">=</span><span class="s2">&quot;2&quot;</span><span class="o">&gt;</span>
+      <span class="o">&lt;</span><span class="n">slab</span> <span class="n">index</span><span class="o">=</span><span class="s2">&quot;1&quot;</span> <span class="n">offset</span><span class="o">=</span><span class="s2">&quot;0&quot;</span> <span class="n">block</span><span class="o">=</span><span class="s2">&quot;5&quot;</span> <span class="n">count</span><span class="o">=</span><span class="s2">&quot;1&quot;</span> <span class="n">stride</span><span class="o">=</span><span class="s2">&quot;1&quot;</span><span class="o">/&gt;</span>
+    <span class="o">&lt;/</span><span class="n">selection</span><span class="o">&gt;</span>
+    <span class="o">&lt;</span><span class="n">sourceview</span><span class="o">&gt;</span>
+      <span class="o">&lt;</span><span class="n">dimensions</span> <span class="n">rank</span><span class="o">=</span><span class="s2">&quot;2&quot;</span><span class="o">&gt;...&lt;/</span><span class="n">dimensions</span><span class="o">&gt;</span>
+      <span class="o">&lt;</span><span class="n">selection</span> <span class="n">rank</span><span class="o">=</span><span class="s2">&quot;2&quot;</span><span class="o">&gt;...&lt;/</span><span class="n">selection</span><span class="o">&gt;</span>
+    <span class="o">&lt;/</span><span class="n">sourceview</span><span class="o">&gt;</span>
+  <span class="o">&lt;/</span><span class="nb">map</span><span class="o">&gt;</span>
+  <span class="o">&lt;</span><span class="nb">map</span> <span class="n">filename</span><span class="o">=</span><span class="s2">&quot;scan_00002.h5&quot;</span> <span class="n">fieldpath</span><span class="o">=</span><span class="s2">&quot;/entry/data&quot;</span><span class="o">/&gt;</span>
+<span class="o">&lt;/</span><span class="n">vds</span><span class="o">&gt;</span>
+</pre></div>
+</div>
+<p>Every <code class="docutils literal notranslate"><span class="pre">map</span></code> describes a block of the virtual dataset. Its source is given by <code class="docutils literal notranslate"><span class="pre">target</span></code>, i.e. <code class="docutils literal notranslate"></code>, <code class="docutils literal notranslate"></code>, <code class="docutils literal notranslate"><span class="pre">h5file:/...</span></code> or <code class="docutils literal notranslate"><span class="pre">/path</span></code> in the same file, or by <code class="docutils literal notranslate"><span class="pre">filename</span></code> and <code class="docutils literal notranslate"><span class="pre">fieldpath</span></code> with <code class="docutils literal notranslate"><span class="pre">/data</span></code> as the default path.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">selection</span></code> of a map, with <code class="docutils literal notranslate"><span class="pre">slab</span></code> (offset, block, count, stride) or <code class="docutils literal notranslate"><span class="pre">slice</span></code> (start, stop, step) tags, gives the position of the block in the virtual dataset. Maps without a selection are stacked along the first dimension. The <code class="docutils literal notranslate"><span class="pre">dimensions</span></code> of a map give the shape of its block. A <code class="docutils literal notranslate"><span class="pre">sourceview</span></code> selects a part of the source dataset, the whole source is used otherwise. Indices of <code class="docutils literal notranslate"><span class="pre">dim</span></code>, <code class="docutils literal notranslate"><span class="pre">slab</span></code> and <code class="docutils literal notranslate"><span class="pre">slice</span></code> tags are 1-based as in the NeXus Data Writer.</p>
+<p>The shape of the virtual dataset is taken from its <code class="docutils literal notranslate"><span class="pre">dimensions</span></code>. Lengths which are missing or are not numbers are computed from the extent of the maps.</p>
+<p>Maps filled during the scan, i.e. maps with datasources, cannot be built from the XML only. A <code class="docutils literal notranslate"><span class="pre">vds</span></code> with such a map is skipped as a whole. </p>
+<div class="breathe-sectiondef docutils container">
+<p class="breathe-sectiondef-title rubric" id="breathe-section-title-public-functions">Public Functions</p>
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3pni5nexus3xml19VirtualFieldBuilder9is_staticEv">
+<span id="_CPPv3NK3pni5nexus3xml19VirtualFieldBuilder9is_staticEv"></span><span id="_CPPv2NK3pni5nexus3xml19VirtualFieldBuilder9is_staticEv"></span><span id="pni::nexus::xml::VirtualFieldBuilder::is_staticC"></span><span class="target" id="classpni_1_1nexus_1_1xml_1_1VirtualFieldBuilder_1a09a1622106ca1bc86ceb874b4c077814"></span><span class="kt"><span class="pre">bool</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">is_static</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3pni5nexus3xml19VirtualFieldBuilder9is_staticEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>true if all maps can be built from the XML </p>
+<p>Maps with datasources, e.g. <code class="docutils literal notranslate"><span class="pre">$datasources.name</span></code> or <code class="docutils literal notranslate"><span class="pre">datasource</span></code> tags, are filled during the scan. </p>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3pni5nexus3xml19VirtualFieldBuilder5shapeEv">
+<span id="_CPPv3NK3pni5nexus3xml19VirtualFieldBuilder5shapeEv"></span><span id="_CPPv2NK3pni5nexus3xml19VirtualFieldBuilder5shapeEv"></span><span id="pni::nexus::xml::VirtualFieldBuilder::shapeC"></span><span class="target" id="classpni_1_1nexus_1_1xml_1_1VirtualFieldBuilder_1a873c15ceeadd5a9a1ac9fe09f4ced7ea"></span><span class="n"><span class="pre">hdf5</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Dimensions</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">shape</span></span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3pni5nexus3xml19VirtualFieldBuilder5shapeEv" title="Link to this definition">¶</a><br /></dt>
+<dd><p>shape of the virtual dataset </p>
+<p>Lengths which are not given by the dimensions of the vds tag are computed from the extent of the maps.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – if the shape cannot be determined </p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="cpp function">
+<dt class="sig sig-object cpp" id="_CPPv4NK3pni5nexus3xml19VirtualFieldBuilder5buildERKN4hdf54node4NodeE">
+<span id="_CPPv3NK3pni5nexus3xml19VirtualFieldBuilder5buildERKN4hdf54node4NodeE"></span><span id="_CPPv2NK3pni5nexus3xml19VirtualFieldBuilder5buildERKN4hdf54node4NodeE"></span><span id="pni::nexus::xml::VirtualFieldBuilder::build__hdf5::node::NodeCRC"></span><span class="target" id="classpni_1_1nexus_1_1xml_1_1VirtualFieldBuilder_1aa9fff9a4873013f7f8222e0f3e7820ee"></span><span class="k"><span class="pre">virtual</span></span><span class="w"> </span><span class="kt"><span class="pre">void</span></span><span class="w"> </span><span class="sig-name descname"><span class="n"><span class="pre">build</span></span></span><span class="sig-paren">(</span><span class="k"><span class="pre">const</span></span><span class="w"> </span><span class="n"><span class="pre">hdf5</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">node</span></span><span class="p"><span class="pre">::</span></span><span class="n"><span class="pre">Node</span></span><span class="w"> </span><span class="p"><span class="pre">&amp;</span></span><span class="n sig-param"><span class="pre">parent</span></span><span class="sig-paren">)</span><span class="w"> </span><span class="k"><span class="pre">const</span></span><a class="headerlink" href="#_CPPv4NK3pni5nexus3xml19VirtualFieldBuilder5buildERKN4hdf54node4NodeE" title="Link to this definition">¶</a><br /></dt>
+<dd><p>creates the virtual dataset below parent </p>
+<p>Nothing is created if the vds is not static.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Throws<span class="colon">:</span></dt>
+<dd class="field-odd"><p><span><span class="cpp-expr sig sig-inline cpp"><span class="n">std</span><span class="p">::</span><span class="n">runtime_error</span></span></span> – if the vds cannot be created </p>
+</dd>
+</dl>
+</dd></dl>
+
+</div>
+</dd></dl>
+
+</section>
 </section>
 
 
@@ -104,6 +345,59 @@
 </li>
 <li><a class="reference internal" href="#nexus-xml-create-from-string"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">nexus::xml::create_from_string()</span></code></a><ul>
 <li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml18create_from_stringERKN4hdf54node4NodeERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">create_from_string()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#nexus-xml-create-from-file-with-report"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">nexus::xml::create_from_file_with_report()</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml28create_from_file_with_reportERKN4hdf54node4NodeERKN2fs4pathE7Dialect"><code class="docutils literal notranslate"><span class="pre">create_from_file_with_report()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#nexus-xml-create-from-string-with-report"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">nexus::xml::create_from_string_with_report()</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml30create_from_string_with_reportERKN4hdf54node4NodeERKNSt6stringE7Dialect"><code class="docutils literal notranslate"><span class="pre">create_from_string_with_report()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#nexus-xml-dialect"><code class="xref cpp cpp-enum docutils literal notranslate"><span class="pre">nexus::xml::Dialect</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml7DialectE"><code class="docutils literal notranslate"><span class="pre">Dialect</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml7Dialect8PNINEXUSE"><code class="docutils literal notranslate"><span class="pre">Dialect::PNINEXUS</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml7Dialect8NEXDATASE"><code class="docutils literal notranslate"><span class="pre">Dialect::NEXDATAS</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#nexus-xml-dialectscope"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">nexus::xml::DialectScope</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml12DialectScopeE"><code class="docutils literal notranslate"><span class="pre">DialectScope</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml12DialectScope7currentEv"><code class="docutils literal notranslate"><span class="pre">DialectScope::current()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#nexus-xml-write-tag-attribute"><code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">nexus::xml::write_tag_attribute()</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml19write_tag_attributeERKN4hdf54node4NodeERKNSt6stringERKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">write_tag_attribute()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#nexus-xml-skippedobject"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">nexus::xml::SkippedObject</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml13SkippedObjectE"><code class="docutils literal notranslate"><span class="pre">SkippedObject</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml13SkippedObject3tagE"><code class="docutils literal notranslate"><span class="pre">SkippedObject::tag</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml13SkippedObject4pathE"><code class="docutils literal notranslate"><span class="pre">SkippedObject::path</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml13SkippedObject6reasonE"><code class="docutils literal notranslate"><span class="pre">SkippedObject::reason</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml13SkippedObject3xmlE"><code class="docutils literal notranslate"><span class="pre">SkippedObject::xml</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#nexus-xml-skippedobjectscollector"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">nexus::xml::SkippedObjectsCollector</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml23SkippedObjectsCollectorE"><code class="docutils literal notranslate"><span class="pre">SkippedObjectsCollector</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml23SkippedObjectsCollector3addERKNSt6stringERKN4hdf54node4NodeERK4NodeRKNSt6stringE"><code class="docutils literal notranslate"><span class="pre">SkippedObjectsCollector::add()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a class="reference internal" href="#nexus-xml-virtualfieldbuilder"><code class="xref cpp cpp-class docutils literal notranslate"><span class="pre">nexus::xml::VirtualFieldBuilder</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4N3pni5nexus3xml19VirtualFieldBuilderE"><code class="docutils literal notranslate"><span class="pre">VirtualFieldBuilder</span></code></a><ul>
+<li><a class="reference internal" href="#_CPPv4NK3pni5nexus3xml19VirtualFieldBuilder9is_staticEv"><code class="docutils literal notranslate"><span class="pre">VirtualFieldBuilder::is_static()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK3pni5nexus3xml19VirtualFieldBuilder5shapeEv"><code class="docutils literal notranslate"><span class="pre">VirtualFieldBuilder::shape()</span></code></a></li>
+<li><a class="reference internal" href="#_CPPv4NK3pni5nexus3xml19VirtualFieldBuilder5buildERKN4hdf54node4NodeE"><code class="docutils literal notranslate"><span class="pre">VirtualFieldBuilder::build()</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 </ul>
@@ -137,6 +431,7 @@
       <li><a class="reference external" href="../index/../../latest/index.html">v:latest</a></li>
       <li><a class="reference external" href="../index/../../stable/index.html">v:stable</a></li>
       
+      <li><a class="reference external" href="../index/../../v3.7.0/index.html">v3.7.0</a></li>
       <li><a class="reference external" href="../index/../../v3.6.0/index.html">v3.6.0</a></li>
       <li><a class="reference external" href="../index/../../v3.5.0/index.html">v3.5.0</a></li>
       <li><a class="reference external" href="../index/../../v3.4.0/index.html">v3.4.0</a></li>
@@ -171,7 +466,7 @@
         <li class="right" >
           <a href="nexus_algorithm.html" title="Algorithms"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">libpninexus 3.6.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">libpninexus 3.7.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >API documentation</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="nexus.html" >NeXus API</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">NeXus XML functions</a></li> 

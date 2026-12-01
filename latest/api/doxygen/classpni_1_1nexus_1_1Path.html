@@ -23,7 +23,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">PNI NeXus Library<span id="projectnumber">&#160;3.6.0</span>
+   <div id="projectname">PNI NeXus Library<span id="projectnumber">&#160;3.7.0</span>
    </div>
    <div id="projectbrief">NeXus library for Photon Neutron Ion Science</div>
   </td>
@@ -114,7 +114,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a9dd3c4b3636d47e18877c082f17e1af0" id="r_a9dd3c4b3636d47e18877c082f17e1af0"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpni_1_1nexus_1_1Path.html#a9dd3c4b3636d47e18877c082f17e1af0">Path</a> (<a class="el" href="structpni_1_1is__array.html">const</a> fs::path &amp;file, <a class="el" href="structpni_1_1is__array.html">const</a> <a class="el" href="classpni_1_1nexus_1_1Path.html#ae20610a5d9686a5ac81c7031df7514fc">ElementList</a> &amp;<a class="el" href="structpni_1_1is__array.html">groups</a>, <a class="el" href="structpni_1_1is__array.html">const</a> <a class="el" href="group__type__classes.html#gae86d1ac54b7b94227f4e32f2129bb534">pni::string</a> &amp;<a class="el" href="structpni_1_1is__array.html">attr</a>)</td></tr>
 <tr class="memdesc:a9dd3c4b3636d47e18877c082f17e1af0"><td class="mdescLeft">&#160;</td><td class="mdescRight">constructor  <br /></td></tr>
 <tr class="separator:a9dd3c4b3636d47e18877c082f17e1af0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac1a3578f959ddfbab25e5ecf16b1d116" id="r_ac1a3578f959ddfbab25e5ecf16b1d116"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpni_1_1nexus_1_1Path.html#ac1a3578f959ddfbab25e5ecf16b1d116">Path</a> (<a class="el" href="structpni_1_1is__array.html">const</a> hdf5::Path &amp;<a class="el" href="structpni_1_1is__array.html">path</a>)</td></tr>
+<tr class="memitem:ac1a3578f959ddfbab25e5ecf16b1d116" id="r_ac1a3578f959ddfbab25e5ecf16b1d116"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpni_1_1nexus_1_1Path.html#ac1a3578f959ddfbab25e5ecf16b1d116">Path</a> (<a class="el" href="structpni_1_1is__array.html">const</a> hdf5::Path &amp;path)</td></tr>
 <tr class="memdesc:ac1a3578f959ddfbab25e5ecf16b1d116"><td class="mdescLeft">&#160;</td><td class="mdescRight">constructor  <br /></td></tr>
 <tr class="separator:ac1a3578f959ddfbab25e5ecf16b1d116"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a25e6d6cb4eac7560c1a428695a712742" id="r_a25e6d6cb4eac7560c1a428695a712742"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpni_1_1nexus_1_1Path.html#a25e6d6cb4eac7560c1a428695a712742">Path</a> (<a class="el" href="structpni_1_1is__array.html">const</a> std::string &amp;<a class="el" href="structpni_1_1is__array.html">str</a>)</td></tr>
@@ -230,7 +230,7 @@ Related Symbols</h2></td></tr>
 <div class="ttc" id="aclasspni_1_1nexus_1_1Path_html_aa7e838ea6d77f1ff529a03ba6f31cb7e"><div class="ttname"><a href="classpni_1_1nexus_1_1Path.html#aa7e838ea6d77f1ff529a03ba6f31cb7e">pni::nexus::Path::filename</a></div><div class="ttdeci">fs::path filename() const noexcept</div><div class="ttdoc">return the filename</div></div>
 </div><!-- fragment --><p>More specific this can be written as </p><div class="fragment"><div class="line">[<a class="code hl_function" href="classpni_1_1nexus_1_1Path.html#aa7e838ea6d77f1ff529a03ba6f31cb7e">filename</a>:<span class="comment">//]path</span></div>
 </div><!-- fragment --><p>Usage </p><div class="fragment"><div class="line"><span class="keywordtype">string</span> <a class="code hl_struct" href="structpni_1_1is__array.html">path_str</a> = .....;</div>
-<div class="line"><a class="code hl_struct" href="structpni_1_1is__array.html">nxpath</a> <a class="code hl_struct" href="structpni_1_1is__array.html">path</a> = nxpath::from_string(<a class="code hl_struct" href="structpni_1_1is__array.html">path_str</a>);</div>
+<div class="line"><a class="code hl_struct" href="structpni_1_1is__array.html">nxpath</a> path = nxpath::from_string(<a class="code hl_struct" href="structpni_1_1is__array.html">path_str</a>);</div>
 <div class="ttc" id="astructpni_1_1is__array_html"><div class="ttname"><a href="structpni_1_1is__array.html">pni::is_array</a></div><div class="ttdoc">struct identifying a type as an array type</div><div class="ttdef"><b>Definition</b> array_arithmetic.hpp:42</div></div>
 </div><!-- fragment --><p>A path can either be absolute or relative to a particular object. However, a path with a filename part is always absolute (for obvious reasons). </p>
 </div><h2 class="groupheader">Member Typedef Documentation</h2>
@@ -1214,7 +1214,7 @@ Related Symbols</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacepni.html">pni</a></li><li class="navelem"><a class="el" href="namespacepni_1_1nexus.html">nexus</a></li><li class="navelem"><a class="el" href="classpni_1_1nexus_1_1Path.html">Path</a></li>
-    <li class="footer">Generated on Mon Nov 30 2026 14:49:26 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Tue Dec 1 2026 10:38:50 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

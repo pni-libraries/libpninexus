@@ -23,7 +23,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">PNI NeXus Library<span id="projectnumber">&#160;3.6.0</span>
+   <div id="projectname">PNI NeXus Library<span id="projectnumber">&#160;3.7.0</span>
    </div>
    <div id="projectbrief">NeXus library for Photon Neutron Ion Science</div>
   </td>
@@ -70,6 +70,8 @@ $(document).ready(function(){initNavTree('create_8hpp.html',''); initResizable()
 <div class="textblock"><code>#include &lt;h5cpp/core/filesystem.hpp&gt;</code><br />
 <code>#include &lt;h5cpp/hdf5.hpp&gt;</code><br />
 <code>#include &lt;<a class="el" href="windows_8hpp_source.html">pni/windows.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="skipped__objects_8hpp_source.html">pni/nexus/xml/skipped_objects.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="dialect_8hpp_source.html">pni/nexus/xml/dialect.hpp</a>&gt;</code><br />
 </div>
 <p><a href="create_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -90,6 +92,12 @@ Functions</h2></td></tr>
 <tr class="memitem:aa63a377cb85ec2af3cba78987f20b9dc" id="r_aa63a377cb85ec2af3cba78987f20b9dc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a> <a class="el" href="structpni_1_1is__array.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepni_1_1nexus_1_1xml.html#aa63a377cb85ec2af3cba78987f20b9dc">pni::nexus::xml::create_from_string</a> (<a class="el" href="structpni_1_1is__array.html">const</a> hdf5::node::Node &amp;<a class="el" href="structpni_1_1is__array.html">parent</a>, <a class="el" href="structpni_1_1is__array.html">const</a> std::string &amp;<a class="el" href="structpni_1_1is__array.html">xml_data</a>)</td></tr>
 <tr class="memdesc:aa63a377cb85ec2af3cba78987f20b9dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">create NeXus objects from XML data  <br /></td></tr>
 <tr class="separator:aa63a377cb85ec2af3cba78987f20b9dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0895e82ee8fa2519aa0a5659375b8ce7" id="r_a0895e82ee8fa2519aa0a5659375b8ce7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a> <a class="el" href="namespacepni_1_1nexus_1_1xml.html#ae63b2017fa2f2b468b93f665c722a31e">SkippedObjects</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepni_1_1nexus_1_1xml.html#a0895e82ee8fa2519aa0a5659375b8ce7">pni::nexus::xml::create_from_file_with_report</a> (<a class="el" href="structpni_1_1is__array.html">const</a> hdf5::node::Node &amp;<a class="el" href="structpni_1_1is__array.html">parent</a>, <a class="el" href="structpni_1_1is__array.html">const</a> fs::path &amp;<a class="el" href="structpni_1_1is__array.html">xml_file</a>, <a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1">Dialect</a> <a class="el" href="structpni_1_1is__array.html">dialect</a>=<a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1a9c88ace4157fb8037b7cff798b3a4c19">Dialect::PNINEXUS</a>)</td></tr>
+<tr class="memdesc:a0895e82ee8fa2519aa0a5659375b8ce7"><td class="mdescLeft">&#160;</td><td class="mdescRight">create objects from an XML file and report skipped elements  <br /></td></tr>
+<tr class="separator:a0895e82ee8fa2519aa0a5659375b8ce7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee126da2eccc646a8814c3a83e2265cf" id="r_aee126da2eccc646a8814c3a83e2265cf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a> <a class="el" href="namespacepni_1_1nexus_1_1xml.html#ae63b2017fa2f2b468b93f665c722a31e">SkippedObjects</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepni_1_1nexus_1_1xml.html#aee126da2eccc646a8814c3a83e2265cf">pni::nexus::xml::create_from_string_with_report</a> (<a class="el" href="structpni_1_1is__array.html">const</a> hdf5::node::Node &amp;<a class="el" href="structpni_1_1is__array.html">parent</a>, <a class="el" href="structpni_1_1is__array.html">const</a> std::string &amp;<a class="el" href="structpni_1_1is__array.html">xml_data</a>, <a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1">Dialect</a> <a class="el" href="structpni_1_1is__array.html">dialect</a>=<a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1a9c88ace4157fb8037b7cff798b3a4c19">Dialect::PNINEXUS</a>)</td></tr>
+<tr class="memdesc:aee126da2eccc646a8814c3a83e2265cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">create objects from an XML string and report skipped elements  <br /></td></tr>
+<tr class="separator:aee126da2eccc646a8814c3a83e2265cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->
 </div><!-- doc-content -->
@@ -97,7 +105,7 @@ Functions</h2></td></tr>
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_98cdb10f369f6a3b9149e010b312bf5d.html">src</a></li><li class="navelem"><a class="el" href="dir_308d2fe158cc62fb27aba06ee3956e03.html">pni</a></li><li class="navelem"><a class="el" href="dir_b0c8f3c61a72628827e4fffe6a828ddb.html">nexus</a></li><li class="navelem"><a class="el" href="dir_a7c14242f0d8d7e2d3cc4e6302bc6386.html">xml</a></li><li class="navelem"><a class="el" href="create_8hpp.html">create.hpp</a></li>
-    <li class="footer">Generated on Mon Nov 30 2026 14:49:26 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Tue Dec 1 2026 10:38:50 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

@@ -25,7 +25,7 @@
 var NAVTREE =
 [
   [ "PNI NeXus Library", "index.html", [
-    [ "PNI NeXus Library 3.6.0 Documentation", "index.html", "index" ],
+    [ "PNI NeXus Library 3.7.0 Documentation", "index.html", "index" ],
     [ "Topics", "topics.html", "topics" ],
     [ "Namespaces", "namespaces.html", [
       [ "Namespace List", "namespaces.html", "namespaces_dup" ],
@@ -71,14 +71,15 @@ var NAVTREEINDEX =
 "classpni_1_1key__error.html#afc7d5381107c4ab2322e16ab68ae33e3",
 "classpni_1_1nexus_1_1IsData.html#af8e820a77ed0b7fd738f5a4961522d15",
 "classpni_1_1nexus_1_1xml_1_1AttributeBuilder.html#acb34e644556d0ec56037dcd01aa0cc6d",
-"classpni_1_1parser_3_01pni_1_1value_01_4.html#a50148cb01066d90e2b8012920e821f9c",
-"classpni_1_1spreadsheet__reader.html#a894dfb69dadb34e7f2af5b8d649675f4",
-"classpni_1_1tiff__reader.html#a10a1d50d1ce674264027ad680be6372d",
-"dir_b0c8f3c61a72628827e4fffe6a828ddb.html",
-"link__builder_8hpp_source.html",
-"namespacepni_1_1nexus.html#a4df93cae1c18adac4b22a84de46f147e",
-"structpni_1_1array__iterator__types_3_011_01_4.html#a6e98bb1577bb75ccb02aa8bd3a843b16",
-"structpni_1_1is__valid__index.html#a5e88fd736967ee10b5ac2c87ce3b1f83"
+"classpni_1_1parser_3_01hdf5_1_1datatype_1_1EBool_01_4.html",
+"classpni_1_1slice.html#a26db58b8f07e7e15172c15573b245ee3",
+"classpni_1_1tiff_1_1strip__reader.html",
+"convertible_8hpp.html",
+"hierarchy.html",
+"namespacepni.html#ac643347c2efac35feff9b16364721df2",
+"sfinae__macros_8hpp.html",
+"structpni_1_1get__reference__type_3_01std_1_1reference__wrapper_3_01GeneralT_01_4_01_4.html#a40fdb2dc5422bfccfefa339e1d7cf341",
+"types_8hpp_source.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';

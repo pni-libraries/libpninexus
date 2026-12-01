@@ -1,0 +1,14 @@
+<map id="pni::nexus::xml::VirtualFieldBuilder" name="pni::nexus::xml::VirtualFieldBuilder">
+<area shape="rect" id="Node000001" title="builder for virtual datasets" alt="" coords="141,285,315,325"/>
+<area shape="rect" id="Node000002" href="$classpni_1_1nexus_1_1xml_1_1ObjectBuilder.html" title=" " alt="" coords="5,190,224,215"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,222,208,283,205,287,136,226"/>
+<area shape="rect" id="Node000003" href="$classpni_1_1nexus_1_1ObjectBuilder.html" title="a simple object builder interface" alt="" coords="22,95,207,120"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="117,134,117,190,112,190,112,134"/>
+<area shape="rect" id="Node000004" href="$classpni_1_1nexus_1_1xml_1_1Node.html" title="alias for ptree" alt="" coords="246,95,410,120"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="290,128,142,192,140,187,288,123"/>
+<area shape="rect" id="Node000006" href="$classpni_1_1nexus_1_1xml_1_1DatatypeBuilder.html" title="builds datatypes from XML nodes" alt="" coords="249,183,439,223"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="335,133,343,182,338,183,330,134"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="251,5,405,45"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="331,59,331,94,325,94,325,59"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="314,234,251,287,248,283,310,230"/>
+</map>

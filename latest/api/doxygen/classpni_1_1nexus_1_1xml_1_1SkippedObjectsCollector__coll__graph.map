@@ -1,0 +1,8 @@
+<map id="pni::nexus::xml::SkippedObjectsCollector" name="pni::nexus::xml::SkippedObjectsCollector">
+<area shape="rect" id="Node000001" title="collects skipped XML elements while it exists" alt="" coords="5,181,188,221"/>
+<area shape="poly" id="edge3_Node000001_Node000001" title=" " alt="" coords="203,192,215,201,206,209,189,213,188,207,204,204,209,202,200,197"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="32,93,161,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="99,132,99,181,94,181,94,132"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="77,5,116,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="99,45,99,93,94,93,94,45"/>
+</map>

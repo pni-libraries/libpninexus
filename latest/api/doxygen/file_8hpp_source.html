@@ -23,7 +23,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">PNI NeXus Library<span id="projectnumber">&#160;3.6.0</span>
+   <div id="projectname">PNI NeXus Library<span id="projectnumber">&#160;3.7.0</span>
    </div>
    <div id="projectbrief">NeXus library for Photon Neutron Ion Science</div>
   </td>
@@ -101,27 +101,27 @@ $(document).ready(function(){initNavTree('file_8hpp_source.html',''); initResiza
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span><span class="keyword">namespace </span><a class="code hl_namespace" href="namespacepni.html">pni</a> {</div>
 <div class="line"><a id="l00031" name="l00031"></a><span class="lineno">   31</span><span class="keyword">namespace </span>nexus {</div>
 <div class="line"><a id="l00032" name="l00032"></a><span class="lineno">   32</span> </div>
-<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="namespacepni_1_1nexus.html#a0e13c4e39479d8a6e3c5cb50001725ea">   44</a></span><a class="code hl_define" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a> <span class="keywordtype">bool</span> <a class="code hl_function" href="namespacepni_1_1nexus.html#a0e13c4e39479d8a6e3c5cb50001725ea">is_nexus_file</a>(<span class="keyword">const</span> fs::path &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">path</a>);</div>
+<div class="line"><a id="l00044" name="l00044"></a><span class="lineno"><a class="line" href="namespacepni_1_1nexus.html#a0e13c4e39479d8a6e3c5cb50001725ea">   44</a></span><a class="code hl_define" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a> <span class="keywordtype">bool</span> <a class="code hl_function" href="namespacepni_1_1nexus.html#a0e13c4e39479d8a6e3c5cb50001725ea">is_nexus_file</a>(<span class="keyword">const</span> fs::path &amp;path);</div>
 <div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span> </div>
 <div class="line"><a id="l00070" name="l00070"></a><span class="lineno">   70</span><a class="code hl_define" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a></div>
-<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="namespacepni_1_1nexus.html#af7f1aaafb4ba9cb50d3257e94fe25513">   71</a></span>hdf5::file::File <a class="code hl_function" href="namespacepni_1_1nexus.html#af7f1aaafb4ba9cb50d3257e94fe25513">create_file</a>(<span class="keyword">const</span> fs::path &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">path</a>,</div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno"><a class="line" href="namespacepni_1_1nexus.html#af7f1aaafb4ba9cb50d3257e94fe25513">   71</a></span>hdf5::file::File <a class="code hl_function" href="namespacepni_1_1nexus.html#af7f1aaafb4ba9cb50d3257e94fe25513">create_file</a>(<span class="keyword">const</span> fs::path &amp;path,</div>
 <div class="line"><a id="l00072" name="l00072"></a><span class="lineno">   72</span>                             hdf5::file::AccessFlags <a class="code hl_struct" href="structpni_1_1is__array.html">flags</a> = hdf5::file::AccessFlags::Exclusive,</div>
 <div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span>                             <span class="keyword">const</span> hdf5::property::FileCreationList &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">fcpl</a> = hdf5::property::FileCreationList(),</div>
 <div class="line"><a id="l00074" name="l00074"></a><span class="lineno">   74</span>                             <span class="keyword">const</span> hdf5::property::FileAccessList &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">fapl</a> = hdf5::property::FileAccessList());</div>
 <div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
 <div class="line"><a id="l00076" name="l00076"></a><span class="lineno">   76</span><a class="code hl_define" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a></div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="namespacepni_1_1nexus.html#ad5352da116a5fb4ddcb09b6d47056653">   77</a></span>hdf5::file::File <a class="code hl_function" href="namespacepni_1_1nexus.html#af7f1aaafb4ba9cb50d3257e94fe25513">create_file</a>(<span class="keyword">const</span> fs::path &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">path</a>,</div>
+<div class="line"><a id="l00077" name="l00077"></a><span class="lineno"><a class="line" href="namespacepni_1_1nexus.html#ad5352da116a5fb4ddcb09b6d47056653">   77</a></span>hdf5::file::File <a class="code hl_function" href="namespacepni_1_1nexus.html#af7f1aaafb4ba9cb50d3257e94fe25513">create_file</a>(<span class="keyword">const</span> fs::path &amp;path,</div>
 <div class="line"><a id="l00078" name="l00078"></a><span class="lineno">   78</span>                             hdf5::file::AccessFlagsBase <a class="code hl_struct" href="structpni_1_1is__array.html">flags</a>,</div>
 <div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span>                             <span class="keyword">const</span> hdf5::property::FileCreationList &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">fcpl</a> = hdf5::property::FileCreationList(),</div>
 <div class="line"><a id="l00080" name="l00080"></a><span class="lineno">   80</span>                             <span class="keyword">const</span> hdf5::property::FileAccessList &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">fapl</a> = hdf5::property::FileAccessList());</div>
 <div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span><a class="code hl_define" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a></div>
-<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="namespacepni_1_1nexus.html#a8797fbc7b7eccda61c91432c6404776a">   98</a></span>hdf5::file::File <a class="code hl_function" href="namespacepni_1_1nexus.html#a8797fbc7b7eccda61c91432c6404776a">open_file</a>(<span class="keyword">const</span> fs::path &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">path</a>,</div>
+<div class="line"><a id="l00098" name="l00098"></a><span class="lineno"><a class="line" href="namespacepni_1_1nexus.html#a8797fbc7b7eccda61c91432c6404776a">   98</a></span>hdf5::file::File <a class="code hl_function" href="namespacepni_1_1nexus.html#a8797fbc7b7eccda61c91432c6404776a">open_file</a>(<span class="keyword">const</span> fs::path &amp;path,</div>
 <div class="line"><a id="l00099" name="l00099"></a><span class="lineno">   99</span>                      hdf5::file::AccessFlags <a class="code hl_struct" href="structpni_1_1is__array.html">flags</a> = hdf5::file::AccessFlags::ReadOnly,</div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span>                      <span class="keyword">const</span> hdf5::property::FileAccessList &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">fapl</a> = hdf5::property::FileAccessList());</div>
 <div class="line"><a id="l00101" name="l00101"></a><span class="lineno">  101</span> </div>
 <div class="line"><a id="l00102" name="l00102"></a><span class="lineno">  102</span><a class="code hl_define" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a></div>
-<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="namespacepni_1_1nexus.html#abda7b3287eeedcdcf188257091d1b56d">  103</a></span>hdf5::file::File <a class="code hl_function" href="namespacepni_1_1nexus.html#a8797fbc7b7eccda61c91432c6404776a">open_file</a>(<span class="keyword">const</span> fs::path &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">path</a>,</div>
+<div class="line"><a id="l00103" name="l00103"></a><span class="lineno"><a class="line" href="namespacepni_1_1nexus.html#abda7b3287eeedcdcf188257091d1b56d">  103</a></span>hdf5::file::File <a class="code hl_function" href="namespacepni_1_1nexus.html#a8797fbc7b7eccda61c91432c6404776a">open_file</a>(<span class="keyword">const</span> fs::path &amp;path,</div>
 <div class="line"><a id="l00104" name="l00104"></a><span class="lineno">  104</span>                      hdf5::file::AccessFlagsBase <a class="code hl_struct" href="structpni_1_1is__array.html">flags</a>,</div>
 <div class="line"><a id="l00105" name="l00105"></a><span class="lineno">  105</span>                      <span class="keyword">const</span> hdf5::property::FileAccessList &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">fapl</a> = hdf5::property::FileAccessList());</div>
 <div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
@@ -141,7 +141,7 @@ $(document).ready(function(){initNavTree('file_8hpp_source.html',''); initResiza
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_98cdb10f369f6a3b9149e010b312bf5d.html">src</a></li><li class="navelem"><a class="el" href="dir_308d2fe158cc62fb27aba06ee3956e03.html">pni</a></li><li class="navelem"><a class="el" href="dir_b0c8f3c61a72628827e4fffe6a828ddb.html">nexus</a></li><li class="navelem"><a class="el" href="file_8hpp.html">file.hpp</a></li>
-    <li class="footer">Generated on Mon Nov 30 2026 14:49:26 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Tue Dec 1 2026 10:38:50 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

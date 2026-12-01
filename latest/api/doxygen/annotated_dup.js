@@ -23,12 +23,16 @@ var annotated_dup =
           [ "DataspaceBuilder", "classpni_1_1nexus_1_1xml_1_1DataspaceBuilder.html", "classpni_1_1nexus_1_1xml_1_1DataspaceBuilder" ],
           [ "DatatypeBuilder", "classpni_1_1nexus_1_1xml_1_1DatatypeBuilder.html", "classpni_1_1nexus_1_1xml_1_1DatatypeBuilder" ],
           [ "DataWriter", "classpni_1_1nexus_1_1xml_1_1DataWriter.html", "classpni_1_1nexus_1_1xml_1_1DataWriter" ],
+          [ "DialectScope", "classpni_1_1nexus_1_1xml_1_1DialectScope.html", "classpni_1_1nexus_1_1xml_1_1DialectScope" ],
           [ "DimensionNodeHandler", "classpni_1_1nexus_1_1xml_1_1DimensionNodeHandler.html", "classpni_1_1nexus_1_1xml_1_1DimensionNodeHandler" ],
           [ "FieldBuilder", "classpni_1_1nexus_1_1xml_1_1FieldBuilder.html", "classpni_1_1nexus_1_1xml_1_1FieldBuilder" ],
           [ "GroupBuilder", "classpni_1_1nexus_1_1xml_1_1GroupBuilder.html", "classpni_1_1nexus_1_1xml_1_1GroupBuilder" ],
           [ "LinkBuilder", "classpni_1_1nexus_1_1xml_1_1LinkBuilder.html", "classpni_1_1nexus_1_1xml_1_1LinkBuilder" ],
           [ "Node", "classpni_1_1nexus_1_1xml_1_1Node.html", "classpni_1_1nexus_1_1xml_1_1Node" ],
-          [ "ObjectBuilder", "classpni_1_1nexus_1_1xml_1_1ObjectBuilder.html", "classpni_1_1nexus_1_1xml_1_1ObjectBuilder" ]
+          [ "ObjectBuilder", "classpni_1_1nexus_1_1xml_1_1ObjectBuilder.html", "classpni_1_1nexus_1_1xml_1_1ObjectBuilder" ],
+          [ "SkippedObject", "structpni_1_1nexus_1_1xml_1_1SkippedObject.html", "structpni_1_1nexus_1_1xml_1_1SkippedObject" ],
+          [ "SkippedObjectsCollector", "classpni_1_1nexus_1_1xml_1_1SkippedObjectsCollector.html", "classpni_1_1nexus_1_1xml_1_1SkippedObjectsCollector" ],
+          [ "VirtualFieldBuilder", "classpni_1_1nexus_1_1xml_1_1VirtualFieldBuilder.html", "classpni_1_1nexus_1_1xml_1_1VirtualFieldBuilder" ]
         ] ],
         [ "AttributeList", "classpni_1_1nexus_1_1AttributeList.html", null ],
         [ "BaseClassFactory", "classpni_1_1nexus_1_1BaseClassFactory.html", "classpni_1_1nexus_1_1BaseClassFactory" ],

@@ -13,5 +13,6 @@ var namespacemembers_func =
     [ "o", "namespacemembers_func_o.html", null ],
     [ "p", "namespacemembers_func_p.html", null ],
     [ "s", "namespacemembers_func_s.html", null ],
-    [ "t", "namespacemembers_func_t.html", null ]
+    [ "t", "namespacemembers_func_t.html", null ],
+    [ "w", "namespacemembers_func_w.html", null ]
 ];

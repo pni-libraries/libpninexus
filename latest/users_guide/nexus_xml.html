@@ -6,11 +6,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>XML support &#8212; libpninexus 3.6.0 documentation</title>
+    <title>XML support &#8212; libpninexus 3.7.0 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=fa44fd50" />
     <link rel="stylesheet" type="text/css" href="../_static/bizstyle.css?v=f6a2cb11" />
     
-    <script src="../_static/documentation_options.js?v=5349f462"></script>
+    <script src="../_static/documentation_options.js?v=229cbe3b"></script>
     <script src="../_static/doctools.js?v=9bcbadda"></script>
     <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
     <script src="../_static/bizstyle.js"></script>
@@ -35,7 +35,7 @@
         <li class="right" >
           <a href="nexus_search.html" title="Searching for objects"
              accesskey="P">previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">libpninexus 3.6.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">libpninexus 3.7.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Users guide</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="nexus.html" accesskey="U">NeXus support</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">XML support</a></li> 
@@ -118,6 +118,168 @@ Consider here for instance the following files</p>
 <p>It should be mentioned that currently <em>libpninexus</em> does not use a validating
 parser which makes error detection rather difficult.</p>
 </section>
+<section id="xml-of-the-nexus-data-writer">
+<h2>XML of the NeXus Data Writer<a class="headerlink" href="#xml-of-the-nexus-data-writer" title="Link to this heading">¶</a></h2>
+<p>Since version 3.7.0 <em>libpninexus</em> also reads the XML configurations of the
+<a class="reference external" href="https://nexdatas.github.io/nxsdatawriter">NeXus Data Writer</a> (nexdatas),
+e.g. merged components of the NeXus Configuration Server:</p>
+<ul class="simple">
+<li><p>the type names <code class="docutils literal notranslate"><span class="pre">NX_INT8</span></code>, <code class="docutils literal notranslate"><span class="pre">NX_POSINT</span></code> (<code class="docutils literal notranslate"><span class="pre">uint64</span></code>), <code class="docutils literal notranslate"><span class="pre">NX_NUMBER</span></code>
+(<code class="docutils literal notranslate"><span class="pre">float64</span></code>), <code class="docutils literal notranslate"><span class="pre">NX_DATE_TIME</span></code> and <code class="docutils literal notranslate"><span class="pre">ISO8601</span></code> (strings),</p></li>
+<li><p>groups without a <code class="docutils literal notranslate"><span class="pre">name</span></code> attribute, which are named by their types
+without the <code class="docutils literal notranslate"><span class="pre">NX</span></code> prefix, e.g. <code class="docutils literal notranslate"><span class="pre">entry</span></code> for <code class="docutils literal notranslate"><span class="pre">NXentry</span></code>,</p></li>
+<li><p>dimensions without numeric lengths, e.g. lengths provided by datasources,
+which give extendible fields with an initial length 0,</p></li>
+<li><p>link targets with groups given by their types, e.g.
+<code class="docutils literal notranslate"><span class="pre">/NXentry/NXinstrument/detector/data</span></code>,</p></li>
+<li><p>virtual datasets defined by <code class="docutils literal notranslate"><span class="pre">vds</span></code> tags with static maps.</p></li>
+</ul>
+<p>Fields with datasources are created without data. Their data are written
+later, e.g. by the NeXus Data Writer or nxsblisswriter.</p>
+<section id="virtual-datasets">
+<h3>Virtual datasets<a class="headerlink" href="#virtual-datasets" title="Link to this heading">¶</a></h3>
+<p>A <code class="docutils literal notranslate"><span class="pre">vds</span></code> tag creates a virtual dataset. Every <code class="docutils literal notranslate"><span class="pre">map</span></code> describes a block of
+it, e.g.</p>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;vds</span><span class="w"> </span><span class="na">name=</span><span class="s">&quot;data&quot;</span><span class="w"> </span><span class="na">type=</span><span class="s">&quot;NX_INT32&quot;</span><span class="w"> </span><span class="na">units=</span><span class="s">&quot;counts&quot;</span><span class="nt">&gt;</span>
+<span class="w">  </span><span class="nt">&lt;dimensions</span><span class="w"> </span><span class="na">rank=</span><span class="s">&quot;2&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;10&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;5&quot;</span><span class="nt">/&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/dimensions&gt;</span>
+<span class="w">  </span><span class="nt">&lt;map</span><span class="w"> </span><span class="na">target=</span><span class="s">&quot;scan_00001.h5://entry/data&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dimensions</span><span class="w"> </span><span class="na">rank=</span><span class="s">&quot;2&quot;</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;5&quot;</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;5&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/dimensions&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/map&gt;</span>
+<span class="w">  </span><span class="nt">&lt;map</span><span class="w"> </span><span class="na">filename=</span><span class="s">&quot;scan_00002.h5&quot;</span><span class="w"> </span><span class="na">fieldpath=</span><span class="s">&quot;/entry/data&quot;</span><span class="nt">&gt;</span>
+<span class="w">    </span><span class="nt">&lt;dimensions</span><span class="w"> </span><span class="na">rank=</span><span class="s">&quot;2&quot;</span><span class="nt">&gt;</span>
+<span class="w">      </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;1&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;5&quot;</span><span class="nt">/&gt;</span>
+<span class="w">      </span><span class="nt">&lt;dim</span><span class="w"> </span><span class="na">index=</span><span class="s">&quot;2&quot;</span><span class="w"> </span><span class="na">value=</span><span class="s">&quot;5&quot;</span><span class="nt">/&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/dimensions&gt;</span>
+<span class="w">  </span><span class="nt">&lt;/map&gt;</span>
+<span class="nt">&lt;/vds&gt;</span>
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>The source of a map is given by <code class="docutils literal notranslate"><span class="pre">target</span></code>, i.e. <code class="docutils literal notranslate"><span class="pre">file.h5://path</span></code>,
+<code class="docutils literal notranslate"><span class="pre">file.h5::/path</span></code>, <code class="docutils literal notranslate"><span class="pre">h5file:/...</span></code> or <code class="docutils literal notranslate"><span class="pre">/path</span></code> in the same file, or by
+<code class="docutils literal notranslate"><span class="pre">filename</span></code> and <code class="docutils literal notranslate"><span class="pre">fieldpath</span></code> (<code class="docutils literal notranslate"><span class="pre">/data</span></code> by default).</p></li>
+<li><p>Maps without a <code class="docutils literal notranslate"><span class="pre">selection</span></code> are stacked along the first dimension.
+A <code class="docutils literal notranslate"><span class="pre">selection</span></code> with <code class="docutils literal notranslate"><span class="pre">slab</span></code> (<code class="docutils literal notranslate"><span class="pre">offset</span></code>, <code class="docutils literal notranslate"><span class="pre">block</span></code>, <code class="docutils literal notranslate"><span class="pre">count</span></code>,
+<code class="docutils literal notranslate"><span class="pre">stride</span></code>) or <code class="docutils literal notranslate"><span class="pre">slice</span></code> (<code class="docutils literal notranslate"><span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">stop</span></code>, <code class="docutils literal notranslate"><span class="pre">step</span></code>) tags places the
+block in the virtual dataset. Indices are 1-based.</p></li>
+<li><p>A <code class="docutils literal notranslate"><span class="pre">sourceview</span></code> with <code class="docutils literal notranslate"><span class="pre">dimensions</span></code> and a <code class="docutils literal notranslate"><span class="pre">selection</span></code> selects a part of
+the source dataset, otherwise the whole source is used.</p></li>
+<li><p>Lengths of the virtual dataset which are missing or are not numbers are
+computed from the maps.</p></li>
+</ul>
+<p>Maps with datasources are filled during the scan, so a <code class="docutils literal notranslate"><span class="pre">vds</span></code> with such
+a map is not created. Virtual datasets require HDF5 1.10 or newer.</p>
+</section>
+<section id="skipped-elements">
+<h3>Skipped elements<a class="headerlink" href="#skipped-elements" title="Link to this heading">¶</a></h3>
+<p>Elements which cannot be built from the XML only, i.e. links with target
+datasources and virtual datasets with maps filled during the scan, are not
+created. <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">create_from_string_with_report()</span></code> and
+<code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">create_from_file_with_report()</span></code> create the same objects as
+<code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">create_from_string()</span></code> and <code class="xref cpp cpp-func docutils literal notranslate"><span class="pre">create_from_file()</span></code> and return
+the skipped elements</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">nexus</span><span class="o">::</span><span class="n">xml</span><span class="o">::</span><span class="n">SkippedObjects</span><span class="w"> </span><span class="n">skipped</span><span class="w"> </span><span class="o">=</span>
+<span class="w">    </span><span class="n">nexus</span><span class="o">::</span><span class="n">xml</span><span class="o">::</span><span class="n">create_from_string_with_report</span><span class="p">(</span><span class="n">root_group</span><span class="p">,</span><span class="w"> </span><span class="n">xml</span><span class="p">);</span>
+<span class="k">for</span><span class="p">(</span><span class="k">const</span><span class="w"> </span><span class="k">auto</span><span class="w"> </span><span class="o">&amp;</span><span class="n">object</span><span class="o">:</span><span class="w"> </span><span class="n">skipped</span><span class="p">)</span>
+<span class="p">{</span>
+<span class="w">  </span><span class="c1">// e.g. &quot;link&quot;, &quot;/entry/data/pixel_mask&quot;,</span>
+<span class="w">  </span><span class="c1">//      &quot;link target provided by a datasource&quot;, &quot;&lt;link ...&gt;...&lt;/link&gt;&quot;</span>
+<span class="w">  </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">object</span><span class="p">.</span><span class="n">tag</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">object</span><span class="p">.</span><span class="n">path</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; &quot;</span>
+<span class="w">            </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">object</span><span class="p">.</span><span class="n">reason</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">&quot; &quot;</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">object</span><span class="p">.</span><span class="n">xml</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">xml</span></code> contains the skipped element, so the caller can create the object
+when the data of its datasources are known.</p>
+</section>
+<section id="the-nexdatas-dialect">
+<h3>The nexdatas dialect<a class="headerlink" href="#the-nexdatas-dialect" title="Link to this heading">¶</a></h3>
+<p>A few objects of the NeXus Data Writer differ from the objects created by
+<em>libpninexus</em> from the same XML. To keep the files of existing users
+unchanged, they are created only with the opt-in <code class="docutils literal notranslate"><span class="pre">NEXDATAS</span></code> dialect</p>
+<div class="highlight-cpp notranslate"><div class="highlight"><pre><span></span><span class="n">nexus</span><span class="o">::</span><span class="n">xml</span><span class="o">::</span><span class="n">create_from_string_with_report</span><span class="p">(</span><span class="n">root_group</span><span class="p">,</span><span class="w"> </span><span class="n">xml</span><span class="p">,</span>
+<span class="w">                                           </span><span class="n">nexus</span><span class="o">::</span><span class="n">xml</span><span class="o">::</span><span class="n">Dialect</span><span class="o">::</span><span class="n">NEXDATAS</span><span class="p">);</span>
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>XML</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">PNINEXUS</span></code>
+(default)</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">NEXDATAS</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>STEP field with a datasource and
+dimensions <code class="docutils literal notranslate"><span class="pre">4</span></code> and <code class="docutils literal notranslate"><span class="pre">5</span></code></p></td>
+<td><p>shape <code class="docutils literal notranslate"><span class="pre">(4,</span> <span class="pre">5)</span></code>,
+maximum shape
+<code class="docutils literal notranslate"><span class="pre">(unlimited,</span> <span class="pre">5)</span></code></p></td>
+<td><p>shape <code class="docutils literal notranslate"><span class="pre">(0,</span> <span class="pre">4,</span> <span class="pre">5)</span></code>,
+all dimensions
+unlimited, chunk
+<code class="docutils literal notranslate"><span class="pre">(1,</span> <span class="pre">4,</span> <span class="pre">5)</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;strategy</span> <span class="pre">mode=&quot;STEP&quot;</span>
+<span class="pre">grows=&quot;2&quot;/&gt;</span></code></p></td>
+<td><p>ignored</p></td>
+<td><p>the growing dimension
+is the second one</p></td>
+</tr>
+<tr class="row-even"><td><p>STEP string field with a datasource</p></td>
+<td><p>scalar</p></td>
+<td><p>shape <code class="docutils literal notranslate"><span class="pre">(0,)</span></code>,
+unlimited</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">signal</span></code>, <code class="docutils literal notranslate"><span class="pre">axis</span></code>, <code class="docutils literal notranslate"><span class="pre">offset</span></code>,
+<code class="docutils literal notranslate"><span class="pre">stride</span></code>, <code class="docutils literal notranslate"><span class="pre">restricts</span></code>,
+<code class="docutils literal notranslate"><span class="pre">minOccus</span></code>, <code class="docutils literal notranslate"><span class="pre">maxOccus</span></code></p></td>
+<td><p>strings</p></td>
+<td><p>64-bit integers</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">primary</span></code></p></td>
+<td><p>string</p></td>
+<td><p>32-bit integer</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ignoreExtraGroups</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ignoreExtraFields</span></code>,
+<code class="docutils literal notranslate"><span class="pre">ignoreExtraAttributes</span></code></p></td>
+<td><p>strings</p></td>
+<td><p>booleans</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">vector</span></code></p></td>
+<td><p>string</p></td>
+<td><p>array of floats</p></td>
+</tr>
+<tr class="row-odd"><td><p>link with a <code class="docutils literal notranslate"><span class="pre">target</span></code> and
+a datasource</p></td>
+<td><p>created with
+the target</p></td>
+<td><p>skipped, the target is
+provided by the
+datasource</p></td>
+</tr>
+<tr class="row-even"><td><p>field text with <code class="docutils literal notranslate"><span class="pre">$datasources.</span></code></p></td>
+<td><p>written as data</p></td>
+<td><p>not written</p></td>
+</tr>
+</tbody>
+</table>
+<p>Attribute values which are not numbers are written as strings, e.g.
+<code class="docutils literal notranslate"><span class="pre">signal=&quot;data&quot;</span></code> of an <code class="docutils literal notranslate"><span class="pre">NXdata</span></code> group. A <code class="docutils literal notranslate"><span class="pre">chunk</span></code> tag of a STEP field
+can omit the growing dimension.</p>
+<p>In Python, i.e. python-pninexus, the functions are available as</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">skipped</span> <span class="o">=</span> <span class="n">nexus</span><span class="o">.</span><span class="n">create_from_string_with_report</span><span class="p">(</span><span class="n">root</span><span class="p">,</span> <span class="n">xml</span><span class="p">,</span> <span class="s2">&quot;nexdatas&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+</section>
 <section id="nexus-xml-tags">
 <h2>NeXus XML tags<a class="headerlink" href="#nexus-xml-tags" title="Link to this heading">¶</a></h2>
 <div class="admonition attention">
@@ -141,6 +303,12 @@ copy in this documentation.</p>
     <ul>
 <li><a class="reference internal" href="#">XML support</a><ul>
 <li><a class="reference internal" href="#generating-objects">Generating objects</a></li>
+<li><a class="reference internal" href="#xml-of-the-nexus-data-writer">XML of the NeXus Data Writer</a><ul>
+<li><a class="reference internal" href="#virtual-datasets">Virtual datasets</a></li>
+<li><a class="reference internal" href="#skipped-elements">Skipped elements</a></li>
+<li><a class="reference internal" href="#the-nexdatas-dialect">The nexdatas dialect</a></li>
+</ul>
+</li>
 <li><a class="reference internal" href="#nexus-xml-tags">NeXus XML tags</a></li>
 </ul>
 </li>
@@ -173,6 +341,7 @@ copy in this documentation.</p>
       <li><a class="reference external" href="../index/../../latest/index.html">v:latest</a></li>
       <li><a class="reference external" href="../index/../../stable/index.html">v:stable</a></li>
       
+      <li><a class="reference external" href="../index/../../v3.7.0/index.html">v3.7.0</a></li>
       <li><a class="reference external" href="../index/../../v3.6.0/index.html">v3.6.0</a></li>
       <li><a class="reference external" href="../index/../../v3.5.0/index.html">v3.5.0</a></li>
       <li><a class="reference external" href="../index/../../v3.4.0/index.html">v3.4.0</a></li>
@@ -207,7 +376,7 @@ copy in this documentation.</p>
         <li class="right" >
           <a href="nexus_search.html" title="Searching for objects"
              >previous</a> |</li>
-        <li class="nav-item nav-item-0"><a href="../index.html">libpninexus 3.6.0 documentation</a> &#187;</li>
+        <li class="nav-item nav-item-0"><a href="../index.html">libpninexus 3.7.0 documentation</a> &#187;</li>
           <li class="nav-item nav-item-1"><a href="index.html" >Users guide</a> &#187;</li>
           <li class="nav-item nav-item-2"><a href="nexus.html" >NeXus support</a> &#187;</li>
         <li class="nav-item nav-item-this"><a href="">XML support</a></li> 

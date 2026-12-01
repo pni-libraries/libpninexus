@@ -63,6 +63,7 @@ var hierarchy =
     [ "pni::nexus::xml::DataWriter", "classpni_1_1nexus_1_1xml_1_1DataWriter.html", null ],
     [ "pni::nexus::DateTime", "classpni_1_1nexus_1_1DateTime.html", null ],
     [ "pni::cbf::dectris_reader", "classpni_1_1cbf_1_1dectris__reader.html", null ],
+    [ "pni::nexus::xml::DialectScope", "classpni_1_1nexus_1_1xml_1_1DialectScope.html", null ],
     [ "pni::nexus::xml::DimensionNodeHandler", "classpni_1_1nexus_1_1xml_1_1DimensionNodeHandler.html", null ],
     [ "pni::div_op< Operand1T, Operand2T >", "classpni_1_1div__op.html", null ],
     [ "std::exception", null, [
@@ -155,7 +156,8 @@ var hierarchy =
         [ "pni::nexus::xml::AttributeBuilder", "classpni_1_1nexus_1_1xml_1_1AttributeBuilder.html", null ],
         [ "pni::nexus::xml::FieldBuilder", "classpni_1_1nexus_1_1xml_1_1FieldBuilder.html", null ],
         [ "pni::nexus::xml::GroupBuilder", "classpni_1_1nexus_1_1xml_1_1GroupBuilder.html", null ],
-        [ "pni::nexus::xml::LinkBuilder", "classpni_1_1nexus_1_1xml_1_1LinkBuilder.html", null ]
+        [ "pni::nexus::xml::LinkBuilder", "classpni_1_1nexus_1_1xml_1_1LinkBuilder.html", null ],
+        [ "pni::nexus::xml::VirtualFieldBuilder", "classpni_1_1nexus_1_1xml_1_1VirtualFieldBuilder.html", null ]
       ] ]
     ] ],
     [ "pni::op_trait< OperatorT >", "structpni_1_1op__trait.html", null ],
@@ -184,6 +186,8 @@ var hierarchy =
     [ "pni::tiff::rational< IntegerT >", "classpni_1_1tiff_1_1rational.html", null ],
     [ "pni::scalar< ElementT >", "classpni_1_1scalar.html", null ],
     [ "pni::scalar_iterator< IterableT >", "classpni_1_1scalar__iterator.html", null ],
+    [ "pni::nexus::xml::SkippedObject", "structpni_1_1nexus_1_1xml_1_1SkippedObject.html", null ],
+    [ "pni::nexus::xml::SkippedObjectsCollector", "classpni_1_1nexus_1_1xml_1_1SkippedObjectsCollector.html", null ],
     [ "pni::slice", "classpni_1_1slice.html", null ],
     [ "pni::static_index_map< MapImpT, TDimsN >", "classpni_1_1static__index__map.html", null ],
     [ "pni::tiff::strip_reader", "classpni_1_1tiff_1_1strip__reader.html", null ],

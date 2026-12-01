@@ -23,7 +23,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">PNI NeXus Library<span id="projectnumber">&#160;3.6.0</span>
+   <div id="projectname">PNI NeXus Library<span id="projectnumber">&#160;3.7.0</span>
    </div>
    <div id="projectbrief">NeXus library for Photon Neutron Ion Science</div>
   </td>
@@ -135,7 +135,7 @@ $(document).ready(function(){initNavTree('path_2path_8hpp_source.html',''); init
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span>         <span class="keyword">const</span> <a class="code hl_typedef" href="classpni_1_1nexus_1_1Path.html#ae20610a5d9686a5ac81c7031df7514fc">ElementList</a> &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">groups</a>,</div>
 <div class="line"><a id="l00111" name="l00111"></a><span class="lineno">  111</span>         <span class="keyword">const</span> <a class="code hl_typedef" href="group__type__classes.html#gae86d1ac54b7b94227f4e32f2129bb534">pni::string</a> &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">attr</a>);</div>
 <div class="line"><a id="l00112" name="l00112"></a><span class="lineno">  112</span> </div>
-<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="classpni_1_1nexus_1_1Path.html#ac1a3578f959ddfbab25e5ecf16b1d116">  123</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classpni_1_1nexus_1_1Path.html#ac1a3578f959ddfbab25e5ecf16b1d116">Path</a>(<span class="keyword">const</span> hdf5::Path &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">path</a>);</div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno"><a class="line" href="classpni_1_1nexus_1_1Path.html#ac1a3578f959ddfbab25e5ecf16b1d116">  123</a></span>    <span class="keyword">explicit</span> <a class="code hl_function" href="classpni_1_1nexus_1_1Path.html#ac1a3578f959ddfbab25e5ecf16b1d116">Path</a>(<span class="keyword">const</span> hdf5::Path &amp;path);</div>
 <div class="line"><a id="l00124" name="l00124"></a><span class="lineno">  124</span> </div>
 <div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="classpni_1_1nexus_1_1Path.html#a25e6d6cb4eac7560c1a428695a712742">  130</a></span>    <a class="code hl_function" href="classpni_1_1nexus_1_1Path.html#a25e6d6cb4eac7560c1a428695a712742">Path</a>(<span class="keyword">const</span> std::string &amp;<a class="code hl_struct" href="structpni_1_1is__array.html">str</a>);</div>
 <div class="line"><a id="l00131" name="l00131"></a><span class="lineno"><a class="line" href="classpni_1_1nexus_1_1Path.html#adec0357be105a25fc34cc016ff84c137">  131</a></span>    <a class="code hl_function" href="classpni_1_1nexus_1_1Path.html#adec0357be105a25fc34cc016ff84c137">Path</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_struct" href="structpni_1_1is__array.html">str</a>);</div>
@@ -155,10 +155,10 @@ $(document).ready(function(){initNavTree('path_2path_8hpp_source.html',''); init
 <div class="line"><a id="l00189" name="l00189"></a><span class="lineno"><a class="line" href="classpni_1_1nexus_1_1Path.html#ad62393e40088a377fc55f130c7995df5">  189</a></span>    <span class="keywordtype">bool</span> has_attribute() <a class="code hl_struct" href="structpni_1_1is__array.html">const</a> <a class="code hl_struct" href="structpni_1_1is__array.html">noexcept</a>;</div>
 <div class="line"><a id="l00190" name="l00190"></a><span class="lineno">  190</span> </div>
 <div class="line"><a id="l00191" name="l00191"></a><span class="lineno">  191</span>    <span class="comment">//-----------------------------------------------------------------</span></div>
-<div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="classpni_1_1nexus_1_1Path.html#aa7e838ea6d77f1ff529a03ba6f31cb7e">  195</a></span>    <a class="code hl_struct" href="structpni_1_1is__array.html">fs</a>::<a class="code hl_struct" href="structpni_1_1is__array.html">path</a> filename() <a class="code hl_struct" href="structpni_1_1is__array.html">const</a> <a class="code hl_struct" href="structpni_1_1is__array.html">noexcept</a>;</div>
+<div class="line"><a id="l00195" name="l00195"></a><span class="lineno"><a class="line" href="classpni_1_1nexus_1_1Path.html#aa7e838ea6d77f1ff529a03ba6f31cb7e">  195</a></span>    <a class="code hl_struct" href="structpni_1_1is__array.html">fs</a>::path filename() <a class="code hl_struct" href="structpni_1_1is__array.html">const</a> <a class="code hl_struct" href="structpni_1_1is__array.html">noexcept</a>;</div>
 <div class="line"><a id="l00196" name="l00196"></a><span class="lineno">  196</span> </div>
 <div class="line"><a id="l00197" name="l00197"></a><span class="lineno">  197</span>    <span class="comment">//----------------------------------------------------------------</span></div>
-<div class="line"><a id="l00201" name="l00201"></a><span class="lineno"><a class="line" href="classpni_1_1nexus_1_1Path.html#a5ab6d52b47584c6df7e8cc5ba3585e7f">  201</a></span>    <span class="keywordtype">void</span> filename(<a class="code hl_struct" href="structpni_1_1is__array.html">const</a> <a class="code hl_struct" href="structpni_1_1is__array.html">fs</a>::<a class="code hl_struct" href="structpni_1_1is__array.html">path</a> &amp;file);</div>
+<div class="line"><a id="l00201" name="l00201"></a><span class="lineno"><a class="line" href="classpni_1_1nexus_1_1Path.html#a5ab6d52b47584c6df7e8cc5ba3585e7f">  201</a></span>    <span class="keywordtype">void</span> filename(<a class="code hl_struct" href="structpni_1_1is__array.html">const</a> <a class="code hl_struct" href="structpni_1_1is__array.html">fs</a>::path &amp;file);</div>
 <div class="line"><a id="l00202" name="l00202"></a><span class="lineno">  202</span> </div>
 <div class="line"><a id="l00203" name="l00203"></a><span class="lineno">  203</span>    <span class="comment">//-----------------------------------------------------------------</span></div>
 <div class="line"><a id="l00207" name="l00207"></a><span class="lineno"><a class="line" href="classpni_1_1nexus_1_1Path.html#abcf3edfe18573cb134a28c8c460a9406">  207</a></span>    std::<span class="keywordtype">string</span> attribute() <a class="code hl_struct" href="structpni_1_1is__array.html">const</a> <a class="code hl_struct" href="structpni_1_1is__array.html">noexcept</a>;</div>
@@ -245,7 +245,7 @@ $(document).ready(function(){initNavTree('path_2path_8hpp_source.html',''); init
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_98cdb10f369f6a3b9149e010b312bf5d.html">src</a></li><li class="navelem"><a class="el" href="dir_308d2fe158cc62fb27aba06ee3956e03.html">pni</a></li><li class="navelem"><a class="el" href="dir_b0c8f3c61a72628827e4fffe6a828ddb.html">nexus</a></li><li class="navelem"><a class="el" href="dir_e13b9492d780de6c4c57bb636f9829b4.html">path</a></li><li class="navelem"><a class="el" href="path_2path_8hpp.html">path.hpp</a></li>
-    <li class="footer">Generated on Mon Nov 30 2026 14:49:26 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Tue Dec 1 2026 10:38:50 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

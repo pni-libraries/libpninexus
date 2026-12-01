@@ -23,7 +23,7 @@
  <tbody>
  <tr id="projectrow">
   <td id="projectalign">
-   <div id="projectname">PNI NeXus Library<span id="projectnumber">&#160;3.6.0</span>
+   <div id="projectname">PNI NeXus Library<span id="projectnumber">&#160;3.7.0</span>
    </div>
    <div id="projectbrief">NeXus library for Photon Neutron Ion Science</div>
   </td>
@@ -64,6 +64,7 @@ $(document).ready(function(){initNavTree('namespacepni_1_1nexus_1_1xml.html','')
   <div class="summary">
 <a href="#nested-classes">Data Structures</a> &#124;
 <a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">pni::nexus::xml Namespace Reference</div></div>
 </div><!--header-->
@@ -84,6 +85,9 @@ Data Structures</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpni_1_1nexus_1_1xml_1_1DataWriter.html">DataWriter</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpni_1_1nexus_1_1xml_1_1DialectScope.html">DialectScope</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">sets the XML dialect of the current thread while it exists  <a href="classpni_1_1nexus_1_1xml_1_1DialectScope.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpni_1_1nexus_1_1xml_1_1DimensionNodeHandler.html">DimensionNodeHandler</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpni_1_1nexus_1_1xml_1_1FieldBuilder.html">FieldBuilder</a></td></tr>
@@ -96,6 +100,15 @@ Data Structures</h2></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">alias for ptree  <a href="classpni_1_1nexus_1_1xml_1_1Node.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpni_1_1nexus_1_1xml_1_1ObjectBuilder.html">ObjectBuilder</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structpni_1_1nexus_1_1xml_1_1SkippedObject.html">SkippedObject</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">an XML element which was not built  <a href="structpni_1_1nexus_1_1xml_1_1SkippedObject.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpni_1_1nexus_1_1xml_1_1SkippedObjectsCollector.html">SkippedObjectsCollector</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">collects skipped XML elements while it exists  <a href="classpni_1_1nexus_1_1xml_1_1SkippedObjectsCollector.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classpni_1_1nexus_1_1xml_1_1VirtualFieldBuilder.html">VirtualFieldBuilder</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">builder for virtual datasets  <a href="classpni_1_1nexus_1_1xml_1_1VirtualFieldBuilder.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
@@ -110,6 +123,16 @@ Typedefs</h2></td></tr>
 <tr class="separator:a430e5f78b4e027ee0102c85a5e3bd625"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa7c8ca54cde0c74a4f0111698acbc50a" id="r_aa7c8ca54cde0c74a4f0111698acbc50a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structpni_1_1is__array.html">using</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepni_1_1nexus_1_1xml.html#aa7c8ca54cde0c74a4f0111698acbc50a">IndexValueVector</a> = std::vector&lt; <a class="el" href="namespacepni_1_1nexus_1_1xml.html#a430e5f78b4e027ee0102c85a5e3bd625">IndexValue</a> &gt;</td></tr>
 <tr class="separator:aa7c8ca54cde0c74a4f0111698acbc50a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae63b2017fa2f2b468b93f665c722a31e" id="r_ae63b2017fa2f2b468b93f665c722a31e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structpni_1_1is__array.html">using</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepni_1_1nexus_1_1xml.html#ae63b2017fa2f2b468b93f665c722a31e">SkippedObjects</a> = std::vector&lt; <a class="el" href="structpni_1_1nexus_1_1xml_1_1SkippedObject.html">SkippedObject</a> &gt;</td></tr>
+<tr class="separator:ae63b2017fa2f2b468b93f665c722a31e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a6fdd2ac109981fd4d2b8dbd379d824b1" id="r_a6fdd2ac109981fd4d2b8dbd379d824b1"><td class="memItemLeft" align="right" valign="top">enum class &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1">Dialect</a> { <a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1a9c88ace4157fb8037b7cff798b3a4c19">PNINEXUS</a>
+, <a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1a399dc824ef392a4974bf476fc1dfc55e">NEXDATAS</a>
+ }</td></tr>
+<tr class="memdesc:a6fdd2ac109981fd4d2b8dbd379d824b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">XML dialect.  <a href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1">More...</a><br /></td></tr>
+<tr class="separator:a6fdd2ac109981fd4d2b8dbd379d824b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
@@ -119,6 +142,15 @@ Functions</h2></td></tr>
 <tr class="memitem:aa63a377cb85ec2af3cba78987f20b9dc" id="r_aa63a377cb85ec2af3cba78987f20b9dc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a> <a class="el" href="structpni_1_1is__array.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepni_1_1nexus_1_1xml.html#aa63a377cb85ec2af3cba78987f20b9dc">create_from_string</a> (<a class="el" href="structpni_1_1is__array.html">const</a> hdf5::node::Node &amp;<a class="el" href="structpni_1_1is__array.html">parent</a>, <a class="el" href="structpni_1_1is__array.html">const</a> std::string &amp;<a class="el" href="structpni_1_1is__array.html">xml_data</a>)</td></tr>
 <tr class="memdesc:aa63a377cb85ec2af3cba78987f20b9dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">create NeXus objects from XML data  <br /></td></tr>
 <tr class="separator:aa63a377cb85ec2af3cba78987f20b9dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0895e82ee8fa2519aa0a5659375b8ce7" id="r_a0895e82ee8fa2519aa0a5659375b8ce7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a> <a class="el" href="namespacepni_1_1nexus_1_1xml.html#ae63b2017fa2f2b468b93f665c722a31e">SkippedObjects</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepni_1_1nexus_1_1xml.html#a0895e82ee8fa2519aa0a5659375b8ce7">create_from_file_with_report</a> (<a class="el" href="structpni_1_1is__array.html">const</a> hdf5::node::Node &amp;<a class="el" href="structpni_1_1is__array.html">parent</a>, <a class="el" href="structpni_1_1is__array.html">const</a> fs::path &amp;<a class="el" href="structpni_1_1is__array.html">xml_file</a>, <a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1">Dialect</a> <a class="el" href="structpni_1_1is__array.html">dialect</a>=<a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1a9c88ace4157fb8037b7cff798b3a4c19">Dialect::PNINEXUS</a>)</td></tr>
+<tr class="memdesc:a0895e82ee8fa2519aa0a5659375b8ce7"><td class="mdescLeft">&#160;</td><td class="mdescRight">create objects from an XML file and report skipped elements  <br /></td></tr>
+<tr class="separator:a0895e82ee8fa2519aa0a5659375b8ce7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aee126da2eccc646a8814c3a83e2265cf" id="r_aee126da2eccc646a8814c3a83e2265cf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a> <a class="el" href="namespacepni_1_1nexus_1_1xml.html#ae63b2017fa2f2b468b93f665c722a31e">SkippedObjects</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepni_1_1nexus_1_1xml.html#aee126da2eccc646a8814c3a83e2265cf">create_from_string_with_report</a> (<a class="el" href="structpni_1_1is__array.html">const</a> hdf5::node::Node &amp;<a class="el" href="structpni_1_1is__array.html">parent</a>, <a class="el" href="structpni_1_1is__array.html">const</a> std::string &amp;<a class="el" href="structpni_1_1is__array.html">xml_data</a>, <a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1">Dialect</a> <a class="el" href="structpni_1_1is__array.html">dialect</a>=<a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1a9c88ace4157fb8037b7cff798b3a4c19">Dialect::PNINEXUS</a>)</td></tr>
+<tr class="memdesc:aee126da2eccc646a8814c3a83e2265cf"><td class="mdescLeft">&#160;</td><td class="mdescRight">create objects from an XML string and report skipped elements  <br /></td></tr>
+<tr class="separator:aee126da2eccc646a8814c3a83e2265cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2c6e0ad7236885daf926f2399c157c05" id="r_a2c6e0ad7236885daf926f2399c157c05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a> <a class="el" href="structpni_1_1is__array.html">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepni_1_1nexus_1_1xml.html#a2c6e0ad7236885daf926f2399c157c05">write_tag_attribute</a> (<a class="el" href="structpni_1_1is__array.html">const</a> hdf5::node::Node &amp;<a class="el" href="structpni_1_1is__array.html">object</a>, <a class="el" href="structpni_1_1is__array.html">const</a> std::string &amp;name, <a class="el" href="structpni_1_1is__array.html">const</a> std::string &amp;<a class="el" href="classpni_1_1value.html">value</a>)</td></tr>
+<tr class="memdesc:a2c6e0ad7236885daf926f2399c157c05"><td class="mdescLeft">&#160;</td><td class="mdescRight">writes an XML tag attribute as an HDF5 attribute  <br /></td></tr>
+<tr class="separator:a2c6e0ad7236885daf926f2399c157c05"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a313cb1b3408bea56a55e66d94840190d" id="r_a313cb1b3408bea56a55e66d94840190d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structpni_1_1is__array.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepni_1_1nexus_1_1xml.html#a313cb1b3408bea56a55e66d94840190d">operator&lt;</a> (<a class="el" href="structpni_1_1is__array.html">const</a> <a class="el" href="namespacepni_1_1nexus_1_1xml.html#a430e5f78b4e027ee0102c85a5e3bd625">IndexValue</a> &amp;<a class="el" href="structpni_1_1is__array.html">lhs</a>, <a class="el" href="structpni_1_1is__array.html">const</a> <a class="el" href="namespacepni_1_1nexus_1_1xml.html#a430e5f78b4e027ee0102c85a5e3bd625">IndexValue</a> &amp;<a class="el" href="structpni_1_1is__array.html">rhs</a>)</td></tr>
 <tr class="separator:a313cb1b3408bea56a55e66d94840190d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a488ec7ba4991b5f3beeda8add82fb8cb" id="r_a488ec7ba4991b5f3beeda8add82fb8cb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a> std::ostream &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepni_1_1nexus_1_1xml.html#a488ec7ba4991b5f3beeda8add82fb8cb">operator&lt;&lt;</a> (std::ostream &amp;<a class="el" href="structpni_1_1is__array.html">o</a>, <a class="el" href="structpni_1_1is__array.html">const</a> <a class="el" href="classpni_1_1nexus_1_1xml_1_1Node.html">Node</a> &amp;<a class="el" href="structpni_1_1is__array.html">n</a>)</td></tr>
@@ -196,6 +228,52 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="ae63b2017fa2f2b468b93f665c722a31e" name="ae63b2017fa2f2b468b93f665c722a31e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae63b2017fa2f2b468b93f665c722a31e">&#9670;&#160;</a></span>SkippedObjects</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structpni_1_1is__array.html">using</a> <a class="el" href="namespacepni_1_1nexus_1_1xml.html#ae63b2017fa2f2b468b93f665c722a31e">pni::nexus::xml::SkippedObjects</a> = <a class="el" href="structpni_1_1is__array.html">typedef</a> std::vector&lt;<a class="el" href="structpni_1_1nexus_1_1xml_1_1SkippedObject.html">SkippedObject</a>&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="a6fdd2ac109981fd4d2b8dbd379d824b1" name="a6fdd2ac109981fd4d2b8dbd379d824b1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6fdd2ac109981fd4d2b8dbd379d824b1">&#9670;&#160;</a></span>Dialect</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="structpni_1_1is__array.html">enum</a> <a class="el" href="structpni_1_1is__array.html">class</a> <a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1">pni::nexus::xml::Dialect</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">strong</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<p>The dialects differ in the objects they create from the same XML:</p>
+<ul>
+<li>PNINEXUS (default): the current behaviour of libpninexus.</li>
+<li>NEXDATAS: as the NeXus Data Writer, i.e. fields with <code>&lt;strategy mode="STEP"/&gt;</code> and a datasource get a growing dimension of length 0 (the first one or the one given by the <code>grows</code> attribute of the strategy) and all their dimensions are unlimited; known tag attributes such as <code>signal</code>, <code>axis</code> and <code>primary</code> are integers, <code>vector</code> is a float array; links with datasources are not created, also with a target attribute, as their targets are provided by the datasources. </li>
+</ul>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a6fdd2ac109981fd4d2b8dbd379d824b1a9c88ace4157fb8037b7cff798b3a4c19" name="a6fdd2ac109981fd4d2b8dbd379d824b1a9c88ace4157fb8037b7cff798b3a4c19"></a>PNINEXUS&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6fdd2ac109981fd4d2b8dbd379d824b1a399dc824ef392a4974bf476fc1dfc55e" name="a6fdd2ac109981fd4d2b8dbd379d824b1a399dc824ef392a4974bf476fc1dfc55e"></a>NEXDATAS&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
 <h2 class="groupheader">Function Documentation</h2>
 <a id="a179e16378b05b9a442b1d81326c4c63c" name="a179e16378b05b9a442b1d81326c4c63c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a179e16378b05b9a442b1d81326c4c63c">&#9670;&#160;</a></span>create_from_file()</h2>
@@ -233,6 +311,48 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a0895e82ee8fa2519aa0a5659375b8ce7" name="a0895e82ee8fa2519aa0a5659375b8ce7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0895e82ee8fa2519aa0a5659375b8ce7">&#9670;&#160;</a></span>create_from_file_with_report()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a> <a class="el" href="namespacepni_1_1nexus_1_1xml.html#ae63b2017fa2f2b468b93f665c722a31e">SkippedObjects</a> pni::nexus::xml::create_from_file_with_report </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structpni_1_1is__array.html">const</a> hdf5::node::Node &amp;&#160;</td>
+          <td class="paramname"><em>parent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structpni_1_1is__array.html">const</a> fs::path &amp;&#160;</td>
+          <td class="paramname"><em>xml_file</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1">Dialect</a>&#160;</td>
+          <td class="paramname"><em>dialect</em> = <code><a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1a9c88ace4157fb8037b7cff798b3a4c19">Dialect::PNINEXUS</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Elements which cannot be built from the XML only, e.g. links with target datasources or virtual datasets with maps filled during the scan, are returned.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dialect</td><td>the XML dialect, see Dialect </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the skipped elements </dd></dl>
+
+</div>
+</div>
 <a id="aa63a377cb85ec2af3cba78987f20b9dc" name="aa63a377cb85ec2af3cba78987f20b9dc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa63a377cb85ec2af3cba78987f20b9dc">&#9670;&#160;</a></span>create_from_string()</h2>
 
@@ -266,6 +386,48 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="aee126da2eccc646a8814c3a83e2265cf" name="aee126da2eccc646a8814c3a83e2265cf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aee126da2eccc646a8814c3a83e2265cf">&#9670;&#160;</a></span>create_from_string_with_report()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a> <a class="el" href="namespacepni_1_1nexus_1_1xml.html#ae63b2017fa2f2b468b93f665c722a31e">SkippedObjects</a> pni::nexus::xml::create_from_string_with_report </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structpni_1_1is__array.html">const</a> hdf5::node::Node &amp;&#160;</td>
+          <td class="paramname"><em>parent</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structpni_1_1is__array.html">const</a> std::string &amp;&#160;</td>
+          <td class="paramname"><em>xml_data</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1">Dialect</a>&#160;</td>
+          <td class="paramname"><em>dialect</em> = <code><a class="el" href="namespacepni_1_1nexus_1_1xml.html#a6fdd2ac109981fd4d2b8dbd379d824b1a9c88ace4157fb8037b7cff798b3a4c19">Dialect::PNINEXUS</a></code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Elements which cannot be built from the XML only, e.g. links with target datasources or virtual datasets with maps filled during the scan, are returned.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">dialect</td><td>the XML dialect, see Dialect </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>the skipped elements </dd></dl>
 
 </div>
 </div>
@@ -333,13 +495,56 @@ Functions</h2></td></tr>
 
 </div>
 </div>
+<a id="a2c6e0ad7236885daf926f2399c157c05" name="a2c6e0ad7236885daf926f2399c157c05"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c6e0ad7236885daf926f2399c157c05">&#9670;&#160;</a></span>write_tag_attribute()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="windows_8hpp.html#abcc7ce29ca8863e31e7945d1905a72f6">PNINEXUS_EXPORT</a> <a class="el" href="structpni_1_1is__array.html">void</a> pni::nexus::xml::write_tag_attribute </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structpni_1_1is__array.html">const</a> hdf5::node::Node &amp;&#160;</td>
+          <td class="paramname"><em>object</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structpni_1_1is__array.html">const</a> std::string &amp;&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structpni_1_1is__array.html">const</a> std::string &amp;&#160;</td>
+          <td class="paramname"><em>value</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<p>Attributes are UTF-8 strings. In the NEXDATAS dialect the known attributes of the NeXus Data Writer get its types: <code>signal</code>, <code>axis</code>, <code>offset</code>, <code>stride</code>, <code>restricts</code>, <code>minOccus</code> and <code>maxOccus</code> are 64-bit integers, <code>primary</code> is a 32-bit integer, <code>ignoreExtraGroups</code>, <code>ignoreExtraFields</code> and <code>ignoreExtraAttributes</code> are booleans and <code>vector</code> is an array of floats. Values which cannot be converted are written as strings.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">object</td><td>the object of the attribute </td></tr>
+    <tr><td class="paramname">name</td><td>the attribute name </td></tr>
+    <tr><td class="paramname">value</td><td>the attribute value </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="namespacepni.html">pni</a></li><li class="navelem"><a class="el" href="namespacepni_1_1nexus.html">nexus</a></li><li class="navelem"><a class="el" href="namespacepni_1_1nexus_1_1xml.html">xml</a></li>
-    <li class="footer">Generated on Mon Nov 30 2026 14:49:26 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Tue Dec 1 2026 10:38:50 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>
