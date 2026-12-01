@@ -66,7 +66,8 @@ Path::Element get_element(const hdf5::node::Node &node)
     case hdf5::node::Type::Dataset:
       return get_dataset_element(hdf5::node::Dataset(node));
     default:
-      return {std::string(),std::string()};
+      // e.g. committed datatypes: only the name
+      return {node.link().path().name(),std::string()};
   }
 }
 

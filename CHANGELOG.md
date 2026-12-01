@@ -23,6 +23,10 @@
 - xml dimensions with a rank only give extendible fields with all dimensions unlimited
 - xml vds: source selections with a lower rank attribute select the trailing dimensions of the map block, the rank attribute of selections is used
 - xml vds: slices without stop end after the source block in vds without lengths
+- add visit_links: recursive search and get_objects do not loop on cycles of links and skip dangling links
+- get_objects: '..' elements are resolved, the string overloads remove '.' elements, an empty path gives the base group, committed datatypes are ignored
+- nexus path parser: '@' in file names is not an attribute separator, empty paths are allowed
+- date-time strings of time_t (UTC) times are local times with the offset at that time, offsets have minutes (e.g. +0530)
 
 ## 3.6.0 - 2026-08-11
 - field attributes in xml builder changed to utf8 (https://github.com/pni-libraries/libpninexus/pull/283)

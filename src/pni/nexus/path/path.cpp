@@ -79,7 +79,7 @@ Path::operator hdf5::Path()
     //construct the HDF5 path from the object names
     auto iter_start = object_names.cbegin();
     bool is_absolute = false;
-    if(*iter_start == "/")
+    if(iter_start != object_names.cend() && *iter_start == "/")
     {
       is_absolute = true;
       std::advance(iter_start,1);

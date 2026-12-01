@@ -290,6 +290,33 @@ BOOST_AUTO_TEST_CASE(test_rel_no_attribute)
   BOOST_CHECK(p.size() == 2);
 }
 
+BOOST_AUTO_TEST_CASE(test_at_in_filename)
+{
+  // '@' in the file name is not the attribute separator
+  Path p = Path::from_string("/home/u@x/f.nxs://entry/data@units");
+  BOOST_CHECK(p.filename() == "/home/u@x/f.nxs");
+  BOOST_CHECK(p.attribute() == "units");
+  BOOST_CHECK(is_absolute(p));
+  BOOST_CHECK(p.size() == 3);
+
+  p = Path::from_string("/home/u@x/f.nxs://entry");
+  BOOST_CHECK(p.filename() == "/home/u@x/f.nxs");
+  BOOST_CHECK(!p.has_attribute());
+  BOOST_CHECK(p.size() == 2);
+}
+
+BOOST_AUTO_TEST_CASE(test_empty_string)
+{
+  Path p = Path::from_string("");
+  BOOST_CHECK(p.size() == 0);
+  BOOST_CHECK(!p.has_attribute());
+  BOOST_CHECK(!p.has_filename());
+
+  p = Path::from_string("@units");
+  BOOST_CHECK(p.size() == 0);
+  BOOST_CHECK(p.attribute() == "units");
+}
+
 BOOST_AUTO_TEST_CASE(test_remove_dots)
 {
   // the string constructor removes all '.' elements
