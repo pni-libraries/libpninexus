@@ -99,7 +99,10 @@ namespace pni{
                 _index_map(map_utils<map_type>::create(shape)),
                 _state(state),
                 _index(shape.size())
-            {}
+            {
+                if(_state < ssize_t(_index_map.max_elements()))
+                    _index = _index_map.template index<index_type>(_state);
+            }
 
             //====================factory to create an index iterator==========
             //!

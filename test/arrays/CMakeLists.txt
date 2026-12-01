@@ -8,6 +8,7 @@ set(SOURCES scalar_test.cpp
             static_mdarray_test.cpp
             mdarray_test.cpp
             array_view_utils_test.cpp
+            array_checks_test.cpp
     )
 
 if(CMAKE_CXX_COMPILER_ID MATCHES MSVC)

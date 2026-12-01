@@ -113,6 +113,7 @@ namespace pni{
             case type_id_t::Complex128: return make_value<complex128>();
             case type_id_t::Binary:     return make_value<binary>();
             case type_id_t::String:     return make_value<string>();
+            case type_id_t::ASCII:      return make_value<ascii>();
             case type_id_t::Bool:       return make_value<bool_t>();
             case type_id_t::EBool:       return make_value<hdf5::datatype::EBool>();
             default:
