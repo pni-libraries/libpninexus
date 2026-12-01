@@ -20,6 +20,9 @@
 - read NX_class attributes with padding (e.g. fixed-length strings) and ignore non-string NX_class attributes, add get_nx_class
 - remove all '.' elements from nexus paths
 - fix Version comparison operators
+- xml dimensions with a rank only give extendible fields with all dimensions unlimited
+- xml vds: source selections with a lower rank attribute select the trailing dimensions of the map block, the rank attribute of selections is used
+- xml vds: slices without stop end after the source block in vds without lengths
 
 ## 3.6.0 - 2026-08-11
 - field attributes in xml builder changed to utf8 (https://github.com/pni-libraries/libpninexus/pull/283)
