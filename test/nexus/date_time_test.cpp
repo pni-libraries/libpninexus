@@ -24,6 +24,7 @@
 #include <boost/test/unit_test.hpp>
 #include <pni/nexus/date_time.hpp>
 #include <cstdlib>
+#include <stdlib.h>
 #include <ctime>
 #include <string>
 
@@ -31,27 +32,54 @@ using namespace pni;
 
 namespace {
 
+//! sets the TZ environment variable, an empty value removes it
+void set_tz(const char *value)
+{
+#ifdef _WIN32
+  _putenv_s("TZ", value);
+  _tzset();
+#else
+  if(*value)
+    setenv("TZ", value, 1);
+  else
+    unsetenv("TZ");
+  tzset();
+#endif
+}
+
+//! returns the TZ environment variable
+bool get_tz(std::string &value)
+{
+#ifdef _WIN32
+  char *buffer = nullptr;
+  size_t size = 0;
+  if(_dupenv_s(&buffer, &size, "TZ") != 0 || buffer == nullptr)
+    return false;
+  value = buffer;
+  free(buffer);
+  return true;
+#else
+  const char *buffer = std::getenv("TZ");
+  if(buffer == nullptr)
+    return false;
+  value = buffer;
+  return true;
+#endif
+}
+
 //! sets the time zone for the lifetime of the object
 class TimeZone
 {
   public:
     TimeZone(const std::string &tz)
     {
-      const char *old = std::getenv("TZ");
-      has_old_ = old != nullptr;
-      if(has_old_)
-        old_ = old;
-      setenv("TZ", tz.c_str(), 1);
-      tzset();
+      has_old_ = get_tz(old_);
+      set_tz(tz.c_str());
     }
 
     ~TimeZone()
     {
-      if(has_old_)
-        setenv("TZ", old_.c_str(), 1);
-      else
-        unsetenv("TZ");
-      tzset();
+      set_tz(has_old_ ? old_.c_str() : "");
     }
 
   private:
