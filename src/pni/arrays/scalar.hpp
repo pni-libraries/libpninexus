@@ -140,7 +140,7 @@ namespace pni {
             //! \param i linear index of the value
             //! \return value of the scalar
             //!
-            ElementT operator[](size_t i) const {
+            const ElementT &operator[](size_t i) const {
 	      (void)i;  // UNUSED
 	      return this->_data[0];
 	    }
@@ -171,7 +171,7 @@ namespace pni {
             //! \param i index
             //! \return data value
             //!
-            ElementT at(size_t i) const {
+            const ElementT &at(size_t i) const {
 	      (void)i;  // UNUSED
 	      return this->_data[0];
 	    }
@@ -329,7 +329,7 @@ namespace pni {
 
             //------------------------------------------------------------------
             //! get const iterator to first element
-            const_iterator begin() const { const_iterator(this,0); }
+            const_iterator begin() const { return const_iterator(this,0); }
 
             //------------------------------------------------------------------
             //! get const iterator to last+1 element
