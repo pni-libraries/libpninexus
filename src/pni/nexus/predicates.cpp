@@ -27,6 +27,24 @@
 namespace pni {
 namespace nexus {
 
+std::string get_nx_class(const hdf5::node::Node &node)
+{
+  if(!node.attributes.exists("NX_class")) return std::string();
+
+  hdf5::attribute::Attribute attribute = node.attributes["NX_class"];
+  if(attribute.datatype().get_class() != hdf5::datatype::Class::String ||
+     attribute.dataspace().size() != 1)
+    return std::string();
+
+  std::string value;
+  hdf5::datatype::String file_type = attribute.datatype();
+  attribute.read(value, file_type);
+
+  size_t end = value.find_last_not_of(std::string("\0 ", 2));
+  value.erase(end == std::string::npos ? 0 : end + 1);
+  return value;
+}
+
 NodePredicate::~NodePredicate()
 {}
 
@@ -44,15 +62,9 @@ bool IsBaseClass::operator()(const hdf5::node::Node &node) const
   if(!node.attributes.exists("NX_class")) return false;
 
   if(!class_name_.empty())
-  {
-    std::string value;
-    node.attributes["NX_class"].read(value);
-    return value==class_name_;
-  }
-  else
-  {
-    return true;
-  }
+    return get_nx_class(node)==class_name_;
+
+  return true;
 }
 
 IsTransformation::IsTransformation():

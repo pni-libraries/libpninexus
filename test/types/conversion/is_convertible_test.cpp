@@ -248,4 +248,17 @@ BOOST_AUTO_TEST_SUITE(is_convertible_test)
         always_fails(type_id_t::Complex128);
     }
 
+    //=============================================================================
+    BOOST_AUTO_TEST_CASE(test_non_numeric)
+    {
+        // types without numeric conversions convert only to themselves
+        BOOST_CHECK(is_convertible(type_id_t::String,type_id_t::String));
+        BOOST_CHECK(is_convertible(type_id_t::Bool,type_id_t::Bool));
+        BOOST_CHECK(is_convertible(type_id_t::Binary,type_id_t::Binary));
+        BOOST_CHECK(!is_convertible(type_id_t::String,type_id_t::Int32));
+        BOOST_CHECK(!is_convertible(type_id_t::String,type_id_t::Bool));
+        BOOST_CHECK(!is_checked_convertible(type_id_t::String,type_id_t::String));
+        BOOST_CHECK(is_unchecked_convertible(type_id_t::String,type_id_t::String));
+    }
+
 BOOST_AUTO_TEST_SUITE_END()

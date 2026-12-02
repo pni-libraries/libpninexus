@@ -67,6 +67,36 @@ BOOST_AUTO_TEST_CASE(fail)
   BOOST_CHECK(!nexus::IsBaseClass("NXmonochromator")(root_group));
 }
 
+BOOST_AUTO_TEST_CASE(fixed_length_padded_class)
+{
+  // fixed-length NX_class strings padded with nulls or spaces
+  node::Group entry(root_group,"entry");
+  auto type = datatype::String::fixed(16);
+  type.padding(datatype::StringPad::NullPad);
+  entry.attributes.create("NX_class",type,dataspace::Scalar())
+      .write(std::string("NXentry"),type);
+  BOOST_CHECK_EQUAL(nexus::get_nx_class(entry),"NXentry");
+  BOOST_CHECK(nexus::IsBaseClass("NXentry")(entry));
+  BOOST_CHECK(nexus::IsEntry()(entry));
+
+  node::Group data(root_group,"data_group");
+  auto space_type = datatype::String::fixed(10);
+  space_type.padding(datatype::StringPad::SpacePad);
+  data.attributes.create("NX_class",space_type,dataspace::Scalar())
+      .write(std::string("NXdata"),space_type);
+  BOOST_CHECK_EQUAL(nexus::get_nx_class(data),"NXdata");
+  BOOST_CHECK(nexus::IsData()(data));
+}
+
+BOOST_AUTO_TEST_CASE(non_string_class)
+{
+  node::Group entry(root_group,"entry");
+  entry.attributes.create<int>("NX_class").write(3);
+  BOOST_CHECK_EQUAL(nexus::get_nx_class(entry),"");
+  BOOST_CHECK(!nexus::IsEntry()(entry));
+  BOOST_CHECK_EQUAL(nexus::get_nx_class(dataset),"");
+}
+
 BOOST_AUTO_TEST_SUITE_END()
 
 // ===========================================================================
