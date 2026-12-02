@@ -11,6 +11,14 @@
 - create virtual datasets from xml vds tags with static maps, as the NeXus Data Writer
 - add create_from_string_with_report and create_from_file_with_report returning xml elements which cannot be built from the xml only, e.g. links with target datasources
 - add the opt-in NEXDATAS xml dialect: STEP fields with datasources get growing unlimited dimensions, known tag attributes, e.g. signal, axis, primary and vector, get the types of the NeXus Data Writer and links with datasources are reported instead of created
+- treat the root group without NX_class, e.g. of plain HDF5 files, as NXroot in nexus paths
+- read NX_class attributes with padding (e.g. fixed-length strings) and ignore non-string NX_class attributes, add get_nx_class
+- remove all '.' elements from nexus paths
+- fix Version comparison operators
+- add visit_links: recursive search and get_objects do not loop on cycles of links and skip dangling links
+- get_objects: '..' elements are resolved, the string overloads remove '.' elements, an empty path gives the base group, committed datatypes are ignored
+- nexus path parser: '@' in file names is not an attribute separator, empty paths are allowed
+- date-time strings of time_t (UTC) times are local times with the offset at that time, offsets have minutes (e.g. +0530)
 - array arithmetic: operands of different sizes throw size_mismatch_error, temporary expressions (e.g. a+b in a+b+c) are stored by value
 - mdarray: the converting assignment checks the sizes, operator== compares the shapes, views check their slices against the array shape
 - slice: zero strides throw range_error, slice{i} selects the index i

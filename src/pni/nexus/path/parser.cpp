@@ -74,17 +74,6 @@ Path parse_path(const std::string &input)
   string file_part,attribute_part;
 
   // -------------------------------------------------------------------
-  // check for an attribute section
-  // -------------------------------------------------------------------
-  auto attr_sign = std::find(input.begin(),input.end(),'@');
-
-  if(attr_sign!=input.end())
-  {
-    attribute_part = string(++attr_sign,input.end());
-    attr_sign--;
-  }
-
-  // -------------------------------------------------------------------
   // check for file section
   // -------------------------------------------------------------------
   auto file_end = std::search(input.begin(),input.end(),
@@ -97,13 +86,22 @@ Path parse_path(const std::string &input)
   else
     file_end = input.begin(); //need to reset the iterator here
 
+  // -------------------------------------------------------------------
+  // check for an attribute section, after the file section as file
+  // names can contain '@'
+  // -------------------------------------------------------------------
+  auto attr_sign = std::find(file_end,input.end(),'@');
+
+  if(attr_sign!=input.end())
+    attribute_part = string(std::next(attr_sign),input.end());
+
 
   // --------------------------------------------------------------------
   // manage elements
   // --------------------------------------------------------------------
   Path::ElementList elements;
 
-  if(*file_end=='/') //check for the root group
+  if(file_end!=attr_sign && *file_end=='/') //check for the root group
   {
     elements.push_back({"/","NXroot"});
     std::advance(file_end,1);

@@ -177,6 +177,81 @@ BOOST_AUTO_TEST_CASE(search_single_attribute_with_dot)
   BOOST_CHECK(result.size() == 1);
 }
 
+BOOST_AUTO_TEST_CASE(search_with_dots)
+{
+  base = multi_detector.root().nodes["scan_1"];
+  nexus::GroupList result = nexus::get_objects(base,"./:NXinstrument");
+  BOOST_CHECK(result.size() == 1);
+  result = nexus::get_objects(base,"./:NXinstrument/./:NXdetector");
+  BOOST_CHECK(result.size() == 3);
+
+  // '..' gives the parent of the base or removes the previous element
+  hdf5::node::Group instrument = result[0].link().parent();
+  result = nexus::get_objects(instrument,"../:NXinstrument");
+  BOOST_CHECK(result.size() == 1);
+  result = nexus::get_objects(base,":NXinstrument/../:NXinstrument");
+  BOOST_CHECK(result.size() == 1);
+  nexus::GroupList entries = nexus::get_objects(base,"..");
+  BOOST_CHECK(entries.size() == 1);
+  BOOST_CHECK(entries[0].link().path().is_root());
+}
+
+BOOST_AUTO_TEST_CASE(search_empty_path)
+{
+  // an empty path is the base group
+  base = multi_entry.root().nodes["scan_1"];
+  nexus::GroupList result = nexus::get_objects(base,"");
+  BOOST_CHECK(result.size() == 1);
+  BOOST_CHECK(result[0].link().path().name() == "scan_1");
+  nexus::AttributeList attributes = nexus::get_objects(base,"@NX_class");
+  BOOST_CHECK(attributes.size() == 1);
+}
+
+BOOST_AUTO_TEST_CASE(search_with_link_cycle_and_datatype)
+{
+  // a soft link to a parent, a dangling link and a committed datatype
+  base = multi_entry.root();
+  hdf5::node::Group scan(base.nodes["scan_1"]);
+  hdf5::node::link(hdf5::Path("/scan_1"), scan, hdf5::Path("loop"));
+  hdf5::node::link(hdf5::Path("/does/not/exist"), scan,
+                   hdf5::Path("dangling"));
+  hid_t type = H5Tcopy(H5T_NATIVE_INT);
+  H5Tcommit2(static_cast<hid_t>(base), "a_committed_type", type,
+             H5P_DEFAULT, H5P_DEFAULT, H5P_DEFAULT);
+  H5Tclose(type);
+
+  // the search terminates and ignores the dangling link and the datatype
+  nexus::PathObjectList result = nexus::get_objects(base,
+                                                    nexus::Path("/:NXentry"));
+  BOOST_CHECK_EQUAL(result.size(), 3u);
+  nexus::GroupList entries = nexus::get_objects(base,nexus::Path(":NXentry"));
+  BOOST_CHECK_EQUAL(entries.size(), 3u);
+  // the soft link is found but not followed again
+  entries = nexus::get_objects(base,nexus::Path("/:NXentry/:NXentry"));
+  BOOST_CHECK_EQUAL(entries.size(), 1u);
+  BOOST_CHECK(entries[0].link().path() == hdf5::Path("/scan_1/loop"));
+}
+
+BOOST_AUTO_TEST_CASE(search_relative_without_nxroot)
+{
+  // a plain HDF5 file without NX_class at the root group
+  hdf5::file::File plain = hdf5::file::create("plain.h5",
+                                              hdf5::file::AccessFlags::Truncate);
+  hdf5::node::Group entry = nexus::BaseClassFactory::create(plain.root(),
+                                                            "entry","NXentry");
+  hdf5::node::Group data = nexus::BaseClassFactory::create(entry,"data",
+                                                           "NXdata");
+  hdf5::node::Dataset(data,"y",hdf5::datatype::create<int>(),
+                      hdf5::dataspace::Scalar());
+
+  nexus::DatasetList result = nexus::get_objects(entry,"data/y");
+  BOOST_CHECK(result.size() == 1);
+  result = nexus::get_objects(entry,nexus::Path(":NXdata/y"));
+  BOOST_CHECK(result.size() == 1);
+  nexus::GroupList entries = nexus::get_objects(plain.root(),
+                                                nexus::Path("/:NXentry"));
+  BOOST_CHECK(entries.size() == 1);
+}
 
 BOOST_AUTO_TEST_SUITE_END()
 BOOST_AUTO_TEST_SUITE_END()

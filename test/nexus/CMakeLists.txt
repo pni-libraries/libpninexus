@@ -34,6 +34,14 @@ add_boost_logging_test("nexus::predicates" nexus_predicate_test
 	                   ${CMAKE_CURRENT_BINARY_DIR})	   
 	                 
 	                 
+set(DATE_TIME_SOURCES date_time_test.cpp)
+set_boost_test_definitions(DATE_TIME_SOURCES "Testing nexus date time strings")
+add_executable(nexus_date_time_test EXCLUDE_FROM_ALL ${DATE_TIME_SOURCES})
+target_link_libraries(nexus_date_time_test pninexus h5cpp::h5cpp Boost::unit_test_framework)
+add_dependencies(check nexus_date_time_test)
+add_boost_logging_test("nexus::date_time" nexus_date_time_test
+                       ${CMAKE_CURRENT_BINARY_DIR})
+
 set(HDF5TEST_SOURCES hdf5_array_test.cpp                     
                     hdf5_support_fixture.cpp)
 set_boost_test_definitions(HDF5TEST_SOURCES "Testing HDF5 support")

@@ -105,6 +105,7 @@ bool is_root_element(const Path::Element &e)
 //--------------------------------------------------------------------------
 bool is_absolute(const Path &p)
 {
+  if(p.size()==0) return false;
   return is_root_element(p.front());
 }
 

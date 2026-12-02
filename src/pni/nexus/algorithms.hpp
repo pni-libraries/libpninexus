@@ -26,12 +26,32 @@
 #include <pni/nexus/containers.hpp>
 #include <pni/types.hpp>
 #include <pni/windows.hpp>
+#include <functional>
 
 namespace pni {
 namespace nexus {
 
 //!
+//! @brief visit all links below a group recursively
+//!
+//! The links of a group are visited in their order in the group, each
+//! group link is followed by the links of its group. Groups are entered by
+//! all resolvable links (hard, soft and external), but a group which is
+//! already entered on the current path, e.g. by a soft link to one of its
+//! parents, is not entered again. Unresolvable links are visited but not
+//! entered.
+//!
+//! @param base reference to the group where to start
+//! @param visitor function called for every link
+//!
+PNINEXUS_EXPORT void visit_links(
+    const hdf5::node::Group &base,
+    const std::function<void(const hdf5::node::Link &)> &visitor);
+
+//!
 //! @brief search for nodes satisfying a predicate
+//!
+//! A recursive search uses visit_links(), unresolvable links are skipped.
 //!
 //! @param base reference to the group where to start the search
 //! @param predicate the predicate to select a node

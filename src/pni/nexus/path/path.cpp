@@ -79,7 +79,7 @@ Path::operator hdf5::Path()
     //construct the HDF5 path from the object names
     auto iter_start = object_names.cbegin();
     bool is_absolute = false;
-    if(*iter_start == "/")
+    if(iter_start != object_names.cend() && *iter_start == "/")
     {
       is_absolute = true;
       std::advance(iter_start,1);
@@ -109,14 +109,10 @@ Path::Path(const fs::path &file,
 //-------------------------------------------------------------------------
 void Path::remove_dots()
 {
-  if(size()!=0)
-  {
-    auto new_pos = std::remove_if(_elements.begin(),_elements.end(),
-                                  [](const Element &element)
-                                  { return element.first == "."; });
-    if(new_pos!=_elements.end())
-      _elements.erase(new_pos);
-  }
+  _elements.erase(std::remove_if(_elements.begin(),_elements.end(),
+                                 [](const Element &element)
+                                 { return element.first == "."; }),
+                  _elements.end());
 }
 
 //-------------------------------------------------------------------------

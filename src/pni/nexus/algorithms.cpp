@@ -28,6 +28,7 @@
 #include <h5cpp/contrib/nexus/ebool.hpp>
 #include <algorithm>
 #include <functional>
+#include <vector>
 
 
 
@@ -43,18 +44,70 @@ NodeList search_(IteratorT begin,IteratorT end,
   return result;
 }
 
+namespace {
+
+//!
+//! the node of a link or an invalid node if the link cannot be resolved
+//!
+hdf5::node::Node resolve(const hdf5::node::Link &link)
+{
+  try
+  {
+    if(link.is_resolvable())
+      return *link;
+  }
+  catch(...)
+  {}
+  return hdf5::node::Node();
+}
+
+void visit_links_(const hdf5::node::Group &group,
+                  std::vector<hdf5::ObjectId> &ancestors,
+                  const std::function<void(const hdf5::node::Link &)> &visitor)
+{
+  for(auto link: group.links)
+  {
+    visitor(link);
+
+    hdf5::node::Node node = resolve(link);
+    if(!node.is_valid() || node.type() != hdf5::node::Type::Group)
+      continue;
+
+    hdf5::ObjectId id = node.id();
+    if(std::find(ancestors.begin(), ancestors.end(), id) != ancestors.end())
+      continue; // a cycle, e.g. a soft link to a parent group
+
+    ancestors.push_back(id);
+    visit_links_(hdf5::node::Group(node), ancestors, visitor);
+    ancestors.pop_back();
+  }
+}
+
+} // anonymous namespace
+
+void visit_links(const hdf5::node::Group &base,
+                 const std::function<void(const hdf5::node::Link &)> &visitor)
+{
+  std::vector<hdf5::ObjectId> ancestors{base.id()};
+  visit_links_(base, ancestors, visitor);
+}
+
 NodeList search(const hdf5::node::Group &base,
                 const NodePredicate &predicate,
                 bool recursive)
 {
-  using hdf5::node::RecursiveNodeIterator;
   using hdf5::node::NodeIterator;
 
   if(recursive)
   {
-    return search_(RecursiveNodeIterator::begin(base),
-                   RecursiveNodeIterator::end(base),
-                   predicate);
+    NodeList result;
+    visit_links(base, [&](const hdf5::node::Link &link)
+                {
+                  hdf5::node::Node node = resolve(link);
+                  if(node.is_valid() && predicate(node))
+                    result.push_back(node);
+                });
+    return result;
   }
   else
   {

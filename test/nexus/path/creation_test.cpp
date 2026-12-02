@@ -290,6 +290,48 @@ BOOST_AUTO_TEST_CASE(test_rel_no_attribute)
   BOOST_CHECK(p.size() == 2);
 }
 
+BOOST_AUTO_TEST_CASE(test_at_in_filename)
+{
+  // '@' in the file name is not the attribute separator
+  Path p = Path::from_string("/home/u@x/f.nxs://entry/data@units");
+  BOOST_CHECK(p.filename() == "/home/u@x/f.nxs");
+  BOOST_CHECK(p.attribute() == "units");
+  BOOST_CHECK(is_absolute(p));
+  BOOST_CHECK(p.size() == 3);
+
+  p = Path::from_string("/home/u@x/f.nxs://entry");
+  BOOST_CHECK(p.filename() == "/home/u@x/f.nxs");
+  BOOST_CHECK(!p.has_attribute());
+  BOOST_CHECK(p.size() == 2);
+}
+
+BOOST_AUTO_TEST_CASE(test_empty_string)
+{
+  Path p = Path::from_string("");
+  BOOST_CHECK(p.size() == 0);
+  BOOST_CHECK(!p.has_attribute());
+  BOOST_CHECK(!p.has_filename());
+
+  p = Path::from_string("@units");
+  BOOST_CHECK(p.size() == 0);
+  BOOST_CHECK(p.attribute() == "units");
+}
+
+BOOST_AUTO_TEST_CASE(test_remove_dots)
+{
+  // the string constructor removes all '.' elements
+  Path p(std::string("./scan_1/./:NXinstrument/./value"));
+  BOOST_CHECK(p.size() == 3);
+  BOOST_CHECK(Path::to_string(p) == "scan_1/:NXinstrument/value");
+
+  p = Path("./scan_1/./.");
+  BOOST_CHECK(p.size() == 1);
+  BOOST_CHECK(Path::to_string(p) == "scan_1");
+
+  p = Path("scan_1/data");
+  BOOST_CHECK(p.size() == 2);
+}
+
 BOOST_AUTO_TEST_CASE(from_string_without_file)
 {
   //test for a relative path without attribute
