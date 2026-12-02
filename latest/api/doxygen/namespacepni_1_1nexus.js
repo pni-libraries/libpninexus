@@ -31,6 +31,7 @@ var namespacepni_1_1nexus =
     [ "create_file", "namespacepni_1_1nexus.html#ad5352da116a5fb4ddcb09b6d47056653", null ],
     [ "get_dimensions", "namespacepni_1_1nexus.html#af6be92ff3bcc1e5b1b91041b72d02a5c", null ],
     [ "get_dimensions", "namespacepni_1_1nexus.html#abde3156c9ce814c106b47df03715fc44", null ],
+    [ "get_nx_class", "namespacepni_1_1nexus.html#a2302ade02ff96260bf14344aefc7dc41", null ],
     [ "get_objects", "namespacepni_1_1nexus.html#a325ebb2a906e824ec990c31106ef38b6", null ],
     [ "get_objects", "namespacepni_1_1nexus.html#a6a618d6fc4651fe4365db6149cc84ec9", null ],
     [ "get_objects", "namespacepni_1_1nexus.html#a47f3cc3f263b5b5aba49b60a9eb97730", null ],
@@ -67,5 +68,6 @@ var namespacepni_1_1nexus =
     [ "operator==", "namespacepni_1_1nexus.html#a3e4567c77d736c92cc87d63b10ed10b4", null ],
     [ "search", "namespacepni_1_1nexus.html#afbb2b9e0c66313eb53dcf1441007a8fc", null ],
     [ "split_last", "namespacepni_1_1nexus.html#accff93a2c43068768891f1f7089a9737", null ],
-    [ "split_path", "namespacepni_1_1nexus.html#a7d1c7dbcc49e59fa1659b25d9db6da14", null ]
+    [ "split_path", "namespacepni_1_1nexus.html#a7d1c7dbcc49e59fa1659b25d9db6da14", null ],
+    [ "visit_links", "namespacepni_1_1nexus.html#a776abc1aae96832185d9375a0c64e2f7", null ]
 ];
