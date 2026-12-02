@@ -40,6 +40,9 @@ namespace pni{
     //-------------------------------------------------------------------------
     void slice::_check_stride(const exception_record &o) const
     {
+        if(_stride == 0)
+            throw range_error(o,"The stride must not be 0!");
+
         if(span(*this)<_stride)
             throw range_error(o,
                     "Stride ("+std::to_string(_stride)+
@@ -61,10 +64,10 @@ namespace pni{
     //-------------------------------------------------------------------------
     slice::slice(const std::initializer_list<size_t> &l)
     {
-        if(l.size()<2)
-        {
-            //throw an exception here
-        }
+        if(l.size()==0 || l.size()>3)
+            throw range_error(PNINEXUS_EXCEPTION_RECORD,
+                    "A slice requires 1 to 3 values, "+
+                    std::to_string(l.size())+" given!");
 
         _stride = 1;
         size_t cnt=0;
@@ -76,6 +79,8 @@ namespace pni{
 
             cnt++;
         }
+        //a single value selects a single index as slice(size_t)
+        if(l.size() == 1) _last = _first+1;
 
         _check_start_stop(PNINEXUS_EXCEPTION_RECORD);
         _check_stride(PNINEXUS_EXCEPTION_RECORD);

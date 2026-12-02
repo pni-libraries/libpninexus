@@ -66,7 +66,10 @@ namespace pni{
     value_ref &value_ref::operator=(const value_ref &o)
     {
         if(this == &o) return *this;
-        _ptr = pointer_type(o._ptr->clone());
+        if(o._ptr)
+            _ptr = pointer_type(o._ptr->clone());
+        else
+            _ptr.reset();
 
         return *this;
     }
@@ -148,6 +151,7 @@ namespace pni{
             case type_id_t::ASCII:      return value(v.as<ascii>());
             case type_id_t::Bool:       return value(v.as<bool_t>());
             case type_id_t::EBool:       return value(v.as<hdf5::datatype::EBool>());
+            case type_id_t::Binary:     return value(v.as<binary>());
             default: 
                 throw type_error(PNINEXUS_EXCEPTION_RECORD,
                                  "Value is of unkown type!");

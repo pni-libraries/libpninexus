@@ -11,6 +11,11 @@
 - create virtual datasets from xml vds tags with static maps, as the NeXus Data Writer
 - add create_from_string_with_report and create_from_file_with_report returning xml elements which cannot be built from the xml only, e.g. links with target datasources
 - add the opt-in NEXDATAS xml dialect: STEP fields with datasources get growing unlimited dimensions, known tag attributes, e.g. signal, axis, primary and vector, get the types of the NeXus Data Writer and links with datasources are reported instead of created
+- array arithmetic: operands of different sizes throw size_mismatch_error, temporary expressions (e.g. a+b in a+b+c) are stored by value
+- mdarray: the converting assignment checks the sizes, operator== compares the shapes, views check their slices against the array shape
+- slice: zero strides throw range_error, slice{i} selects the index i
+- fix index maps and index_iterator for more than 2^31 elements and initial states, scalar::begin() const and const scalar iterators
+- type erasures: copy assignment of empty arrays and value_refs, to_value of Binary, make_value of ASCII, is_convertible of non-numeric types
 
 ## 3.6.0 - 2026-08-11
 - field attributes in xml builder changed to utf8 (https://github.com/pni-libraries/libpninexus/pull/283)

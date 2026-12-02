@@ -45,7 +45,10 @@ namespace pni{
     {
         if(&a == this) return *this;
 
-        this->_ptr = std::unique_ptr<array_holder_interface>(a._ptr->clone());
+        if(a._ptr)
+            this->_ptr = std::unique_ptr<array_holder_interface>(a._ptr->clone());
+        else
+            this->_ptr.reset();
         return *this;
     }
 
