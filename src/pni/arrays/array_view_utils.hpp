@@ -28,11 +28,44 @@
 #include <array>
 
 #include <functional>
+#include <string>
+#include <pni/error/exceptions.hpp>
 #include <pni/arrays/slice.hpp>
 #include <pni/arrays/array_view.hpp>
 
 namespace pni{
-  
+
+    //-------------------------------------------------------------------------
+    //!
+    //! \ingroup mdim_array_internal_classes
+    //! \brief check the slices of a view
+    //!
+    //! \throws index_error if a slice exceeds the shape of the array
+    //! \tparam ContainerT array type
+    //! \tparam SlicesT container of slices
+    //! \param c reference to the array
+    //! \param slices the slices of the view
+    //!
+    template<
+             typename ContainerT,
+             typename SlicesT
+            >
+    void check_view_slices(const ContainerT &c,const SlicesT &slices)
+    {
+        auto shape = c.template shape<std::vector<size_t>>();
+        size_t index = 0;
+        for(const auto &s: slices)
+        {
+            if(index < shape.size() && s.last() > shape[index])
+                throw index_error(PNINEXUS_EXCEPTION_RECORD,
+                        "The slice "+std::to_string(s.first())+":"+
+                        std::to_string(s.last())+" exceeds the length ("+
+                        std::to_string(shape[index])+") of dimension "+
+                        std::to_string(index)+"!");
+            index++;
+        }
+    }
+
     //-------------------------------------------------------------------------
     //!
     //! \ingroup mdim_array_internal_classes
@@ -238,8 +271,9 @@ namespace pni{
         {
             using array_type = std::array<slice,sizeof...(IndicesT)>;
 
-            return ref_type(c,array_selection::create(
-                            array_type{{slice(indexes)...}}));
+            array_type slices{{slice(indexes)...}};
+            check_view_slices(c,slices);
+            return ref_type(c,array_selection::create(slices));
         }
 
 
@@ -266,8 +300,9 @@ namespace pni{
         {
             using array_type = std::array<slice,sizeof...(IndicesT)>;
 
-            return type(c,array_selection::create(
-                        array_type{{slice(indexes)...}}));
+            array_type slices{{slice(indexes)...}};
+            check_view_slices(c,slices);
+            return type(c,array_selection::create(slices));
         }
 
     };

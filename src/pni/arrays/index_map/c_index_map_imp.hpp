@@ -165,7 +165,7 @@ namespace pni{
                               size_t offset)
             {
                 size_t t;
-                size_t stride = std::accumulate(++shape_start,shape_stop,1,
+                size_t stride = std::accumulate(++shape_start,shape_stop,size_t(1),
                                                 std::multiplies<size_t>());
                 t = offset%stride;
                 *(index_start++) = (offset-t)/stride;

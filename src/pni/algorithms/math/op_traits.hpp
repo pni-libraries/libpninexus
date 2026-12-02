@@ -24,6 +24,8 @@
 #pragma once
 
 #include <pni/arrays/scalar.hpp>
+#include <pni/error/exceptions.hpp>
+#include <string>
 
 namespace pni{
     
@@ -61,6 +63,68 @@ namespace pni{
         //! reference type for a scalar operand
         typedef scalar<GeneralT> ref_type;
     };
+
+    template<typename StorageT,typename IndexMapT,typename InplaceArithmeticT>
+    class mdarray;
+    template<typename Operand1T,typename Operand2T> class add_op;
+    template<typename Operand1T,typename Operand2T> class sub_op;
+    template<typename Operand1T,typename Operand2T> class mult_op;
+    template<typename Operand1T,typename Operand2T> class div_op;
+
+    //-------------------------------------------------------------------------
+    //!
+    //! \ingroup mdim_array_internal_classes
+    //! \brief operator trait for expression templates
+    //!
+    //! Arrays holding an expression, e.g. the result of a+b, are mostly
+    //! temporaries and thus stored by value (they hold only references to
+    //! their operands), e.g. in a+b+c.
+    //!
+#define PNINEXUS_EXPRESSION_OP_TRAIT(OPERATION) \
+    template<typename Operand1T,typename Operand2T, \
+             typename IndexMapT,typename InplaceArithmeticT> \
+    struct op_trait<mdarray<OPERATION<Operand1T,Operand2T>,IndexMapT, \
+                            InplaceArithmeticT>> \
+    { \
+        typedef mdarray<OPERATION<Operand1T,Operand2T>,IndexMapT, \
+                        InplaceArithmeticT> ref_type; \
+    };
+
+    PNINEXUS_EXPRESSION_OP_TRAIT(add_op)
+    PNINEXUS_EXPRESSION_OP_TRAIT(sub_op)
+    PNINEXUS_EXPRESSION_OP_TRAIT(mult_op)
+    PNINEXUS_EXPRESSION_OP_TRAIT(div_op)
+#undef PNINEXUS_EXPRESSION_OP_TRAIT
+
+    //-------------------------------------------------------------------------
+    //!
+    //! \ingroup mdim_array_internal_classes
+    //! \brief check the sizes of the operands of an expression template
+    //!
+    //! \throws size_mismatch_error if two array operands differ in size
+    //!
+    template<typename Operand1T,typename Operand2T>
+    void check_operand_sizes(const Operand1T &o1,const Operand2T &o2)
+    {
+        if(o1.size() != o2.size())
+            throw size_mismatch_error(PNINEXUS_EXCEPTION_RECORD,
+                    "The operands have different sizes ("+
+                    std::to_string(o1.size())+" and "+
+                    std::to_string(o2.size())+")!");
+    }
+
+    //! scalar operands match arrays of any size
+    template<typename Operand1T,typename ScalarT>
+    void check_operand_sizes(const Operand1T &,const scalar<ScalarT> &) {}
+
+    //! scalar operands match arrays of any size
+    template<typename ScalarT,typename Operand2T>
+    void check_operand_sizes(const scalar<ScalarT> &,const Operand2T &) {}
+
+    //! two scalar operands
+    template<typename Scalar1T,typename Scalar2T>
+    void check_operand_sizes(const scalar<Scalar1T> &,const scalar<Scalar2T> &)
+    {}
    
     //-------------------------------------------------------------------------
     //! 

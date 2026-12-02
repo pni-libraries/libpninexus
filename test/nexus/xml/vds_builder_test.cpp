@@ -120,6 +120,26 @@ const std::string vds_xml =
     "<dimensions rank=\"1\"><dim index=\"1\" value=\"2\"/></dimensions>"
     "</map>"
     "</vds>"
+    // 1-D source selections without source dimensions in a 2-D vds
+    "<vds name=\"rows\" type=\"NX_INT32\">"
+    "<dimensions rank=\"2\"><dim index=\"1\" value=\"2\"/>"
+    "<dim index=\"2\" value=\"8\"/></dimensions>"
+    "<map target=\"vds_builder_source.h5://line\">"
+    "<sourceview><selection rank=\"1\">"
+    "<slice index=\"1\" start=\"0\" stop=\"8\"/>"
+    "</selection></sourceview></map>"
+    "<map target=\"vds_builder_source.h5://line\">"
+    "<sourceview><selection rank=\"1\">"
+    "<slab index=\"1\" offset=\"0\" block=\"8\"/>"
+    "</selection></sourceview></map>"
+    "</vds>"
+    // a slice without stop in a vds without dimensions
+    "<vds name=\"open_slice\" type=\"NX_INT32\">"
+    "<map target=\"vds_builder_source.h5://line\">"
+    "<selection rank=\"1\"><slice index=\"1\" start=\"2\"/></selection>"
+    "<sourceview><dimensions rank=\"1\"><dim index=\"1\" value=\"8\"/>"
+    "</dimensions></sourceview></map>"
+    "</vds>"
     // a map filled during the scan
     "<vds name=\"dynamic\" type=\"NX_INT32\">"
     "<dimensions rank=\"2\"/>"
@@ -200,6 +220,29 @@ BOOST_AUTO_TEST_CASE(test_slice_selection)
   BOOST_CHECK(read_all(dataset) == expected);
 }
 
+BOOST_AUTO_TEST_CASE(test_lower_rank_source_selection)
+{
+  // the 1-D source selections fill the rows of the 2-D vds
+  hdf5::node::Dataset dataset = hdf5::node::get_node(root_group,
+                                                     "/entry/rows");
+  hdf5::dataspace::Simple space(dataset.dataspace());
+  BOOST_CHECK(space.current_dimensions() == hdf5::Dimensions({2, 8}));
+  std::vector<int32_t> expected = {0, 1, 2, 3, 4, 5, 6, 7,
+                                   0, 1, 2, 3, 4, 5, 6, 7};
+  BOOST_CHECK(read_all(dataset) == expected);
+}
+
+BOOST_AUTO_TEST_CASE(test_slice_without_stop)
+{
+  // the slice starts at 2 and ends after the 8 source elements
+  hdf5::node::Dataset dataset = hdf5::node::get_node(root_group,
+                                                     "/entry/open_slice");
+  hdf5::dataspace::Simple space(dataset.dataspace());
+  BOOST_CHECK(space.current_dimensions() == hdf5::Dimensions({10}));
+  std::vector<int32_t> expected = {0, 0, 0, 1, 2, 3, 4, 5, 6, 7};
+  BOOST_CHECK(read_all(dataset) == expected);
+}
+
 BOOST_AUTO_TEST_CASE(test_same_file)
 {
   hdf5::node::Dataset dataset = hdf5::node::get_node(root_group,
@@ -237,6 +280,21 @@ BOOST_AUTO_TEST_CASE(test_element_mismatch)
 }
 
 BOOST_AUTO_TEST_SUITE_END()
+
+BOOST_AUTO_TEST_CASE(test_shape_slice_without_stop)
+{
+  // a slice without stop ends after the source block in shape() and build()
+  pni::nexus::xml::Node n = pni::nexus::xml::Node::from_string(
+      "<vds name=\"data\" type=\"NX_INT32\">"
+      "<map filename=\"a.h5\">"
+      "<selection rank=\"1\"><slice index=\"1\" start=\"2\"/></selection>"
+      "<sourceview><dimensions rank=\"1\"><dim index=\"1\" value=\"8\"/>"
+      "</dimensions></sourceview></map>"
+      "</vds>");
+  pni::nexus::xml::VirtualFieldBuilder builder(
+      pni::nexus::xml::Node(n.get_child("vds")));
+  BOOST_CHECK(builder.shape() == hdf5::Dimensions({10}));
+}
 
 BOOST_AUTO_TEST_CASE(test_static_and_shape)
 {

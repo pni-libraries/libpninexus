@@ -111,6 +111,8 @@ struct MapDescription
   hdf5::Dimensions source_shape;
   bool has_source_selection = false;
   Selection source_selection;
+  //! rank of the source given by the rank attribute of its selection
+  Size source_rank = 0;
 };
 
 bool known(const hdf5::Dimensions &dimensions)
@@ -234,6 +236,10 @@ Selection read_selection(const Node &parent, size_t rank, bool &present)
     size_t position = zero_based ? entry.first : entry.first - 1;
     rank = std::max(rank, position + 1);
   }
+  // the rank attribute of the selection tag gives at least its rank
+  Size declared_rank = 0;
+  if(attribute_size(selection, "rank", declared_rank))
+    rank = std::max<size_t>(rank, declared_rank);
   Selection result(rank);
   for(const auto &entry: entries)
     result[zero_based ? entry.first : entry.first - 1] = entry.second;
@@ -295,6 +301,10 @@ MapDescription read_map(const Node &map)
     description.source_selection = read_selection(
         sourceview, description.source_shape.size(),
         description.has_source_selection);
+    auto has_selection = sourceview.get_child_optional("selection");
+    if(has_selection)
+      attribute_size(Node(has_selection.get()), "rank",
+                     description.source_rank);
   }
   return description;
 }
@@ -476,10 +486,20 @@ Slab layout_slab(const MapDescription &map, const hdf5::Dimensions &shape,
 
   if(map.has_selection)
   {
+    // unknown lengths of the virtual dataset are given by the block; a
+    // slice without stop then ends after the block, as it does in
+    // selection_lengths() once the shape is known
     hdf5::Dimensions extent = shape;
     for(size_t index = 0; index != extent.size(); ++index)
       if(extent[index] == unknown())
+      {
         extent[index] = block[index];
+        if(index < map.selection.size() &&
+           map.selection[index].kind == DimensionSelection::Kind::Slice &&
+           !map.selection[index].has_stop && block[index] != 0)
+          extent[index] = map.selection[index].start +
+                          (block[index] - 1) * map.selection[index].step + 1;
+      }
     Slab slab = make_slab(map.selection, extent, what.str());
     if(!slab.offset.empty())
       counter = std::max(counter, slab.end(0));
@@ -632,8 +652,15 @@ void VirtualFieldBuilder::build(const hdf5::node::Node &parent) const
     hdf5::dataspace::View target_view(hdf5::dataspace::Simple(vshape),
                                       layout.hyperslab());
 
+    // without a source shape the source has the block lengths; a source
+    // selection with a lower rank attribute selects the trailing
+    // dimensions of the block (its leading lengths are 1)
     hdf5::Dimensions source_extent = known(map.source_shape) ?
         map.source_shape : block;
+    if(!known(map.source_shape) && map.has_source_selection &&
+       map.source_rank != 0 && map.source_rank < source_extent.size())
+      source_extent = hdf5::Dimensions(
+          source_extent.end() - map.source_rank, source_extent.end());
     Size source_elements = 1;
     for(auto length: source_extent)
       source_elements *= length;

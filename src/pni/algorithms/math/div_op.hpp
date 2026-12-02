@@ -82,7 +82,9 @@ namespace pni{
             div_op(const Operand1T &o1,const Operand2T &o2):
                 _op1(o1),
                 _op2(o2)
-            {}
+            {
+                check_operand_sizes(o1,o2);
+            }
 
             //====================public methods===============================
             //!

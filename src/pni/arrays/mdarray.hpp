@@ -239,7 +239,8 @@ namespace pni {
             array_type &operator=(const mdarray<MDArrayArgsT...> &array)
             {
                 if((void*)this == (void*)&array) return *this;
-    
+
+                check_equal_size(*this,array,PNINEXUS_EXCEPTION_RECORD);
                 size_t s = array.size();
                 for(size_t i=0;i<s;++i) (*this)[i] = array[i];
 
@@ -488,6 +489,7 @@ namespace pni {
             {
                 typedef array_view<const array_type> view_type;
 
+                check_view_slices(*this,slices);
                 return view_type(*this,array_selection::create(slices));
                 
             }
@@ -512,6 +514,7 @@ namespace pni {
             {
                 typedef array_view<array_type> view_type;
 
+                check_view_slices(*this,slices);
                 return view_type(*this, array_selection::create(slices));
                 
             }
@@ -978,6 +981,10 @@ namespace pni {
     bool operator==(const mdarray<StorageT,IndexMapT,InplaceArithmeticT> &b1, 
                     const mdarray<StorageT,IndexMapT,InplaceArithmeticT> &b2) 
     {
+        if(b1.size() != b2.size() ||
+           b1.template shape<shape_t>() != b2.template shape<shape_t>())
+            return false;
+
         return std::equal(b1.begin(),b1.end(),b2.begin());
     }
 

@@ -46,7 +46,8 @@ hdf5::node::Group group_from_node(const hdf5::node::Group &parent,
     if(group_node.has_attribute("type"))
       type = group_node.attribute("type").str_data();
 
-    if(name.empty() && type.size() > 2 && type != "NXroot")
+    if(name.empty() && type.size() > 2 && type.compare(0, 2, "NX") == 0 &&
+       type != "NXroot")
     {
       //as the NeXus Data Writer, the name is given by the type without
       //its NX prefix, e.g. 'entry' for 'NXentry'

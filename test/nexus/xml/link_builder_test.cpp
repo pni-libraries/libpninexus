@@ -127,6 +127,25 @@ BOOST_AUTO_TEST_CASE(targets_defined_later)
   BOOST_CHECK(link("scan_1/data", "later").is_resolvable());
 }
 
+BOOST_AUTO_TEST_CASE(targets_with_types_and_dangling_links)
+{
+  // dangling and external links next to the searched group are not opened
+  BOOST_CHECK_NO_THROW(xml_node = nexus::xml::Node::from_string(
+      structure +
+      "<group name=\"data\" type=\"NXdata\">"
+      "<link name=\"types\" target=\"/NXentry/NXinstrument/NXdetector/data\"/>"
+      "</group></group>"));
+  BOOST_CHECK_NO_THROW(builder = nexus::xml::ObjectBuilder(xml_node));
+
+  node::link(hdf5::Path("/does/not/exist"), root_group, hdf5::Path("aaa_soft"));
+  node::link(fs::path("not_written_yet.nxs"), hdf5::Path("/entry"), root_group,
+             hdf5::Path("aaa_external"));
+  BOOST_CHECK_NO_THROW(builder.build(root_group));
+
+  BOOST_CHECK(target("scan_1/data", "types") ==
+              hdf5::Path("/scan_1/instrument/pilatus/data"));
+}
+
 BOOST_AUTO_TEST_CASE(unresolved_types)
 {
   BOOST_CHECK_NO_THROW(xml_node = nexus::xml::Node::from_string(

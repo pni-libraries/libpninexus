@@ -89,6 +89,15 @@ BOOST_AUTO_TEST_SUITE(value_construction_test)
         BOOST_CHECK_EQUAL(f.value_1,v2.as<T>());
     }
 
+    //========================================================================
+    BOOST_AUTO_TEST_CASE(test_make_ascii)
+    {
+        value v;
+        // ascii is a std::string, its values have the String type id
+        BOOST_CHECK_NO_THROW(v = make_value(type_id_t::ASCII));
+        BOOST_CHECK(v.type_id() == type_id_t::String);
+    }
+
 BOOST_AUTO_TEST_SUITE_END()
 
 

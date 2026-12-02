@@ -30,6 +30,18 @@ namespace pni {
 namespace nexus {
 
 //!
+//! @brief read the NX_class attribute of a node
+//!
+//! Trailing null characters and spaces, e.g. from fixed-length strings,
+//! are removed.
+//!
+//! @param node reference to the node of interest
+//! @return the NeXus class or an empty string if the node has no
+//!         NX_class attribute or the attribute is not a scalar string
+//!
+PNINEXUS_EXPORT std::string get_nx_class(const hdf5::node::Node &node);
+
+//!
 //! @brief abstract predicate interface for nodes
 //!
 //! This is the base class for all predicates related to HDF5 Node instances.

@@ -22,6 +22,7 @@
 //
 
 #include <pni/nexus/file.hpp>
+#include <pni/nexus/predicates.hpp>
 #include <pni/nexus/version.hpp>
 #include <pni/nexus/date_time.hpp>
 #include <h5cpp/core/filesystem.hpp>
@@ -147,9 +148,7 @@ bool is_nexus_file(const fs::path &path)
   //
   // check if certain attributes have appropriate values
   // - currently this is only the NX_class attribute
-  std::string base_class;
-  root_group.attributes["NX_class"].read(base_class);
-  return base_class == "NXroot";
+  return get_nx_class(root_group) == "NXroot";
 }
 
 file::File open_file(const fs::path &path,
