@@ -89,6 +89,27 @@ BOOST_AUTO_TEST_SUITE(value_ref_assignment_test)
         BOOST_CHECK_EQUAL(v.as<T>(),f.value_1);
     }
 
+    //========================================================================
+    BOOST_AUTO_TEST_CASE(test_empty_copy_assignment)
+    {
+        int32 data = 5;
+        value_ref empty;
+        value_ref v(std::ref(data));
+        BOOST_CHECK_NO_THROW(v = empty);
+        BOOST_CHECK_THROW(v.type_id(),memory_not_allocated_error);
+    }
+
+    //========================================================================
+    BOOST_AUTO_TEST_CASE(test_binary_to_value)
+    {
+        binary data(7);
+        value_ref v_ref(std::ref(data));
+        value v;
+        BOOST_CHECK_NO_THROW(v = to_value(v_ref));
+        BOOST_CHECK(v.type_id() == type_id_t::Binary);
+        BOOST_CHECK_EQUAL(int(binary::storage_type(v.as<binary>())), 7);
+    }
+
 BOOST_AUTO_TEST_SUITE_END()
 
 

@@ -205,7 +205,7 @@ namespace pni{
             {
                 if(_shape.size() == 0) return 0;
                 else
-                    return std::accumulate(_shape.begin(),_shape.end(),1,
+                    return std::accumulate(_shape.begin(),_shape.end(),size_t(1),
                                            std::multiplies<size_t>()); 
             }
 

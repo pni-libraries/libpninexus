@@ -50,9 +50,13 @@ namespace pni{
 
     bool is_checked_convertible(type_id_t source_tid,type_id_t target_tid)
     {
-        type_id_vector types = conversion_map.at(source_tid);
-        
-        return std::count(types.begin(),types.end(),target_tid);
+        // types without conversions, e.g. strings, need no checks
+        auto entry = conversion_map.find(source_tid);
+        if(entry == conversion_map.end())
+            return false;
+
+        const type_id_vector &types = entry->second;
+        return std::count(types.begin(),types.end(),target_tid)!=0;
     }
 //end of namespace
 }

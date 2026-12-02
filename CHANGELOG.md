@@ -19,6 +19,11 @@
 - get_objects: '..' elements are resolved, the string overloads remove '.' elements, an empty path gives the base group, committed datatypes are ignored
 - nexus path parser: '@' in file names is not an attribute separator, empty paths are allowed
 - date-time strings of time_t (UTC) times are local times with the offset at that time, offsets have minutes (e.g. +0530)
+- array arithmetic: operands of different sizes throw size_mismatch_error, temporary expressions (e.g. a+b in a+b+c) are stored by value
+- mdarray: the converting assignment checks the sizes, operator== compares the shapes, views check their slices against the array shape
+- slice: zero strides throw range_error, slice{i} selects the index i
+- fix index maps and index_iterator for more than 2^31 elements and initial states, scalar::begin() const and const scalar iterators
+- type erasures: copy assignment of empty arrays and value_refs, to_value of Binary, make_value of ASCII, is_convertible of non-numeric types
 
 ## 3.6.0 - 2026-08-11
 - field attributes in xml builder changed to utf8 (https://github.com/pni-libraries/libpninexus/pull/283)

@@ -177,4 +177,13 @@ BOOST_AUTO_TEST_SUITE(array_creation)
             BOOST_CHECK_EQUAL(a2[i].as<value_type>(),f.mdarray_1[i]);
         }
     }
+    //========================================================================
+    BOOST_AUTO_TEST_CASE(test_empty_copy_assignment)
+    {
+        array empty;
+        array a(dynamic_array<float64>::create(shape_t{3}));
+        BOOST_CHECK_NO_THROW(a = empty);
+        BOOST_CHECK_THROW(a.size(),memory_not_allocated_error);
+    }
+
 BOOST_AUTO_TEST_SUITE_END()
