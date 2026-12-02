@@ -191,7 +191,7 @@ $(document).ready(function(){initNavTree('c__index__map__imp_8hpp_source.html','
 <div class="line"><a id="l00165" name="l00165"></a><span class="lineno">  165</span>                              <span class="keywordtype">size_t</span> <a class="code hl_function" href="classpni_1_1c__index__map__imp.html#aec5d4e83357f736d6eb9f13858c3f3e0">offset</a>)</div>
 <div class="line"><a id="l00166" name="l00166"></a><span class="lineno">  166</span>            {</div>
 <div class="line"><a id="l00167" name="l00167"></a><span class="lineno">  167</span>                <span class="keywordtype">size_t</span> <a class="code hl_struct" href="structpni_1_1is__array.html">t</a>;</div>
-<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>                <span class="keywordtype">size_t</span> stride = std::accumulate(++<a class="code hl_struct" href="structpni_1_1is__array.html">shape_start</a>,<a class="code hl_struct" href="structpni_1_1is__array.html">shape_stop</a>,1,</div>
+<div class="line"><a id="l00168" name="l00168"></a><span class="lineno">  168</span>                <span class="keywordtype">size_t</span> stride = std::accumulate(++<a class="code hl_struct" href="structpni_1_1is__array.html">shape_start</a>,<a class="code hl_struct" href="structpni_1_1is__array.html">shape_stop</a>,<span class="keywordtype">size_t</span>(1),</div>
 <div class="line"><a id="l00169" name="l00169"></a><span class="lineno">  169</span>                                                std::multiplies&lt;size_t&gt;());</div>
 <div class="line"><a id="l00170" name="l00170"></a><span class="lineno">  170</span>                <a class="code hl_struct" href="structpni_1_1is__array.html">t</a> = <a class="code hl_function" href="classpni_1_1c__index__map__imp.html#aec5d4e83357f736d6eb9f13858c3f3e0">offset</a>%stride;</div>
 <div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span>                *(<a class="code hl_struct" href="structpni_1_1is__array.html">index_start</a>++) = (<a class="code hl_function" href="classpni_1_1c__index__map__imp.html#aec5d4e83357f736d6eb9f13858c3f3e0">offset</a>-<a class="code hl_struct" href="structpni_1_1is__array.html">t</a>)/stride;</div>
@@ -276,7 +276,7 @@ $(document).ready(function(){initNavTree('c__index__map__imp_8hpp_source.html','
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_98cdb10f369f6a3b9149e010b312bf5d.html">src</a></li><li class="navelem"><a class="el" href="dir_308d2fe158cc62fb27aba06ee3956e03.html">pni</a></li><li class="navelem"><a class="el" href="dir_b076eea0f4ec40ac3ed82fccbc3b373c.html">arrays</a></li><li class="navelem"><a class="el" href="dir_d10c17270de160ab1b9abbef69540b15.html">index_map</a></li><li class="navelem"><a class="el" href="c__index__map__imp_8hpp.html">c_index_map_imp.hpp</a></li>
-    <li class="footer">Generated on Tue Dec 1 2026 10:38:49 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Wed Dec 2 2026 12:39:48 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

@@ -63,11 +63,15 @@ $(document).ready(function(){initNavTree('op__traits_8hpp.html',''); initResizab
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Data Structures</a> &#124;
-<a href="#namespaces">Namespaces</a>  </div>
+<a href="#namespaces">Namespaces</a> &#124;
+<a href="#define-members">Macros</a> &#124;
+<a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">op_traits.hpp File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 <div class="textblock"><code>#include &lt;<a class="el" href="scalar_8hpp_source.html">pni/arrays/scalar.hpp</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="error_2exceptions_8hpp_source.html">pni/error/exceptions.hpp</a>&gt;</code><br />
+<code>#include &lt;string&gt;</code><br />
 </div>
 <p><a href="op__traits_8hpp_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
@@ -93,14 +97,67 @@ Data Structures</h2></td></tr>
 Namespaces</h2></td></tr>
 <tr class="memitem:namespacepni" id="r_namespacepni"><td class="memItemLeft" align="right" valign="top">namespace &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacepni.html">pni</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:a1cd9c6bcffa4b36aabee5b7cf18f030f" id="r_a1cd9c6bcffa4b36aabee5b7cf18f030f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="op__traits_8hpp.html#a1cd9c6bcffa4b36aabee5b7cf18f030f">PNINEXUS_EXPRESSION_OP_TRAIT</a>(OPERATION)</td></tr>
+<tr class="memdesc:a1cd9c6bcffa4b36aabee5b7cf18f030f"><td class="mdescLeft">&#160;</td><td class="mdescRight">operator trait for expression templates  <br /></td></tr>
+<tr class="separator:a1cd9c6bcffa4b36aabee5b7cf18f030f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:a667de96cc19cde651a4cdbf98183650b" id="r_a667de96cc19cde651a4cdbf98183650b"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structpni_1_1is__array.html">typename</a> <a class="el" href="structpni_1_1is__array.html">Operand1T</a> , <a class="el" href="structpni_1_1is__array.html">typename</a> <a class="el" href="structpni_1_1is__array.html">Operand2T</a> &gt; </td></tr>
+<tr class="memitem:a667de96cc19cde651a4cdbf98183650b"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="structpni_1_1is__array.html">void</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacepni.html#a667de96cc19cde651a4cdbf98183650b">pni::check_operand_sizes</a> (<a class="el" href="structpni_1_1is__array.html">const</a> <a class="el" href="structpni_1_1is__array.html">Operand1T</a> &amp;<a class="el" href="structpni_1_1is__array.html">o1</a>, <a class="el" href="structpni_1_1is__array.html">const</a> <a class="el" href="structpni_1_1is__array.html">Operand2T</a> &amp;<a class="el" href="structpni_1_1is__array.html">o2</a>)</td></tr>
+<tr class="memdesc:a667de96cc19cde651a4cdbf98183650b"><td class="mdescLeft">&#160;</td><td class="mdescRight">check the sizes of the operands of an expression template  <br /></td></tr>
+<tr class="separator:a667de96cc19cde651a4cdbf98183650b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1a5369beb5af4150ea99d4fbea020c0d" id="r_a1a5369beb5af4150ea99d4fbea020c0d"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structpni_1_1is__array.html">typename</a> <a class="el" href="structpni_1_1is__array.html">Operand1T</a> , <a class="el" href="structpni_1_1is__array.html">typename</a> <a class="el" href="structpni_1_1is__array.html">ScalarT</a> &gt; </td></tr>
+<tr class="memitem:a1a5369beb5af4150ea99d4fbea020c0d"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="structpni_1_1is__array.html">void</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacepni.html#a1a5369beb5af4150ea99d4fbea020c0d">pni::check_operand_sizes</a> (<a class="el" href="structpni_1_1is__array.html">const</a> <a class="el" href="structpni_1_1is__array.html">Operand1T</a> &amp;, <a class="el" href="structpni_1_1is__array.html">const</a> <a class="el" href="classpni_1_1scalar.html">scalar</a>&lt; <a class="el" href="structpni_1_1is__array.html">ScalarT</a> &gt; &amp;)</td></tr>
+<tr class="memdesc:a1a5369beb5af4150ea99d4fbea020c0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">scalar operands match arrays of any size  <br /></td></tr>
+<tr class="separator:a1a5369beb5af4150ea99d4fbea020c0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a475692725e68878ea2be2b30e9c4a6c0" id="r_a475692725e68878ea2be2b30e9c4a6c0"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structpni_1_1is__array.html">typename</a> <a class="el" href="structpni_1_1is__array.html">ScalarT</a> , <a class="el" href="structpni_1_1is__array.html">typename</a> <a class="el" href="structpni_1_1is__array.html">Operand2T</a> &gt; </td></tr>
+<tr class="memitem:a475692725e68878ea2be2b30e9c4a6c0"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="structpni_1_1is__array.html">void</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacepni.html#a475692725e68878ea2be2b30e9c4a6c0">pni::check_operand_sizes</a> (<a class="el" href="structpni_1_1is__array.html">const</a> <a class="el" href="classpni_1_1scalar.html">scalar</a>&lt; <a class="el" href="structpni_1_1is__array.html">ScalarT</a> &gt; &amp;, <a class="el" href="structpni_1_1is__array.html">const</a> <a class="el" href="structpni_1_1is__array.html">Operand2T</a> &amp;)</td></tr>
+<tr class="memdesc:a475692725e68878ea2be2b30e9c4a6c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">scalar operands match arrays of any size  <br /></td></tr>
+<tr class="separator:a475692725e68878ea2be2b30e9c4a6c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afebc3deef1dd7b4d68509c11216347c2" id="r_afebc3deef1dd7b4d68509c11216347c2"><td class="memTemplParams" colspan="2">template&lt;<a class="el" href="structpni_1_1is__array.html">typename</a> <a class="el" href="structpni_1_1is__array.html">Scalar1T</a> , <a class="el" href="structpni_1_1is__array.html">typename</a> <a class="el" href="structpni_1_1is__array.html">Scalar2T</a> &gt; </td></tr>
+<tr class="memitem:afebc3deef1dd7b4d68509c11216347c2"><td class="memTemplItemLeft" align="right" valign="top"><a class="el" href="structpni_1_1is__array.html">void</a>&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="namespacepni.html#afebc3deef1dd7b4d68509c11216347c2">pni::check_operand_sizes</a> (<a class="el" href="structpni_1_1is__array.html">const</a> <a class="el" href="classpni_1_1scalar.html">scalar</a>&lt; <a class="el" href="structpni_1_1is__array.html">Scalar1T</a> &gt; &amp;, <a class="el" href="structpni_1_1is__array.html">const</a> <a class="el" href="classpni_1_1scalar.html">scalar</a>&lt; <a class="el" href="structpni_1_1is__array.html">Scalar2T</a> &gt; &amp;)</td></tr>
+<tr class="memdesc:afebc3deef1dd7b4d68509c11216347c2"><td class="mdescLeft">&#160;</td><td class="mdescRight">two scalar operands  <br /></td></tr>
+<tr class="separator:afebc3deef1dd7b4d68509c11216347c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
+<h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="a1cd9c6bcffa4b36aabee5b7cf18f030f" name="a1cd9c6bcffa4b36aabee5b7cf18f030f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1cd9c6bcffa4b36aabee5b7cf18f030f">&#9670;&#160;</a></span>PNINEXUS_EXPRESSION_OP_TRAIT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#define PNINEXUS_EXPRESSION_OP_TRAIT</td>
+          <td>(</td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname">OPERATION</td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Value:</b><div class="fragment"><div class="line">    <span class="keyword">template</span>&lt;<span class="keyword">typename</span> Operand1T,<span class="keyword">typename</span> Operand2T, \</div>
+<div class="line">             <span class="keyword">typename</span> IndexMapT,<span class="keyword">typename</span> InplaceArithmeticT&gt; \</div>
+<div class="line">    <span class="keyword">struct </span>op_trait&lt;mdarray&lt;OPERATION&lt;Operand1T,Operand2T&gt;,IndexMapT, \</div>
+<div class="line">                            InplaceArithmeticT&gt;&gt; \</div>
+<div class="line">    { \</div>
+<div class="line">        <span class="keyword">typedef</span> mdarray&lt;OPERATION&lt;Operand1T,Operand2T&gt;,IndexMapT, \</div>
+<div class="line">                        InplaceArithmeticT&gt; ref_type; \</div>
+<div class="line">    };</div>
+</div><!-- fragment --><p>Arrays holding an expression, e.g. the result of a+b, are mostly temporaries and thus stored by value (they hold only references to their operands), e.g. in a+b+c. </p>
+
+</div>
+</div>
 </div><!-- contents -->
 </div><!-- doc-content -->
 <!-- start footer part -->
 <div id="nav-path" class="navpath"><!-- id is needed for treeview function! -->
   <ul>
     <li class="navelem"><a class="el" href="dir_68267d1309a1af8e8297ef4c3efbcdba.html">src</a></li><li class="navelem"><a class="el" href="dir_98cdb10f369f6a3b9149e010b312bf5d.html">src</a></li><li class="navelem"><a class="el" href="dir_308d2fe158cc62fb27aba06ee3956e03.html">pni</a></li><li class="navelem"><a class="el" href="dir_51cb815118b6cdef3c38dd38e8503455.html">algorithms</a></li><li class="navelem"><a class="el" href="dir_56e9b68c37eea5d6f6bcf16057858b01.html">math</a></li><li class="navelem"><a class="el" href="op__traits_8hpp.html">op_traits.hpp</a></li>
-    <li class="footer">Generated on Tue Dec 1 2026 10:38:50 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
+    <li class="footer">Generated on Wed Dec 2 2026 12:39:48 for PNI NeXus Library by <a href="https://www.doxygen.org/index.html"><img class="footer" src="doxygen.svg" width="104" height="31" alt="doxygen"/></a> 1.9.8 </li>
   </ul>
 </div>
 </body>

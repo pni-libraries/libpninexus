@@ -64,8 +64,8 @@ var NAVTREE =
 var NAVTREEINDEX =
 [
 "add__op_8hpp.html",
-"classpni_1_1array.html#acc47d3f77842b00aeb308c37f0ed5e2c",
-"classpni_1_1array__view.html#a59f5874bacc81a101ba9503b00308ef4",
+"classpni_1_1array.html#ab87d4f0b2281284664e16c9e5e9a338e",
+"classpni_1_1array__view.html#a56ae6421ad2688f1865ffa0b1b598e40",
 "classpni_1_1container__iterator.html#a211e2ac2f8ce14961f114c0935bdfa46",
 "classpni_1_1fio__reader.html#a9d6bce88c55644f90c27bc4a5de7239f",
 "classpni_1_1key__error.html#afc7d5381107c4ab2322e16ab68ae33e3",
@@ -74,12 +74,12 @@ var NAVTREEINDEX =
 "classpni_1_1parser_3_01hdf5_1_1datatype_1_1EBool_01_4.html",
 "classpni_1_1slice.html#a26db58b8f07e7e15172c15573b245ee3",
 "classpni_1_1tiff_1_1strip__reader.html",
-"convertible_8hpp.html",
-"hierarchy.html",
-"namespacepni.html#ac643347c2efac35feff9b16364721df2",
-"sfinae__macros_8hpp.html",
-"structpni_1_1get__reference__type_3_01std_1_1reference__wrapper_3_01GeneralT_01_4_01_4.html#a40fdb2dc5422bfccfefa339e1d7cf341",
-"types_8hpp_source.html"
+"convert_8hpp_source.html",
+"hdf5__support_8hpp_source.html",
+"namespacepni.html#ac3e5104c5d0cd67b12dda23a451d3258",
+"scalar__format_8hpp.html#afeef3e541391e2be4925f8be64dd5552",
+"structpni_1_1get__reference__type.html",
+"type__utils_8hpp_source.html"
 ];
 
 var SYNCONMSG = 'click to disable panel synchronisation';
