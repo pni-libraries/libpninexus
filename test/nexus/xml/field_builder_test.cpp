@@ -247,6 +247,8 @@ struct UnknownDimensionsFixture
           "<dimensions rank=\"2\">"
           "<dim index=\"1\" value=\"$datasources.height\"/>"
           "<dim index=\"2\" value=\"20\"/></dimensions></field>"
+          "<field name=\"rank_only\" type=\"NX_UINT16\">"
+          "<dimensions rank=\"3\"/></field>"
           "<field name=\"known\" type=\"NX_INT32\">"
           "<dimensions rank=\"2\">"
           "<dim index=\"1\" value=\"4\"/>"
@@ -275,6 +277,22 @@ BOOST_AUTO_TEST_CASE(test_unknown_lengths)
   BOOST_CHECK(space.maximum_dimensions() ==
               hdf5::Dimensions({H5S_UNLIMITED, 20}));
   BOOST_CHECK(dataset.creation_list().chunk() == hdf5::Dimensions({1, 20}));
+}
+
+BOOST_AUTO_TEST_CASE(test_rank_only)
+{
+  // a rank without dim tags: all dimensions are extendible
+  hdf5::node::Dataset dataset = hdf5::node::get_node(root_group,
+                                                     "/entry/rank_only");
+  hdf5::dataspace::Simple space(dataset.dataspace());
+  BOOST_CHECK(space.current_dimensions() == hdf5::Dimensions({0, 0, 0}));
+  BOOST_CHECK(space.maximum_dimensions() ==
+              hdf5::Dimensions(3, H5S_UNLIMITED));
+  BOOST_CHECK(dataset.creation_list().chunk() == hdf5::Dimensions({1, 1, 1}));
+  // images can be appended
+  dataset.extent(hdf5::Dimensions({2, 4, 5}));
+  BOOST_CHECK(hdf5::dataspace::Simple(dataset.dataspace()).current_dimensions()
+              == hdf5::Dimensions({2, 4, 5}));
 }
 
 BOOST_AUTO_TEST_CASE(test_known_lengths)

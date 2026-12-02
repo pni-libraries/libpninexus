@@ -52,6 +52,9 @@ class PNINEXUS_EXPORT DimensionNodeHandler
     //! numbers, e.g. values provided by datasources of the NeXus Data
     //! Writer, are unknown if unknown_allowed is true. Unknown lengths are
     //! set to unknown_length(). Otherwise such dim nodes raise exceptions.
+    //! A rank without dim nodes gives rank unknown lengths if
+    //! unknown_allowed is true, otherwise an empty first dimension and
+    //! lengths of 1, e.g. (0,1,1).
     //!
     static hdf5::Dimensions dimensions(const Node &node,
                                        bool unknown_allowed = false);

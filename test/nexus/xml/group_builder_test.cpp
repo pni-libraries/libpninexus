@@ -156,6 +156,17 @@ BOOST_AUTO_TEST_CASE(nameless_groups_without_types)
   BOOST_CHECK_THROW(builder.build(root_group), std::exception);
 }
 
+BOOST_AUTO_TEST_CASE(nameless_groups_with_non_nexus_types)
+{
+  // only types with the NX prefix give names
+  std::string xml_input =
+      "<group name=\"entry\" type=\"NXentry\"><group type=\"foo\"/></group>";
+
+  BOOST_CHECK_NO_THROW(xml_node = nexus::xml::Node::from_string(xml_input));
+  BOOST_CHECK_NO_THROW(builder = nexus::xml::ObjectBuilder(xml_node));
+  BOOST_CHECK_THROW(builder.build(root_group), std::exception);
+}
+
 BOOST_AUTO_TEST_SUITE_END()
 
 BOOST_AUTO_TEST_SUITE_END()

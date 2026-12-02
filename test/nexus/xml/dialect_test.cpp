@@ -57,6 +57,11 @@ const std::string dialect_xml =
     "<dimensions rank=\"1\"><dim index=\"1\" value=\"10\"/></dimensions>"
     "<chunk rank=\"1\"><dim index=\"1\" value=\"5\"/></chunk>"
     "<strategy mode=\"STEP\"/>" + source + "</field>"
+    // a chunk without the growing dimension, growing along the second one
+    "<field name=\"grown_chunked\" type=\"NX_FLOAT64\">"
+    "<dimensions rank=\"1\"><dim index=\"1\" value=\"100\"/></dimensions>"
+    "<chunk rank=\"1\"><dim index=\"1\" value=\"50\"/></chunk>"
+    "<strategy mode=\"STEP\" grows=\"2\"/>" + source + "</field>"
     // a STEP string
     "<field name=\"title\" type=\"NX_CHAR\">"
     "<strategy mode=\"STEP\"/>$datasources.title</field>"
@@ -157,6 +162,12 @@ BOOST_AUTO_TEST_CASE(test_step_fields)
   field = dataset(root_group, "chunked");
   BOOST_CHECK(space(field).current_dimensions() == hdf5::Dimensions({0, 10}));
   BOOST_CHECK(field.creation_list().chunk() == hdf5::Dimensions({1, 5}));
+
+  // the omitted growing dimension gets 1 at the grows position
+  field = dataset(root_group, "grown_chunked");
+  BOOST_CHECK(space(field).current_dimensions() ==
+              hdf5::Dimensions({100, 0}));
+  BOOST_CHECK(field.creation_list().chunk() == hdf5::Dimensions({50, 1}));
 
   field = dataset(root_group, "title");
   BOOST_CHECK(field.dataspace().type() == hdf5::dataspace::Type::Simple);
