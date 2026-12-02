@@ -59,6 +59,27 @@ BOOST_AUTO_TEST_SUITE(exception_test)
     }
 
     //-------------------------------------------------------------------------
+    BOOST_AUTO_TEST_CASE(what_message)
+    {
+        BOOST_TEST_MESSAGE("Message of what() ...");
+        BOOST_CHECK_EQUAL(std::string(exception().what()),"pni::exception");
+        BOOST_CHECK_EQUAL(std::string(exception("test_error").what()),
+                          "test_error");
+        try
+        {
+            function1();
+        }
+        catch(const std::exception &error)
+        {
+            BOOST_CHECK_EQUAL(std::string(error.what()),"single throw test");
+        }
+
+        value_error error(PNINEXUS_EXCEPTION_RECORD,"first");
+        error.description("second");
+        BOOST_CHECK_EQUAL(std::string(error.what()),"second");
+    }
+
+    //-------------------------------------------------------------------------
     BOOST_AUTO_TEST_CASE(name_construction)
     {
         BOOST_TEST_MESSAGE("Construction from name ...");

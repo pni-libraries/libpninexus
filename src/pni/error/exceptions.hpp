@@ -264,6 +264,24 @@ PNINEXUS_EXCEPTION_FORWARD(MemoryNotAllocatedError)
 
             //-----------------------------------------------------------------
             //!
+            //! \brief get the exception message
+            //!
+            //! Returns the description of the exception or, if it is empty,
+            //! its name.
+            //!
+            //! \return pointer to the message string
+            //!
+            virtual const char *what() const noexcept override
+            {
+                if(!_description.empty())
+                    return _description.c_str();
+                if(!_name.empty())
+                    return _name.c_str();
+                return "pni::exception";
+            }
+
+            //-----------------------------------------------------------------
+            //!
             //! \brief get number of record
             //!
             //! Returns the number of records associated with this exception.

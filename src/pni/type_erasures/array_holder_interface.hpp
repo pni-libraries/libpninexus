@@ -38,6 +38,9 @@ namespace pni{
     class array_holder_interface
     {
         public:
+            //! virtual destructor
+            virtual ~array_holder_interface() = default;
+
             //! single element index type
             typedef std::vector<size_t> element_index; 
             //! view index type

@@ -38,6 +38,9 @@ namespace pni{
     class value_holder_interface
     {
         public:
+            //! virtual destructor
+            virtual ~value_holder_interface() = default;
+
             //-----------------------------------------------------------------
             //!
             //! \brief get type id
