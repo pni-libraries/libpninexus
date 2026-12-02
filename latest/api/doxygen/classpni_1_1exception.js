@@ -16,6 +16,7 @@ var classpni_1_1exception =
     [ "print", "classpni_1_1exception.html#ac3323fbd9fa44766ebb846b6f5f532c2", null ],
     [ "push_back", "classpni_1_1exception.html#a2cf98e372d730a6e9422318448dd4b75", null ],
     [ "size", "classpni_1_1exception.html#a988a1ef86d69f8dc43927dc411f9047d", null ],
+    [ "what", "classpni_1_1exception.html#a76ecc2f7ba42eca281a173977392bd98", null ],
     [ "operator<<", "classpni_1_1exception.html#a5a4d563c10d4a14dbd7274ee7cbc93e5", null ],
     [ "_description", "classpni_1_1exception.html#ae0ceacb775eb671f4735c3cf0177ec92", null ],
     [ "_name", "classpni_1_1exception.html#add0978210d50a6ff96dddf74f9f156dd", null ],

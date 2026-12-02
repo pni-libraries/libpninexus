@@ -2,6 +2,7 @@ var classpni_1_1array__holder__interface =
 [
     [ "element_index", "classpni_1_1array__holder__interface.html#a51f0b078a10f3c8fce21e199310212be", null ],
     [ "view_index", "classpni_1_1array__holder__interface.html#aa1fa70e63940d52e26682809013c051e", null ],
+    [ "~array_holder_interface", "classpni_1_1array__holder__interface.html#aab63a561a7b64fc1e7607f1e8b81574c", null ],
     [ "at", "classpni_1_1array__holder__interface.html#adeb07210244c8d91ebc3d857d9e387a4", null ],
     [ "at", "classpni_1_1array__holder__interface.html#a4b83148197d794ba5cad1ac55735aa6e", null ],
     [ "clone", "classpni_1_1array__holder__interface.html#a0db31e2e9f538d6a3aa75934e6a61e61", null ],
